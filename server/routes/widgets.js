@@ -113,6 +113,8 @@ router.get("/:id/config", (req, res) => {
   if (!cfg || typeof cfg !== "object") return res.status(500).json({ error: "Widget config is unreadable" });
   cfg.id = r.id;
   if (!cfg.name) cfg.name = r.name;
+  // Owner-only settings never reach the public embed config.
+  delete cfg.notify;
   // Short shared cache: edits appear within half a minute, bursts of visitors
   // don't hammer SQLite, and stale-while-revalidate keeps embeds fast.
   res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=120");
@@ -149,7 +151,7 @@ router.post("/", authMiddleware, (req, res) => {
 // Update (name and/or config)
 router.put("/:id", authMiddleware, (req, res) => {
   const { name, config } = req.body || {};
-  const r = db.prepare("SELECT id FROM widgets WHERE id = ? AND user_id = ?").get(req.params.id, req.user.id);
+  const r = db.prepare("SELECT id, config FROM widgets WHERE id = ? AND user_id = ?").get(req.params.id, req.user.id);
   if (!r) return res.status(404).json({ error: "Widget not found" });
   if (name !== undefined && (typeof name !== "string" || !name.trim() || name.length > 200)) return res.status(400).json({ error: "name must be 1–200 characters" });
   if (config !== undefined) {
@@ -158,7 +160,11 @@ router.put("/:id", authMiddleware, (req, res) => {
   }
   if (name !== undefined) db.prepare("UPDATE widgets SET name = ?, updated_at = datetime('now') WHERE id = ?").run(name, req.params.id);
   if (config !== undefined) {
-    if (config && typeof config === "object") config.id = req.params.id;
+    if (config && typeof config === "object") {
+      config.id = req.params.id;
+      // The studio saves whole configs; keep the inbox alert setting unless the save sets it.
+      if (config.notify === undefined) { const stored = readCfg(r.config); if (stored.notify) config.notify = stored.notify; }
+    }
     db.prepare("UPDATE widgets SET config = ?, updated_at = datetime('now') WHERE id = ?").run(JSON.stringify(config), req.params.id);
   }
   const updated = db.prepare("SELECT id, name, template, config, view_count, updated_at FROM widgets WHERE id = ?").get(req.params.id);
@@ -177,6 +183,30 @@ router.delete("/:id", authMiddleware, (req, res) => {
 });
 
 // ---- Lead webhooks (owner only) ----
+
+function readCfg(text) {
+  try { const cfg = JSON.parse(text); return cfg && typeof cfg === "object" ? cfg : {}; } catch (e) { return {}; }
+}
+
+// New-lead email alert setting. The Worker sends the alerts; the local Express
+// server only stores the setting.
+router.get("/:id/alerts", authMiddleware, (req, res) => {
+  const r = db.prepare("SELECT config FROM widgets WHERE id = ? AND user_id = ?").get(req.params.id, req.user.id);
+  if (!r) return res.status(404).json({ error: "Widget not found" });
+  const cfg = readCfg(r.config);
+  res.json({ newLead: !!(cfg.notify && cfg.notify.newLead === true) });
+});
+
+router.put("/:id/alerts", authMiddleware, (req, res) => {
+  const on = req.body && req.body.newLead;
+  if (typeof on !== "boolean") return res.status(400).json({ error: "newLead must be true or false" });
+  const r = db.prepare("SELECT config FROM widgets WHERE id = ? AND user_id = ?").get(req.params.id, req.user.id);
+  if (!r) return res.status(404).json({ error: "Widget not found" });
+  const cfg = readCfg(r.config);
+  cfg.notify = { newLead: on };
+  db.prepare("UPDATE widgets SET config = ? WHERE id = ? AND user_id = ?").run(JSON.stringify(cfg), req.params.id, req.user.id);
+  res.json({ newLead: on });
+});
 
 router.get("/:id/webhook", authMiddleware, (req, res) => {
   const w = ownedWidget(req);

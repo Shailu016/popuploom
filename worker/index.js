@@ -109,6 +109,8 @@ const WIDGET_ROUTES = [
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/submissions\/?$/, "GET", widgets.listSubmissions, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/deliveries\/?$/, "GET", widgets.listWebhookDeliveries, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/test\/?$/, "POST", widgets.testWebhook, true],
+  [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/alerts\/?$/, "GET", widgets.getAlerts, true],
+  [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/alerts\/?$/, "PUT", widgets.putAlerts, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/?$/, "GET", widgets.getWebhook, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/?$/, "PUT", widgets.putWebhook, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/?$/, "DELETE", widgets.deleteWebhook, true],

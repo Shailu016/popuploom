@@ -521,6 +521,11 @@
     unsaved.style.display = authed && !widgetId ? "block" : "none";
     ready.style.display = saved ? "block" : "none";
     wrap.style.display = saved ? "block" : "none";
+    var creditCard = document.getElementById("pubCreditCard");
+    if (creditCard) {
+      creditCard.style.display = saved ? "block" : "none";
+      document.getElementById("pubCredit").checked = document.getElementById("creditEnabled").checked;
+    }
     var nameEl = document.getElementById("pubName");
     if (nameEl) nameEl.textContent = innerName();
     if (saved) {
@@ -531,6 +536,11 @@
   }
 
   /* ---------------- wire inputs ---------------- */
+  // The Publish tab mirrors the Advanced credit toggle so the choice is seen at
+  // install time. It fires before the rail listener below, which then reads it.
+  document.getElementById("pubCredit").addEventListener("change", function () {
+    document.getElementById("creditEnabled").checked = this.checked;
+  });
   document.getElementById("panel-rail").addEventListener("input", refresh);
   document.getElementById("panel-rail").addEventListener("change", refresh);
   document.getElementById("nameInput").addEventListener("input", function () {

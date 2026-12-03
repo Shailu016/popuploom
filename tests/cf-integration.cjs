@@ -298,6 +298,61 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
 }
 
 {
+  // Opt-in new-lead alerts: owner-only setting, survives studio saves, never
+  // public, throttled, and the email carries no lead data.
+  const sent = [];
+  const realFetch = global.fetch;
+  global.fetch = (url, opts) => String(url).startsWith('https://api.resend.com/')
+    ? (sent.push(JSON.parse(opts.body)), Promise.resolve(new Response('{}', { status: 200 })))
+    : realFetch(url, opts);
+  const call = async (method, pathname, { token, body } = {}) => {
+    const headers = {};
+    if (token) headers.Authorization = 'Bearer ' + token;
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    const jobs = [];
+    const response = await worker.fetch(new Request('https://popuploom.com' + pathname, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }), env, { waitUntil(p) { jobs.push(p); } });
+    await Promise.all(jobs);
+    const text = await response.text();
+    let data; try { data = JSON.parse(text); } catch { data = text; }
+    return { status: response.status, data };
+  };
+  try {
+    const ownerEmail = 'alerts.' + Date.now() + '@example.com';
+    const account = await call('POST', '/api/auth/register', { body: { email: ownerEmail, password: 'alerts-password-123' } });
+    assert.equal(account.status, 201);
+    const token = account.data.token;
+    const widget = await call('POST', '/api/widgets', { token, body: { name: 'Spring <sale>', config: { content: { title: 'Hi' } } } });
+    const base = '/api/widgets/' + widget.data.id;
+    assert.deepEqual((await call('GET', base + '/alerts', { token })).data, { newLead: false });
+    await call('POST', base + '/submit', { body: { data: { email: 'quiet@example.com' } } });
+    assert.equal(sent.length, 0, 'no alert until the owner opts in');
+    assert.equal((await call('PUT', base + '/alerts', { token, body: { newLead: 'yes' } })).status, 400);
+    assert.deepEqual((await call('PUT', base + '/alerts', { token, body: { newLead: true } })).data, { newLead: true });
+    const other = await call('POST', '/api/auth/register', { body: { email: 'alerts-other.' + Date.now() + '@example.com', password: 'alerts-password-123' } });
+    assert.equal((await call('GET', base + '/alerts', { token: other.data.token })).status, 404, 'alert setting is owner-only');
+    const studio = await call('PUT', base, { token, body: { config: { content: { title: 'Edited' } } } });
+    assert.equal(studio.status, 200);
+    assert.deepEqual(studio.data.cfg.notify, { newLead: true }, 'a studio save keeps the alert setting');
+    const pub = await call('GET', base + '/config');
+    assert.equal(pub.data.cfg.notify, undefined, 'the public embed config never shows the alert setting');
+    await call('POST', base + '/submit', { body: { data: { email: 'secret-lead@example.com', name: 'Private Person' } } });
+    assert.equal(sent.length, 1, 'one alert for the first lead');
+    assert.deepEqual(sent[0].to, [ownerEmail]);
+    const mail = JSON.stringify(sent[0]);
+    assert.ok(!mail.includes('secret-lead@example.com') && !mail.includes('Private Person'), 'the alert never contains lead data');
+    assert.ok(mail.includes('/leads.html?id=' + widget.data.id), 'the alert links to the inbox');
+    assert.ok(sent[0].html.includes('Spring &lt;sale&gt;'), 'the popup name is escaped');
+    await call('POST', base + '/submit', { body: { data: { email: 'second@example.com' } } });
+    assert.equal(sent.length, 1, 'alerts are throttled per popup');
+    await call('PUT', base + '/alerts', { token, body: { newLead: false } });
+    assert.deepEqual((await call('GET', base + '/alerts', { token })).data, { newLead: false });
+    console.log('PASS new-lead alerts are opt-in, private, throttled and contain no lead data');
+  } finally {
+    global.fetch = realFetch;
+  }
+}
+
+{
   const vEnv = { ...env, REQUIRE_EMAIL_VERIFICATION: 'true', RESEND_API_KEY: 'test-resend-key' };
   const realFetch = global.fetch;
   global.fetch = (url, opts) => String(url).startsWith('https://api.resend.com/')

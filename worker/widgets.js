@@ -3,6 +3,7 @@ const { object, validateConfig, validateShape } = require("./validation");
 const { ApiError } = require("./auth");
 const { json, all, rateLimit, dedupeView, sha256Hex, enforceLimit } = require("./http");
 const webhook = require("../shared/webhook");
+const email = require("../shared/email");
 
 const viewLimit = rateLimit("view", 600, 60000);
 const submitLimit = rateLimit("submit", 120, 60000);
@@ -124,6 +125,51 @@ async function retryFailedDeliveries(env) {
   return retried;
 }
 
+// Opt-in new-lead alert (cfg.notify.newLead). One email per popup every six
+// hours and at most 40 a day across the service, which keeps most of the
+// Resend free-plan quota (100 a day) for sign-up and password email.
+const ALERT_WINDOW_MS = 6 * 60 * 60 * 1000, ALERT_DAILY_CAP = 40;
+async function takeSlot(env, key, max, windowMs) {
+  try { await enforceLimit(env, key, max, windowMs); return true; }
+  catch (e) { if (e && e.status === 429) return false; throw e; }
+}
+
+async function alertOwner(env, widgetId) {
+  const row = await env.DB.prepare("SELECT w.name, w.config, u.email, u.email_verified FROM widgets w JOIN users u ON u.id = w.user_id WHERE w.id = ?").bind(widgetId).first();
+  if (!row || !row.email || row.email_verified === 0) return false;
+  let cfg = null;
+  try { cfg = JSON.parse(row.config); } catch (e) { return false; }
+  if (!cfg || !cfg.notify || cfg.notify.newLead !== true) return false;
+  const config = email.readConfig(env, "https://popuploom.com");
+  if (!config.configured) return false;
+  if (!await takeSlot(env, "leadalert:" + widgetId, 1, ALERT_WINDOW_MS)) return false;
+  if (!await takeSlot(env, "leadalert:all", ALERT_DAILY_CAP, 86400000)) return false;
+  await email.sendLeadAlertEmail(config, { to: row.email, popupName: row.name, widgetId });
+  return true;
+}
+
+function readCfg(text) {
+  try { const cfg = JSON.parse(text); return cfg && typeof cfg === "object" ? cfg : {}; } catch (e) { return {}; }
+}
+
+async function getAlerts(c) {
+  const r = await c.env.DB.prepare("SELECT config FROM widgets WHERE id = ? AND user_id = ?").bind(c.params.id, c.user.id).first();
+  if (!r) return json({ error: "Widget not found" }, 404);
+  const cfg = readCfg(r.config);
+  return json({ newLead: !!(cfg.notify && cfg.notify.newLead === true) });
+}
+
+async function putAlerts(c) {
+  const on = c.body && c.body.newLead;
+  if (typeof on !== "boolean") return json({ error: "newLead must be true or false" }, 400);
+  const r = await c.env.DB.prepare("SELECT config FROM widgets WHERE id = ? AND user_id = ?").bind(c.params.id, c.user.id).first();
+  if (!r) return json({ error: "Widget not found" }, 404);
+  const cfg = readCfg(r.config);
+  cfg.notify = { newLead: on };
+  await c.env.DB.prepare("UPDATE widgets SET config = ? WHERE id = ? AND user_id = ?").bind(JSON.stringify(cfg), c.params.id, c.user.id).run();
+  return json({ newLead: on });
+}
+
 function randomWidgetId() {
   return "wan_" + [...crypto.getRandomValues(new Uint8Array(12))].map(b => b.toString(16).padStart(2, "0")).join("");
 }
@@ -154,6 +200,8 @@ async function getWidgetConfig(c) {
   if (!cfg || typeof cfg !== "object") return json({ error: "Widget config is unreadable" }, 500);
   cfg.id = r.id;
   if (!cfg.name) cfg.name = r.name;
+  // Owner-only settings never reach the public embed config.
+  delete cfg.notify;
   const res = json({ id: r.id, name: r.name, template: r.template, cfg, updatedAt: r.updated_at }, 200, {
     "Cache-Control": "no-store"
   });
@@ -192,7 +240,7 @@ async function createWidget(c) {
 // Update (name and/or config)
 async function updateWidget(c) {
   const { name, config } = c.body || {};
-  const r = await c.env.DB.prepare("SELECT id FROM widgets WHERE id = ? AND user_id = ?").bind(c.params.id, c.user.id).first();
+  const r = await c.env.DB.prepare("SELECT id, config FROM widgets WHERE id = ? AND user_id = ?").bind(c.params.id, c.user.id).first();
   if (!r) return json({ error: "Widget not found" }, 404);
   if (name !== undefined && (typeof name !== "string" || !name.trim() || name.length > 200)) return json({ error: "name must be 1–200 characters" }, 400);
   if (config !== undefined) {
@@ -201,7 +249,11 @@ async function updateWidget(c) {
   }
   if (name !== undefined) await c.env.DB.prepare("UPDATE widgets SET name = ?, updated_at = datetime('now') WHERE id = ?").bind(name, c.params.id).run();
   if (config !== undefined) {
-    if (config && typeof config === "object") config.id = c.params.id;
+    if (config && typeof config === "object") {
+      config.id = c.params.id;
+      // The studio saves whole configs; keep the inbox alert setting unless the save sets it.
+      if (config.notify === undefined) { const stored = readCfg(r.config); if (stored.notify) config.notify = stored.notify; }
+    }
     await c.env.DB.prepare("UPDATE widgets SET config = ?, updated_at = datetime('now') WHERE id = ?").bind(JSON.stringify(config), c.params.id).run();
   }
   const updated = await c.env.DB.prepare("SELECT id, name, template, config, view_count, updated_at FROM widgets WHERE id = ?").bind(c.params.id).first();
@@ -338,6 +390,11 @@ async function recordSubmit(c) {
     });
     if (c.ctx && typeof c.ctx.waitUntil === "function") c.ctx.waitUntil(delivery);
     else await delivery;
+    const alert = alertOwner(c.env, c.params.id).catch(function (e) {
+      console.error("[popuploom] lead alert failed:", e && e.message);
+    });
+    if (c.ctx && typeof c.ctx.waitUntil === "function") c.ctx.waitUntil(alert);
+    else await alert;
   }
   return json({ ok: true }, 201);
 }
@@ -354,4 +411,4 @@ async function listSubmissions(c) {
   return json(rows.map(x => ({ id: x.id, data: JSON.parse(x.data), createdAt: x.created_at })));
 }
 
-module.exports = { listWidgets, getWidgetConfig, getWidget, createWidget, updateWidget, deleteWidget, getWebhook, putWebhook, deleteWebhook, testWebhook, listWebhookDeliveries, recordView, recordSubmit, listSubmissions, retryFailedDeliveries };
+module.exports = { listWidgets, getWidgetConfig, getWidget, createWidget, updateWidget, deleteWidget, getWebhook, putWebhook, deleteWebhook, testWebhook, listWebhookDeliveries, recordView, recordSubmit, listSubmissions, retryFailedDeliveries, getAlerts, putAlerts, alertOwner };
