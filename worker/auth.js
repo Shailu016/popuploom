@@ -3,6 +3,7 @@
 // (crypto.subtle is exempt from CPU metering). JWTs and Google verification use jose.
 const { SignJWT, jwtVerify, createRemoteJWKSet } = require("jose");
 const verifyShared = require("../shared/email-verification");
+const sessionCookie = require("../shared/session-cookie");
 
 const GOOGLE_ISSUER = "https://accounts.google.com";
 const GOOGLE_CERTS = new URL("https://www.googleapis.com/oauth2/v3/certs");
@@ -353,10 +354,25 @@ async function verifyCredential(env, credential) {
   };
 }
 
+function headerBag(request) {
+  const h = request.headers;
+  return {
+    authorization: h.get("authorization") || "",
+    cookie: h.get("cookie") || "",
+    origin: h.get("origin") || "",
+    "sec-fetch-site": h.get("sec-fetch-site") || ""
+  };
+}
+
 async function authMiddleware(env, request) {
-  const header = request.headers.get("authorization") || "";
-  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
-  if (!token) throw new ApiError(401, "Not authenticated");
+  const bag = headerBag(request);
+  const cred = sessionCookie.credential(bag);
+  if (!cred) throw new ApiError(401, "Not authenticated");
+  // F-01: a cookie session may only change state from this site's own pages.
+  if (cred.source === "cookie" && !sessionCookie.sameOriginUnsafe(request.method, request.url, bag)) {
+    throw new ApiError(403, "Cross-site request blocked");
+  }
+  const token = cred.token;
   try {
     const { payload } = await jwtVerify(token, secretKey(env), { algorithms: ["HS256"] });
     if (!Number.isSafeInteger(payload.userId) || !Number.isSafeInteger(payload.exp)) throw new Error("Invalid account");
@@ -365,7 +381,7 @@ async function authMiddleware(env, request) {
     if (revoked) throw new Error("Revoked session");
     const row = await env.DB.prepare("SELECT id, email, token_version FROM users WHERE id = ?").bind(payload.userId).first();
     if (!row || (payload.tokenVersion === undefined ? 0 : payload.tokenVersion) !== row.token_version) throw new Error("Revoked session");
-    return { user: { id: row.id, email: row.email }, tokenHash, expiresAt: payload.exp };
+    return { user: { id: row.id, email: row.email }, tokenHash, expiresAt: payload.exp, token, source: cred.source };
   } catch (e) {
     throw new ApiError(401, "Invalid or expired token");
   }
@@ -376,6 +392,11 @@ async function revokeToken(env, session) {
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare("DELETE FROM revoked_tokens WHERE expires_at <= ?").bind(now).run();
   await env.DB.prepare("INSERT OR REPLACE INTO revoked_tokens(token_hash, expires_at) VALUES (?, ?)").bind(session.tokenHash, session.expiresAt).run();
+}
+
+// Sign out every device: bumping token_version invalidates all issued tokens.
+async function revokeAllSessions(env, userId) {
+  await env.DB.prepare("UPDATE users SET token_version = token_version + 1 WHERE id = ?").bind(userId).run();
 }
 
 module.exports = {
@@ -389,6 +410,7 @@ module.exports = {
   authMiddleware,
   signToken,
   revokeToken,
+  revokeAllSessions,
   hashPassword,
   verifyPassword,
   PBKDF2_ITERATIONS,

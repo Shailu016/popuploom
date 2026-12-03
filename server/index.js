@@ -71,6 +71,21 @@ app.use("/api", rateLimit("api", 1200, 60000));
 // Reject oversized/compressed JSON after cheap origin and rate checks.
 app.use(express.json({ limit: "192kb", inflate: false }));
 
+// F-01: every response that issues a session token also sets the HttpOnly cookie.
+const sessionCookie = require("../shared/session-cookie");
+const fullUrl = (req) => req.protocol + "://" + req.get("host") + req.originalUrl;
+app.use("/api/auth", (req, res, next) => {
+  if (!sessionCookie.SESSION_ISSUERS.has("/api/auth" + req.path.replace(/\/$/, ""))) return next();
+  const send = res.json.bind(res);
+  res.json = (data) => {
+    if (res.statusCode >= 200 && res.statusCode < 300 && data && typeof data.token === "string" && !res.getHeader("Set-Cookie")) {
+      res.append("Set-Cookie", sessionCookie.serialize(data.token, fullUrl(req)));
+    }
+    return send(data);
+  };
+  next();
+});
+
 function noStore(res) {
   res.setHeader("Cache-Control", "no-store");
 }
@@ -209,6 +224,20 @@ app.post("/api/auth/logout", authMiddleware, (req, res) => {
   const now = Math.floor(Date.now() / 1000);
   db.prepare("DELETE FROM revoked_tokens WHERE expires_at <= ?").run(now);
   db.prepare("INSERT OR REPLACE INTO revoked_tokens(token_hash, expires_at) VALUES (?, ?)").run(req.session.tokenHash, req.session.expiresAt);
+  res.append("Set-Cookie", sessionCookie.clear(fullUrl(req)));
+  res.json({ ok: true });
+});
+
+// Sign out every device, this one included.
+app.post("/api/auth/logout-all", rateLimit("account-action", 10, 60000), authMiddleware, (req, res) => {
+  db.prepare("UPDATE users SET token_version = token_version + 1 WHERE id = ?").run(req.user.id);
+  res.append("Set-Cookie", sessionCookie.clear(fullUrl(req)));
+  res.json({ ok: true });
+});
+
+// F-01 migration: trade a localStorage bearer token for the HttpOnly cookie once.
+app.post("/api/auth/session", authMiddleware, (req, res) => {
+  res.append("Set-Cookie", sessionCookie.serialize(req.session.token, fullUrl(req)));
   res.json({ ok: true });
 });
 
@@ -268,8 +297,8 @@ app.get('/ads.txt', (req, res, next) => {
   res.type('text/plain').send('google.com, ' + publisher + ', DIRECT, f08c47fec0942fa0\n');
 });
 const publicFiles = new Set([
-  "templates.html", "faq.html", "press.html", "security.html", "guides/install-popups.html", "guides/index.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/free-popup-builders-without-pageview-limits.html", "guides/collect-and-export-leads.html", "guides/popup-not-showing.html", "guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "ccf2a9f45165c635253d22748df4a573.txt", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "index.html", "studio.html", "profile.html", "demo.html", "migration.html", "reset-password.html",
-  "leads.html", "privacy.html", "about.html", "contact.html", "terms.html", ".well-known/security.txt", "security.txt", ".well-known/api-catalog", ".well-known/ard.json", ".well-known/ai-catalog.json", "openapi.json", "lead-csv.js", "leads.js", "account.js", "app.js", "studio.js", "reset-password.js", "verify-email.html", "verify-email.js", "popuploom.js", "embed/1.1.0/popuploom.js", "embed/1.1.0/SHA256SUMS", "embed/1.2.0/popuploom.js", "embed/1.2.0/SHA256SUMS", "ui.css", "ads.txt",
+  "templates.html", "faq.html", "press.html", "security.html", "guides/install-popups.html", "guides/index.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/free-popup-builders-without-pageview-limits.html", "guides/collect-and-export-leads.html", "guides/popup-not-showing.html", "guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/popup-lead-webhooks.html", "ccf2a9f45165c635253d22748df4a573.txt", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "index.html", "studio.html", "profile.html", "demo.html", "migration.html", "reset-password.html",
+  "leads.html", "privacy.html", "about.html", "contact.html", "terms.html", ".well-known/security.txt", "security.txt", ".well-known/api-catalog", ".well-known/ard.json", ".well-known/ai-catalog.json", "openapi.json", "lead-csv.js", "leads.js", "account.js", "app.js", "studio.js", "reset-password.js", "verify-email.html", "verify-email.js", "popuploom.js", "embed/1.1.0/popuploom.js", "embed/1.1.0/SHA256SUMS", "embed/1.2.0/popuploom.js", "embed/1.2.0/SHA256SUMS", "embed/1.3.0/popuploom.js", "embed/1.3.0/SHA256SUMS", "ui.css", "ads.txt",
   "templates/email-signup.html", "templates/discount.html", "templates/exit-intent.html", "templates/announcements.html", "templates/engagement.html", "templates/social-proof.html", "templates/age-gates.html", "templates/gamified.html", "templates/seasonal.html", "templates/video.html",
   "free-popup-builder-no-limits.html", "best-free-popup-builder.html", "guides/wordpress-popup-without-plugin.html",
   "templates/exit-intent-popup.html", "templates/discount-popup.html", "templates/email-signup-popup.html", "templates/spin-to-win-popup.html",
@@ -354,8 +383,8 @@ app.use((req, res, next) => {
   }
   // The immutable embed path is materialised by the Cloudflare build. The
   // Express runtime serves the same bytes from the canonical source file.
-  // Each published version maps to its own frozen source; 1.2.0 is the current runtime.
-  const embedSources = { "1.1.0": "/embed-releases/1.1.0/popuploom.js", "1.2.0": "/popuploom.js" };
+  // Each published version maps to its own frozen source; 1.3.0 is the current runtime.
+  const embedSources = { "1.1.0": "/embed-releases/1.1.0/popuploom.js", "1.2.0": "/embed-releases/1.2.0/popuploom.js", "1.3.0": "/popuploom.js" };
   const embedMatch = /^\/embed\/(\d+\.\d+\.\d+)\/(popuploom\.js|SHA256SUMS)$/.exec(file);
   if (embedMatch && embedSources[embedMatch[1]] && embedMatch[2] === "SHA256SUMS") {
     const bytes = fs.readFileSync(path.join(__dirname, "..", embedSources[embedMatch[1]].slice(1)), "utf8").replace(/\r\n/g, "\n");

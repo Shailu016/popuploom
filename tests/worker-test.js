@@ -51,7 +51,9 @@ function hostReq(host, path, method = "GET", extraHeaders = {}) {
   check("studio.html CSP present", r.status === 200 && /content-security-policy/i.test(Array.from(r.headers.keys()).join(",")));
   r = await req("GET", "/embed/1.2.0/popuploom.js", { raw: true });
   check("embed 1.2.0 200 immutable", r.status === 200 && /immutable/.test(r.headers.get("cache-control") || ""));
-  const releaseRuntime = await (await fetch(BASE + "/embed/1.2.0/popuploom.js")).text();
+  r = await req("GET", "/embed/1.3.0/popuploom.js", { raw: true });
+  check("embed 1.3.0 200 immutable", r.status === 200 && /immutable/.test(r.headers.get("cache-control") || ""));
+  const releaseRuntime = await (await fetch(BASE + "/embed/1.3.0/popuploom.js")).text();
   r = await req("GET", "/popuploom.js", { raw: true });
   check("popuploom.js 200 no-store", r.status === 200 && r.headers.get("cache-control") === "no-store");
   check("runtime alias is byte-identical to the current release", (await (await fetch(BASE + "/popuploom.js")).text()) === releaseRuntime);
@@ -287,6 +289,36 @@ function hostReq(host, path, method = "GET", extraHeaders = {}) {
   r=await req('GET','/.well-known/security.txt',{raw:true});check('security.txt is served',r.status===200&&String(r.data).includes('Contact:'));
   const rootSecurity = await (await fetch(BASE + '/security.txt')).text();
   check('root security.txt compatibility path is served', rootSecurity.includes('Canonical: https://popuploom.com/.well-known/security.txt'));
+  console.log("== cookie sessions (F-01) ==");
+  {
+    const cEmail = "cookie." + Date.now() + "@example.com";
+    const reg = await req("POST", "/api/auth/register", { body: { email: cEmail, password: "cookie-pass-12345" }, raw: true });
+    const setCookie = reg.headers.get("set-cookie") || "";
+    check("register sets an HttpOnly SameSite=Strict session cookie", /^pl_session=[\w-]+\.[\w-]+\.[\w-]+;/.test(setCookie) && /HttpOnly/.test(setCookie) && /SameSite=Strict/.test(setCookie) && /Path=\/api/.test(setCookie), setCookie);
+    const cookie = "pl_session=" + (reg.data && reg.data.token);
+    r = await req("GET", "/api/auth/me", { headers: { Cookie: cookie } });
+    check("cookie alone authenticates a read", r.status === 200 && r.data.user && r.data.user.email === cEmail, r);
+    r = await req("POST", "/api/widgets", { headers: { Cookie: cookie, Origin: "https://evil.example" }, body: { name: "x", config: {} } });
+    check("cross-site cookie write is blocked", r.status === 403, r);
+    r = await req("POST", "/api/widgets", { headers: { Cookie: cookie }, body: { name: "x", config: {} } });
+    check("cookie write without an origin is blocked", r.status === 403, r);
+    r = await req("POST", "/api/widgets", { headers: { Cookie: cookie, Origin: new URL(BASE).origin }, body: { name: "Cookie popup", config: {} } });
+    check("same-origin cookie write succeeds", r.status === 201, r);
+    const quotaWid = r.data && r.data.id;
+    let quotaStatuses = [];
+    for (let i = 0; i < 21; i++) {
+      const q = await req("POST", "/api/widgets/" + quotaWid + "/submit", { body: { data: { email: "q" + i + "@example.com" } } });
+      quotaStatuses.push(q.status);
+    }
+    check("per-popup visitor quota allows 20 leads then answers 429 (F-05)", quotaStatuses.slice(0, 20).every(s => s === 201) && quotaStatuses[20] === 429, quotaStatuses);
+    r = await req("POST", "/api/auth/session", { token: reg.data.token, raw: true });
+    check("session exchange sets the cookie", r.status === 200 && /^pl_session=/.test(r.headers.get("set-cookie") || ""), r.status);
+    r = await req("POST", "/api/auth/logout-all", { headers: { Cookie: cookie, Origin: new URL(BASE).origin }, raw: true });
+    check("logout-all clears the cookie", r.status === 200 && /Max-Age=0/.test(r.headers.get("set-cookie") || ""), r.status);
+    r = await req("GET", "/api/auth/me", { token: reg.data.token });
+    check("logout-all revokes every existing token", r.status === 401, r);
+  }
+
   console.log("== rate limit (login 40/10min) ==");
   let got429 = false, count = 0;
   for (let i = 0; i < 45; i++) {

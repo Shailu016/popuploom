@@ -22,17 +22,51 @@
   /* ------------------------------------------------------------------ */
   /* Auth                                                                */
   /* ------------------------------------------------------------------ */
+  // The session itself lives in an HttpOnly cookie that page scripts cannot
+  // read (security finding F-01). localStorage only keeps a random marker that
+  // says "signed in" and changes on every sign-in, so other tabs and pages can
+  // notice a switch. A real token found there was stored by an older version
+  // of this page: it is traded for the cookie once and then removed.
+  var JWT_SHAPE = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+  function sessionMarker() {
+    var bytes = new Uint8Array(12);
+    try { crypto.getRandomValues(bytes); } catch (e) { for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256); }
+    return "c:" + Array.prototype.map.call(bytes, function (b) { return (b + 256).toString(16).slice(1); }).join("");
+  }
   const Auth = {
     tokenKey: "pf.token",
     getToken: function () { try { return localStorage.getItem(this.tokenKey); } catch (e) { return null; } },
-    setToken: function (t) { try { localStorage.setItem(this.tokenKey, t); } catch (e) {} },
+    // Never stores a token: only records that a cookie session now exists.
+    setToken: function () { try { localStorage.setItem(this.tokenKey, sessionMarker()); } catch (e) {} },
     clearToken: function () { try { localStorage.removeItem(this.tokenKey); } catch (e) {} },
     isAuthed: function () { return !!this.getToken(); },
+    legacyToken: function () { var t = this.getToken(); return t && JWT_SHAPE.test(t) ? t : null; },
     headers: function () {
       var h = { "Content-Type": "application/json" };
-      var t = this.getToken();
+      var t = this.legacyToken();
       if (t) h["Authorization"] = "Bearer " + t;
       return h;
+    },
+    // One-time move of an old localStorage token into the HttpOnly cookie.
+    migrate: function () {
+      var self = this, t = this.legacyToken();
+      if (!t) return Promise.resolve();
+      return fetch(API + "/api/auth/session", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + t } })
+        .then(function (res) {
+          // Read the body so the request completes in every browser.
+          return res.text().catch(function () { return ""; }).then(function () {
+            if (self.getToken() !== t) return;
+            if (res.ok) self.setToken();
+            else if (res.status === 401) self.clearToken();
+          });
+        })
+        .catch(function () {});
+    },
+    logoutAll: async function () {
+      await this.ready;
+      const res = await fetch(API + "/api/auth/logout-all", { method: "POST", credentials: "same-origin", headers: this.headers() });
+      if (!res.ok && res.status !== 401) throw new Error("Could not sign out other devices. Please try again.");
+      this.clearToken();
     },
     register: async function (email, password, name) {
       const res = await fetch(API + "/api/auth/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password, name }) });
@@ -69,14 +103,16 @@
     },
     logout: async function () {
       if (!this.getToken()) return;
-      const res = await fetch(API + "/api/auth/logout", { method: "POST", headers: this.headers() });
+      await this.ready;
+      const res = await fetch(API + "/api/auth/logout", { method: "POST", credentials: "same-origin", headers: this.headers() });
       if (!res.ok && res.status !== 401) throw new Error("Sign out failed. Please try again.");
       this.clearToken();
     },
     me: async function () {
+      await this.ready;
       const t = this.getToken();
       if (!t) return null;
-      const res = await fetch(API + "/api/auth/me", { headers: this.headers() });
+      const res = await fetch(API + "/api/auth/me", { credentials: "same-origin", headers: this.headers() });
       if (res.status === 401) { this.clearToken(); return null; }
       if (!res.ok) throw new Error("Could not check your session. Please try again.");
       const data = await res.json();
@@ -118,6 +154,7 @@
       return data;
     }
   };
+  Auth.ready = Auth.migrate();
 
   /* ------------------------------------------------------------------ */
   /* Storage: API when authed, localStorage (guest) otherwise            */

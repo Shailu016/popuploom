@@ -195,11 +195,13 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
     return { status: response.status, data };
   };
   const received = [];
+  let failRemaining = 0;
   const receiver = http.createServer(async (req, res) => {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const body = Buffer.concat(chunks).toString('utf8');
     received.push({ headers: req.headers, body });
+    if (failRemaining > 0) { failRemaining--; res.writeHead(503, { 'Content-Type': 'text/plain' }); res.end('busy'); return; }
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end('ok');
   });
@@ -257,6 +259,33 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
     await submit({ email: 'disabled@example.com' }, 'req-' + (Date.now() + 1));
     assert.equal(received.length, 2, 'disabled endpoints receive nothing');
 
+    // F-08: a lead whose three quick attempts fail is retried by the cron
+    // from the stored row, with the same delivery id, after its backoff.
+    await call('PUT', base, { token: account.data.token, body: { url: 'http://127.0.0.1:' + receiver.address().port + '/hook', enabled: true } });
+    failRemaining = 3;
+    const beforeRetry = received.length;
+    await submit({ email: 'retry@example.com' }, 'req-' + (Date.now() + 2));
+    assert.equal(received.length, beforeRetry + 3, 'three quick attempts before giving up');
+    const failedRow = db.prepare("SELECT id, status, attempts FROM webhook_deliveries WHERE widget_id = ? ORDER BY rowid DESC LIMIT 1").get(widget.data.id);
+    assert.equal(failedRow.status, 'failed');
+    assert.equal(failedRow.attempts, 3);
+    const runCron = async () => { const jobs = []; await worker.scheduled({ cron: '*/5 * * * *' }, wenv, { waitUntil(p) { jobs.push(p); } }); await Promise.all(jobs); };
+    await runCron();
+    assert.equal(received.length, beforeRetry + 3, 'no retry before the backoff has passed');
+    db.prepare("UPDATE webhook_deliveries SET completed_at = datetime('now','-6 minutes') WHERE id = ?").run(failedRow.id);
+    await runCron();
+    assert.equal(received.length, beforeRetry + 4, 'the cron retries once the backoff has passed');
+    const retriedReq = received[received.length - 1];
+    assert.equal(retriedReq.headers['x-popuploom-delivery'], failedRow.id, 'retries reuse the delivery id');
+    assert.equal(JSON.parse(retriedReq.body).lead.data.email, 'retry@example.com', 'retry rebuilds the lead from the stored row');
+    const doneRow = db.prepare("SELECT status, attempts FROM webhook_deliveries WHERE id = ?").get(failedRow.id);
+    assert.equal(doneRow.status, 'success');
+    assert.equal(doneRow.attempts, 4);
+    db.prepare("UPDATE webhook_deliveries SET completed_at = datetime('now','-2 hours') WHERE id = ?").run(failedRow.id);
+    await runCron();
+    assert.equal(received.length, beforeRetry + 4, 'successful deliveries are never resent');
+    console.log('PASS failed lead webhooks are retried durably by the cron');
+
     const other = await call('POST', '/api/auth/register', { body: { email: 'webhook-other.' + Date.now() + '@example.com', password: 'webhook-password-123' } });
     const denied = await call('GET', base, { token: other.data.token });
     assert.equal(denied.status, 404, 'webhook settings stay private to the owner');
@@ -265,6 +294,61 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
     console.log('PASS server-side lead webhooks sign, retry, log and stay private');
   } finally {
     await new Promise(resolve => receiver.close(resolve));
+  }
+}
+
+{
+  // Opt-in new-lead alerts: owner-only setting, survives studio saves, never
+  // public, throttled, and the email carries no lead data.
+  const sent = [];
+  const realFetch = global.fetch;
+  global.fetch = (url, opts) => String(url).startsWith('https://api.resend.com/')
+    ? (sent.push(JSON.parse(opts.body)), Promise.resolve(new Response('{}', { status: 200 })))
+    : realFetch(url, opts);
+  const call = async (method, pathname, { token, body } = {}) => {
+    const headers = {};
+    if (token) headers.Authorization = 'Bearer ' + token;
+    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    const jobs = [];
+    const response = await worker.fetch(new Request('https://popuploom.com' + pathname, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) }), env, { waitUntil(p) { jobs.push(p); } });
+    await Promise.all(jobs);
+    const text = await response.text();
+    let data; try { data = JSON.parse(text); } catch { data = text; }
+    return { status: response.status, data };
+  };
+  try {
+    const ownerEmail = 'alerts.' + Date.now() + '@example.com';
+    const account = await call('POST', '/api/auth/register', { body: { email: ownerEmail, password: 'alerts-password-123' } });
+    assert.equal(account.status, 201);
+    const token = account.data.token;
+    const widget = await call('POST', '/api/widgets', { token, body: { name: 'Spring <sale>', config: { content: { title: 'Hi' } } } });
+    const base = '/api/widgets/' + widget.data.id;
+    assert.deepEqual((await call('GET', base + '/alerts', { token })).data, { newLead: false });
+    await call('POST', base + '/submit', { body: { data: { email: 'quiet@example.com' } } });
+    assert.equal(sent.length, 0, 'no alert until the owner opts in');
+    assert.equal((await call('PUT', base + '/alerts', { token, body: { newLead: 'yes' } })).status, 400);
+    assert.deepEqual((await call('PUT', base + '/alerts', { token, body: { newLead: true } })).data, { newLead: true });
+    const other = await call('POST', '/api/auth/register', { body: { email: 'alerts-other.' + Date.now() + '@example.com', password: 'alerts-password-123' } });
+    assert.equal((await call('GET', base + '/alerts', { token: other.data.token })).status, 404, 'alert setting is owner-only');
+    const studio = await call('PUT', base, { token, body: { config: { content: { title: 'Edited' } } } });
+    assert.equal(studio.status, 200);
+    assert.deepEqual(studio.data.cfg.notify, { newLead: true }, 'a studio save keeps the alert setting');
+    const pub = await call('GET', base + '/config');
+    assert.equal(pub.data.cfg.notify, undefined, 'the public embed config never shows the alert setting');
+    await call('POST', base + '/submit', { body: { data: { email: 'secret-lead@example.com', name: 'Private Person' } } });
+    assert.equal(sent.length, 1, 'one alert for the first lead');
+    assert.deepEqual(sent[0].to, [ownerEmail]);
+    const mail = JSON.stringify(sent[0]);
+    assert.ok(!mail.includes('secret-lead@example.com') && !mail.includes('Private Person'), 'the alert never contains lead data');
+    assert.ok(mail.includes('/leads.html?id=' + widget.data.id), 'the alert links to the inbox');
+    assert.ok(sent[0].html.includes('Spring &lt;sale&gt;'), 'the popup name is escaped');
+    await call('POST', base + '/submit', { body: { data: { email: 'second@example.com' } } });
+    assert.equal(sent.length, 1, 'alerts are throttled per popup');
+    await call('PUT', base + '/alerts', { token, body: { newLead: false } });
+    assert.deepEqual((await call('GET', base + '/alerts', { token })).data, { newLead: false });
+    console.log('PASS new-lead alerts are opt-in, private, throttled and contain no lead data');
+  } finally {
+    global.fetch = realFetch;
   }
 }
 

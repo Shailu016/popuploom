@@ -604,13 +604,21 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok(home.includes('https://popuploom.com/embed/1.2.0/popuploom.js'));
 });
 test('versioned embed is immutable and its checksum matches the served runtime',async()=>{
- const runtime=await api('/embed/1.2.0/popuploom.js');
+ const runtime=await api('/embed/1.3.0/popuploom.js');
  assert.equal(runtime.status,200);
  assert.match(String(runtime.headers.get('cache-control')||''),/immutable/);
- const sums=await api('/embed/1.2.0/SHA256SUMS');
+ const sums=await api('/embed/1.3.0/SHA256SUMS');
  assert.equal(sums.status,200);
  const expected=require('crypto').createHash('sha256').update(String(runtime.data).replace(/\r\n/g,'\n')).digest('hex');
  assert.ok(String(sums.data).startsWith(expected+'  popuploom.js'),'published checksum matches the immutable bytes');
+ assert.ok(String(runtime.data).includes('Runtime.version = "1.3.0"'));
+});
+test('a published embed release is frozen: 1.2.0 keeps its original bytes',async()=>{
+ const runtime=await api('/embed/1.2.0/popuploom.js');
+ assert.equal(runtime.status,200);
+ assert.match(String(runtime.headers.get('cache-control')||''),/immutable/);
+ const hash=require('crypto').createHash('sha256').update(String(runtime.data)).digest('hex');
+ assert.equal(hash,'8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446','1.2.0 bytes must never change: install snippets point at it');
  assert.ok(String(runtime.data).includes('Runtime.version = "1.2.0"'));
 });
 test('a published embed release is frozen: 1.1.0 keeps its original bytes',async()=>{
@@ -951,4 +959,25 @@ test('browser: all templates, save failures, installation, test mode, delete and
   assert.equal((await api('/api/widgets',{token:logoutToken})).status,401);
   assert.deepEqual(errors,[]);
  }finally{await browser.close();}
+});
+test('browser: runtime 1.3.0 mounts widgets queued by a tag manager in POPUPLOOM_WIDGETS',{skip:!browserPath,timeout:60000},async()=>{
+ const http=require('node:http');const id='wan_queuedwidget01';let configHits=0;
+ const host='<!doctype html><html><head><title>host</title></head><body><p>host page</p><script>window.POPUPLOOM_WIDGETS=["'+id+'","bad/id","'+id+'"];var s=document.createElement("script");s.src="/popuploom.js";document.head.appendChild(s);</script></body></html>';
+ const server=http.createServer((req,res)=>{
+  if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html'});return res.end(host);}
+  if(req.url==='/popuploom.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(fs.readFileSync(path.join(root,'popuploom.js')));}
+  if(req.url==='/api/widgets/'+id+'/config'){configHits++;res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify({id,name:'Queued',cfg:{content:{title:'Queued popup'},trigger:{type:'load'}}}));}
+  res.writeHead(204);res.end();
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const puppeteer=require('puppeteer-core');const browser=await puppeteer.launch({executablePath:browserPath,headless:true,args:['--no-sandbox'],userDataDir:path.join(temp,'browser-queue')});
+ try{
+  const page=await browser.newPage();
+  await page.goto('http://127.0.0.1:'+server.address().port+'/');
+  await page.waitForFunction(()=>document.querySelector('[data-popuploom-ready="1"]'),{timeout:10000});
+  const state=await page.evaluate(()=>({version:window.PopupLoom.version,nodes:[...document.querySelectorAll('[data-popuploom]')].map(n=>n.getAttribute('data-popuploom'))}));
+  assert.equal(state.version,'1.3.0');
+  assert.deepEqual(state.nodes,[id],'one mount node per valid queued id; invalid ids are ignored');
+  assert.equal(configHits,1);
+ }finally{await browser.close();await new Promise(r=>server.close(r));}
 });

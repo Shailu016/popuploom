@@ -1,6 +1,6 @@
 # PopupLoom Security Remediation
 
-Updated: 2026-11-07
+Updated: 2026-12-04
 Baseline: `SECURITY_AUDIT.md` (2026-11-06)
 Deployed commit: `1cad808` (plus DNS changes made directly in Cloudflare)
 
@@ -12,14 +12,14 @@ This document records what was actually changed, what was tested, and what remai
 
 | ID | Finding | Severity | Status |
 | --- | --- | --- | --- |
-| F-01 | 30-day bearer token in `localStorage` | High | **Open** — session migration not started |
+| F-01 | 30-day bearer token in `localStorage` | High | **Fixed** — HttpOnly `SameSite=Strict` session cookie, same-origin check on cookie writes, one-time migration of stored tokens, sign out on all devices (2026-12-04) |
 | F-02 | Mutable, unversioned embed runtime | High | **Fixed** — immutable `/embed/1.1.0/` release with published SHA-256 |
 | F-03 | Webhook SSRF via DNS names | High | **Fixed in code** — DNS resolution + private-address rejection before save and before each delivery |
 | F-04 | Lead PII in host-page `localStorage` | Medium | **Fixed** — runtime no longer writes `pfsubs.*`; legacy keys removed on load |
-| F-05 | Public lead endpoint abuse | Medium | **Open** — rate limits remain; no Turnstile/WAF/quota yet |
-| F-06 | No MFA/admin roles/session management | Medium | **Open** |
+| F-05 | Public lead endpoint abuse | Medium | **Partial** — per-IP limit plus per-popup quotas (20 per visitor and 300 per popup per 10 min, Worker); no Turnstile yet |
+| F-06 | No MFA/admin roles/session management | Medium | **Partial** — sign out on all devices added; MFA and roles still open |
 | F-07 | Password hashing below guidance | Medium | **Fixed** — PBKDF2 600k, bcrypt 12, rehash on login |
-| F-08 | Webhook delivery not durable | Medium | **Open** — still `waitUntil` + 3 in-memory attempts |
+| F-08 | Webhook delivery not durable | Medium | **Fixed** — failed or interrupted lead events are retried by a 5-minute cron from the stored delivery log (backoff 5/20/80 min, 12 attempts, 24 h, same delivery id) (2026-12-04) |
 | F-09 | Retention/deletion gaps | Medium | **Improved** — explicit deletion of submissions/webhooks/reset tokens; retention documented; no scheduled TTL |
 | F-10 | No monitoring/incident response | Medium | **Partial** — incident runbook, daily monitor, email + GitHub issue alerts; no on-call rotation |
 | F-11 | CI security gates missing | Medium | **Fixed in repo** — npm audit, secret scan, Dependabot, production environment |
@@ -170,14 +170,14 @@ Run after the changes:
 
 ### High
 
-1. **F-01 session migration** — HttpOnly cookies, CSRF tokens, session list and revoke-all. This is the largest remaining auth change and needs a dual-read migration so current users are not signed out.
+1. **F-01** — done on 2026-12-04. Remaining nice-to-have: a per-device session list.
 2. **R-01 reclassification** — after the trust changes are live, contact URLScan, SOCRadar and Gridinsoft with evidence. Do not claim resolution until a provider changes its verdict.
 
 ### Medium
 
-3. **F-05** — add Turnstile/WAF/per-widget quotas and abuse alerts. Requires account configuration and a site key; do not invent one.
-4. **F-06** — optional TOTP, recovery codes, roles and audit logs.
-5. **F-08** — durable webhook outbox/queue with dead-letter and replay. Cloudflare Queues or a D1 outbox + scheduled Worker.
+3. **F-05** — per-popup quotas shipped 2026-12-04. Still to do: Turnstile/WAF and abuse alerts. Requires account configuration and a site key; do not invent one.
+4. **F-06** — optional TOTP, recovery codes, roles and audit logs. Revoke-all shipped on 2026-12-04.
+5. **F-08** — done on 2026-12-04 in the Worker (D1 log + scheduled retry). Remaining: manual replay from the lead inbox. The Express dev server keeps in-request retries only.
 6. **F-09** — scheduled retention cleanup and a tested D1 restore.
 7. **F-10** — uptime/error monitoring, CSP reporting, script-hash monitoring, DNS/TLS expiry checks, incident register.
 8. **F-12** — activate `security@popuploom.com` and `support@popuploom.com` (Email Routing destination exists but rules are not active) and update the contact page.
@@ -209,3 +209,11 @@ Run after the changes:
 - No guarantee that Gridinsoft, SOCRadar or any other provider will change its classification.
 - No guarantee of uptime, delivery, recovery time or response time.
 - The audit report’s limitations still apply.
+
+## 2026-12-04 — F-01 and F-08
+
+**F-01 cookie sessions.** `shared/session-cookie.js` sets `pl_session` (HttpOnly, `SameSite=Strict`, `Path=/api`, `Secure` except on http localhost, 30 days) on every route that issues a session. The API reads a Bearer header first, then the cookie. A cookie session on POST/PUT/PATCH/DELETE must send an `Origin` equal to the site's own origin (or `Sec-Fetch-Site: same-origin`), else 403. The browser keeps only a random marker in `localStorage`; a JWT already stored there is exchanged once through `POST /api/auth/session` and then dropped. `POST /api/auth/logout-all` bumps `token_version`, which ends every session, and the profile page has a "Sign out on all devices" button. Tests: `tests/worker-test.js` "cookie sessions (F-01)" (cookie attributes, cookie read, cross-site and missing-origin writes blocked, same-origin write allowed, exchange, revoke-all).
+
+**F-08 durable webhook retry.** `retryFailedDeliveries` in `worker/widgets.js` runs from the Worker's `scheduled` handler (`[triggers] crons = ["*/5 * * * *"]`). It picks real `lead.created` rows that failed with a network error, 408, 429 or 5xx, or that stayed `pending` for 10 minutes, claims each row before sending, rebuilds the event from the stored lead, and reuses the delivery id. No schema change. Test: `tests/cf-integration.cjs` "failed lead webhooks are retried durably by the cron".
+
+Rollback: revert the commit. Old Bearer tokens keep working throughout, so a rollback signs nobody out.

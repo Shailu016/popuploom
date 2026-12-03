@@ -2,7 +2,7 @@ const fs=require('fs'),path=require('path');require('./csp-hashes.js');const out
 // Wipe the previous public bundle so removed/renamed files cannot linger in the
 // deployed asset set. Everything below is copied from the tracked source files.
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-for(const f of ['ccf2a9f45165c635253d22748df4a573.txt','robots.txt','sitemap.xml','llms.txt','llms-full.txt','templates.html','free-popup-builder-no-limits.html','best-free-popup-builder.html','faq.html','press.html','security.html','guides/install-popups.html','guides/index.html','guides/wordpress-popup.html','guides/wordpress-popup-without-plugin.html','guides/shopify-popup.html','guides/webflow-popup.html','guides/squarespace-wix-popup.html','guides/exit-intent-popup.html','guides/email-signup-popup.html','guides/free-popup-builders-without-pageview-limits.html','guides/collect-and-export-leads.html','guides/popup-not-showing.html','guides/popup-builder-for-ecommerce.html','guides/popup-builder-for-quick-commerce.html','guides/popup-builder-for-lead-generation.html','guides/nextjs-popup.html','guides/react-popup.html','guides/astro-popup.html','guides/google-tag-manager-popup.html','guides/static-html-popup.html','guides/bigcommerce-popup.html','guides/framer-popup.html','guides/carrd-popup.html','index.html','studio.html','profile.html','demo.html','migration.html','reset-password.html','leads.html','privacy.html','about.html','contact.html','terms.html','.well-known/security.txt','.well-known/api-catalog','.well-known/ard.json','.well-known/ai-catalog.json','openapi.json','lead-csv.js','leads.js','account.js','app.js','studio.js','reset-password.js','verify-email.html','verify-email.js','popuploom.js','ui.css']){fs.mkdirSync(path.dirname(path.join(out,f)),{recursive:true});fs.copyFileSync(f,path.join(out,f));}
+for(const f of ['ccf2a9f45165c635253d22748df4a573.txt','robots.txt','sitemap.xml','llms.txt','llms-full.txt','templates.html','free-popup-builder-no-limits.html','best-free-popup-builder.html','faq.html','press.html','security.html','guides/install-popups.html','guides/index.html','guides/wordpress-popup.html','guides/wordpress-popup-without-plugin.html','guides/shopify-popup.html','guides/webflow-popup.html','guides/squarespace-wix-popup.html','guides/exit-intent-popup.html','guides/email-signup-popup.html','guides/free-popup-builders-without-pageview-limits.html','guides/collect-and-export-leads.html','guides/popup-not-showing.html','guides/popup-builder-for-ecommerce.html','guides/popup-builder-for-quick-commerce.html','guides/popup-builder-for-lead-generation.html','guides/nextjs-popup.html','guides/react-popup.html','guides/astro-popup.html','guides/google-tag-manager-popup.html','guides/static-html-popup.html','guides/bigcommerce-popup.html','guides/framer-popup.html','guides/carrd-popup.html','guides/popup-lead-webhooks.html','index.html','studio.html','profile.html','demo.html','migration.html','reset-password.html','leads.html','privacy.html','about.html','contact.html','terms.html','.well-known/security.txt','.well-known/api-catalog','.well-known/ard.json','.well-known/ai-catalog.json','openapi.json','lead-csv.js','leads.js','account.js','app.js','studio.js','reset-password.js','verify-email.html','verify-email.js','popuploom.js','ui.css']){fs.mkdirSync(path.dirname(path.join(out,f)),{recursive:true});fs.copyFileSync(f,path.join(out,f));}
 // Public template category pages are generated from scripts/generate-template-pages.cjs.
 // Copy the whole directory so a new category cannot be forgotten in the build list.
 if(fs.existsSync('templates'))fs.cpSync('templates',path.join(out,'templates'),{recursive:true});
@@ -42,8 +42,8 @@ if(metaTags){
 // require a new script URL.
 // Every published version keeps its own frozen bytes (embed-releases/<v>/);
 // the current runtime ships as the newest version. Never overwrite a release.
-const EMBED_CURRENT='1.2.0';
-const EMBED_RELEASES={'1.1.0':'embed-releases/1.1.0/popuploom.js',[EMBED_CURRENT]:'popuploom.js'};
+const EMBED_CURRENT='1.3.0';
+const EMBED_RELEASES={'1.1.0':'embed-releases/1.1.0/popuploom.js','1.2.0':'embed-releases/1.2.0/popuploom.js',[EMBED_CURRENT]:'popuploom.js'};
 const embedDirs=[];
 for(const [version,source] of Object.entries(EMBED_RELEASES)){
   const dir=path.join(out,'embed',version);
@@ -78,8 +78,8 @@ for(const dir of embedDirs){
   const embedHash=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(dir,'popuploom.js'))).digest('hex');
   fs.writeFileSync(path.join(dir,'SHA256SUMS'),embedHash+'  popuploom.js\n');
 }
-// The frozen 1.1.0 release must keep the exact bytes customers already pinned.
-const FROZEN={'1.1.0':'d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5'};
+// Frozen releases must keep the exact bytes customers already pinned.
+const FROZEN={'1.1.0':'d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5','1.2.0':'8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446'};
 for(const [version,expected] of Object.entries(FROZEN)){
   const got=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(out,'embed',version,'popuploom.js'))).digest('hex');
   if(got!==expected)throw new Error('Published embed '+version+' changed: '+got+' != '+expected);

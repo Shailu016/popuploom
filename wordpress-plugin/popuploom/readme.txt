@@ -63,7 +63,8 @@ The embedded runtime requests the saved popup configuration and records views an
 
 == Screenshots ==
 
-1. Settings > PopupLoom with the widget ID field.
+1. The PopupLoom studio on popuploom.com, where you design the popup before pasting its widget ID into this plugin.
+2. The PopupLoom lead inbox (sample rows), with CSV export and signed webhooks.
 
 == Changelog ==
 

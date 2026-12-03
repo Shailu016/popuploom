@@ -172,8 +172,46 @@ async function sendExistingAccountEmail(config, { to }) {
   return postEmail(config, to, renderExistingAccountEmail({ origin: config.origin }));
 }
 
+// New-lead alert. Opt-in per popup from the lead inbox. It names the popup and
+// links to the inbox; it never contains lead data, so a forwarded or leaked
+// alert exposes nothing about the person who filled in the form.
+function buildLeadsUrl(origin, widgetId) {
+  return String(origin).replace(/\/+$/, "") + "/leads.html?id=" + encodeURIComponent(widgetId);
+}
+
+function renderLeadAlertEmail({ popupName, leadsUrl }) {
+  const name = String(popupName || "Untitled popup").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 80) || "Untitled popup";
+  const subject = "New lead on your popup: " + name;
+  const text = [
+    "Your PopupLoom popup \"" + name + "\" has a new lead.",
+    "",
+    "Open your lead inbox to see it:",
+    leadsUrl,
+    "",
+    "You get at most one of these emails per popup every 6 hours, and they never include the lead's details.",
+    "To stop them, untick \"Email me about new leads\" in that inbox."
+  ].join("\n");
+  const html = [
+    '<!doctype html><html lang="en"><body style="margin:0;padding:24px;background:#0A0B10;color:#F5F5F7;font-family:system-ui,-apple-system,Segoe UI,sans-serif">',
+    '<div style="max-width:520px;margin:0 auto;background:#13151D;border:1px solid #262A36;border-radius:14px;padding:28px">',
+    '<p style="margin:0 0 18px;font-size:18px;font-weight:600">You have a new lead</p>',
+    '<p style="margin:0 0 20px;line-height:1.6;color:#C9CCD6">Your popup <strong>' + escapeHtml(name) + '</strong> just captured a new lead.</p>',
+    '<p style="margin:0 0 22px"><a href="' + escapeHtml(leadsUrl) + '" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#FF6A1F;color:#1A1005;font-weight:700;text-decoration:none">Open lead inbox</a></p>',
+    '<p style="margin:0;font-size:12px;line-height:1.6;color:#9DA0AC">At most one alert per popup every 6 hours. Alerts never include the lead\'s details. To stop them, untick &ldquo;Email me about new leads&rdquo; in the inbox.</p>',
+    '</div></body></html>'
+  ].join("");
+  return { subject, text, html };
+}
+
+async function sendLeadAlertEmail(config, { to, popupName, widgetId }) {
+  return postEmail(config, to, renderLeadAlertEmail({ popupName, leadsUrl: buildLeadsUrl(config.origin, widgetId) }));
+}
+
 module.exports = {
   RESEND_ENDPOINT,
+  buildLeadsUrl,
+  renderLeadAlertEmail,
+  sendLeadAlertEmail,
   addressOf,
   normalizeOrigin,
   readConfig,

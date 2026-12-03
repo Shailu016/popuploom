@@ -70,4 +70,4 @@ async function dedupeView(env, widgetId, request, windowMs = 3600000) {
   return row.count === 1;
 }
 
-module.exports = { json, all, rateLimit, emailRateLimit, dedupeView, sha256Hex };
+module.exports = { json, all, rateLimit, emailRateLimit, dedupeView, sha256Hex, enforceLimit };

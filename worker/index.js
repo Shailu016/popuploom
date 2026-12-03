@@ -7,6 +7,7 @@ import passwordReset from "./password-reset.js";
 import sharedReset from "../shared/password-reset.js";
 import email from "../shared/email.js";
 import verifyShared from "../shared/email-verification.js";
+import sessionCookie from "../shared/session-cookie.js";
 import { originCheck, securityHeaders, htmlHeaders } from "./security.js";
 import hostPolicy from "../shared/host-policy.js";
 import markdown from "../shared/markdown.js";
@@ -52,8 +53,8 @@ function clientScheme(request) {
 
 // Explicit public allowlist, same as the Express server's static middleware.
 const PUBLIC_FILES = new Set([
-  "templates.html", "faq.html", "press.html", "security.html", "guides/install-popups.html", "guides/index.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/free-popup-builders-without-pageview-limits.html", "guides/collect-and-export-leads.html", "guides/popup-not-showing.html", "guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "ccf2a9f45165c635253d22748df4a573.txt", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "index.html", "studio.html", "profile.html", "demo.html", "migration.html", "reset-password.html",
-  "leads.html", "privacy.html", "about.html", "contact.html", "terms.html", ".well-known/security.txt", "security.txt", ".well-known/api-catalog", ".well-known/ard.json", ".well-known/ai-catalog.json", "openapi.json", "lead-csv.js", "leads.js", "account.js", "app.js", "studio.js", "reset-password.js", "verify-email.html", "verify-email.js", "popuploom.js", "embed/1.1.0/popuploom.js", "embed/1.1.0/SHA256SUMS", "embed/1.2.0/popuploom.js", "embed/1.2.0/SHA256SUMS", "ui.css", "ads.txt",
+  "templates.html", "faq.html", "press.html", "security.html", "guides/install-popups.html", "guides/index.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/free-popup-builders-without-pageview-limits.html", "guides/collect-and-export-leads.html", "guides/popup-not-showing.html", "guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/popup-lead-webhooks.html", "ccf2a9f45165c635253d22748df4a573.txt", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "index.html", "studio.html", "profile.html", "demo.html", "migration.html", "reset-password.html",
+  "leads.html", "privacy.html", "about.html", "contact.html", "terms.html", ".well-known/security.txt", "security.txt", ".well-known/api-catalog", ".well-known/ard.json", ".well-known/ai-catalog.json", "openapi.json", "lead-csv.js", "leads.js", "account.js", "app.js", "studio.js", "reset-password.js", "verify-email.html", "verify-email.js", "popuploom.js", "embed/1.1.0/popuploom.js", "embed/1.1.0/SHA256SUMS", "embed/1.2.0/popuploom.js", "embed/1.2.0/SHA256SUMS", "embed/1.3.0/popuploom.js", "embed/1.3.0/SHA256SUMS", "ui.css", "ads.txt",
   "templates/email-signup.html", "templates/discount.html", "templates/exit-intent.html", "templates/announcements.html", "templates/engagement.html", "templates/social-proof.html", "templates/age-gates.html", "templates/gamified.html", "templates/seasonal.html", "templates/video.html",
   "free-popup-builder-no-limits.html", "best-free-popup-builder.html", "guides/wordpress-popup-without-plugin.html",
   "templates/exit-intent-popup.html", "templates/discount-popup.html", "templates/email-signup-popup.html", "templates/spin-to-win-popup.html",
@@ -108,6 +109,8 @@ const WIDGET_ROUTES = [
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/submissions\/?$/, "GET", widgets.listSubmissions, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/deliveries\/?$/, "GET", widgets.listWebhookDeliveries, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/test\/?$/, "POST", widgets.testWebhook, true],
+  [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/alerts\/?$/, "GET", widgets.getAlerts, true],
+  [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/alerts\/?$/, "PUT", widgets.putAlerts, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/?$/, "GET", widgets.getWebhook, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/?$/, "PUT", widgets.putWebhook, true],
   [/^\/api\/widgets\/([A-Za-z0-9_-]{3,64})\/webhook\/?$/, "DELETE", widgets.deleteWebhook, true],
@@ -264,7 +267,31 @@ async function resetRoute(c) {
 
 async function logoutRoute(c) {
   await revokeToken(c.env, c.session);
-  return json({ ok: true });
+  return json({ ok: true }, 200, { "Set-Cookie": sessionCookie.clear(c.request.url) });
+}
+
+// Sign out every device, this one included.
+async function logoutAllRoute(c) {
+  await auth.revokeAllSessions(c.env, c.user.id);
+  return json({ ok: true }, 200, { "Set-Cookie": sessionCookie.clear(c.request.url) });
+}
+
+// F-01 migration: a browser that still holds a localStorage token trades it
+// for the HttpOnly cookie once, then forgets it.
+async function sessionRoute(c) {
+  return json({ ok: true }, 200, { "Set-Cookie": sessionCookie.serialize(c.session.token, c.request.url) });
+}
+
+// Every response that issues a session token also sets the cookie.
+async function withSessionCookie(res, pathname, url) {
+  if (!sessionCookie.SESSION_ISSUERS.has(pathname) || res.status < 200 || res.status >= 300) return res;
+  if (res.headers.has("Set-Cookie")) return res;
+  let data = null;
+  try { data = await res.clone().json(); } catch (e) { return res; }
+  if (!data || typeof data.token !== "string") return res;
+  const headers = new Headers(res.headers);
+  headers.append("Set-Cookie", sessionCookie.serialize(data.token, url));
+  return new Response(res.body, { status: res.status, headers });
 }
 
 // Tells the browser whether a Google button can be rendered at all.
@@ -342,6 +369,10 @@ async function handleApi(request, env, ctx, pathname, method, cors) {
     matched = { handler: resendVerificationRoute, limit: resendLimit };
   } else if (pathname === "/api/auth/logout" && method === "POST") {
     matched = { handler: logoutRoute, needsAuth: true };
+  } else if (pathname === "/api/auth/logout-all" && method === "POST") {
+    matched = { handler: logoutAllRoute, needsAuth: true, limit: accountLimit };
+  } else if (pathname === "/api/auth/session" && method === "POST") {
+    matched = { handler: sessionRoute, needsAuth: true };
   } else if (pathname === "/api/auth/config" && method === "GET") {
     matched = { handler: configRoute };
   } else if (pathname === "/api/auth/google" && method === "POST") {
@@ -376,7 +407,7 @@ async function handleApi(request, env, ctx, pathname, method, cors) {
     c.session = await authMiddleware(env, request);
     c.user = c.session.user;
   }
-  const res = await matched.handler(c);
+  const res = await withSessionCookie(await matched.handler(c), pathname, request.url);
   return withHeaders(res, { ...cors, "Cache-Control": "no-store" });
 }
 
@@ -499,6 +530,10 @@ async function serveStatic(request, env, pathname, sec, cors, headOnly) {
 }
 
 export default {
+  // F-08: retry webhook deliveries that failed or were cut off (cron in wrangler.toml).
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(widgets.retryFailedDeliveries(env).catch(e => console.error("[popuploom] webhook retry run failed:", e && e.message)));
+  },
   async fetch(request, env, ctx) {
     let url;
     try {

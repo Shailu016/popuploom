@@ -229,16 +229,25 @@ function findOrCreateGoogleUser(profile) {
   return { user, token: signToken(user) };
 }
 
+function requestUrl(req) {
+  return req.protocol + "://" + req.get("host") + req.originalUrl;
+}
+
 function authMiddleware(req, res, next) {
-  const header = req.headers.authorization || "";
-  const token = header.startsWith("Bearer ") ? header.slice(7) : null;
-  if (!token) return res.status(401).json({ error: "Not authenticated" });
+  const sessionCookie = require("../shared/session-cookie");
+  const cred = sessionCookie.credential(req.headers);
+  if (!cred) return res.status(401).json({ error: "Not authenticated" });
+  // F-01: a cookie session may only change state from this site's own pages.
+  if (cred.source === "cookie" && !sessionCookie.sameOriginUnsafe(req.method, requestUrl(req), req.headers)) {
+    return res.status(403).json({ error: "Cross-site request blocked" });
+  }
+  const token = cred.token;
   try {
     const payload = jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] });
     if (!Number.isSafeInteger(payload.userId) || !Number.isSafeInteger(payload.exp)) throw new Error("Invalid account");
     const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
     if (db.prepare("SELECT token_hash FROM revoked_tokens WHERE token_hash = ?").get(tokenHash)) throw new Error("Revoked session");
-    req.session = { tokenHash, expiresAt: payload.exp };
+    req.session = { tokenHash, expiresAt: payload.exp, token, source: cred.source };
     const row = db.prepare("SELECT id, email, token_version FROM users WHERE id = ?").get(payload.userId);
     if (!row || (payload.tokenVersion === undefined ? 0 : payload.tokenVersion) !== row.token_version) throw new Error("Revoked session");
     req.user = { id: row.id, email: row.email };

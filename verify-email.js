@@ -55,7 +55,13 @@
         setStatus(data.error || "This verification link is invalid or has expired.", "error");
         return;
       }
-      try { localStorage.setItem("pf.token", data.token); } catch (e) {}
+      // The server set the HttpOnly session cookie. Keep only a random
+      // "signed in" marker here, never the token itself (F-01).
+      try {
+        var marker = new Uint8Array(12);
+        crypto.getRandomValues(marker);
+        localStorage.setItem("pf.token", "c:" + Array.prototype.map.call(marker, function (b) { return (b + 256).toString(16).slice(1); }).join(""));
+      } catch (e) {}
       token = "";
       show(done);
       setStatus(data.message || "Email verified. You are signed in.", "ok");

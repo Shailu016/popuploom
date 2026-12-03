@@ -13,6 +13,10 @@
   el('more').onclick=()=>load(false);el('refresh').onclick=()=>load(true);
   el('cancel').onclick=()=>controller&&controller.abort();
   el('export').onclick=async function(){if(busy||exporting)return;exporting=true;controller=new AbortController();controls();var token=PF.auth.getToken();try{var all=[],before=null;for(;;){var batch=await page(500,before,controller.signal);all=all.concat(batch);status('Preparing CSV: '+all.length+' leads…');if(batch.length<500)break;var next=batch[batch.length-1].id;if(before!==null&&next>=before)throw Error('Pagination did not advance; export stopped.');before=next;}if(controller.signal.aborted)throw Error('Export cancelled.');if(PF.auth.getToken()!==token)throw Error('Your session changed. Export stopped.');var url=URL.createObjectURL(new Blob([csv(all)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='popuploom-leads-'+id+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Exported '+all.length+' leads.');}catch(e){status(e.name==='AbortError'?'Export cancelled.':e.message);}finally{exporting=false;controls();}};
+  function alertStatus(t){el('alertStatus').textContent=t;}
+  function alertRequest(opts){opts=opts||{};return fetch(PF.apiBase+'/api/widgets/'+encodeURIComponent(id)+'/alerts',{cache:'no-store',method:opts.method||'GET',body:opts.body,headers:Object.assign({'Content-Type':'application/json'},PF.auth.headers())});}
+  async function loadAlerts(){try{var r=await alertRequest();if(!r.ok)return;var d=await r.json();el('alertNewLead').checked=!!d.newLead;el('alertPanel').hidden=false;}catch(e){}}
+  el('alertNewLead').onchange=async function(){var box=el('alertNewLead'),on=box.checked;box.disabled=true;alertStatus('Saving…');try{var r=await alertRequest({method:'PUT',body:JSON.stringify({newLead:on})});var d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Could not save the alert setting.');box.checked=!!d.newLead;alertStatus(d.newLead?'Alerts on. We will email you when a new lead arrives.':'Alerts off.');}catch(e){box.checked=!on;alertStatus(e.message);}finally{box.disabled=false;}};
   var webhookReady=false;
   function whStatus(t){el('webhookStatus').textContent=t;}
   function whApply(w){webhookReady=!!w;el('webhookUrl').value=w?w.url:'';el('webhookEnabled').checked=w?w.enabled:true;el('webhookSecretWrap').hidden=!w;el('webhookSecret').textContent=w?w.secret:'';el('webhookTest').disabled=!w;el('webhookRotate').disabled=!w;el('webhookDelete').disabled=!w;}
@@ -24,10 +28,16 @@
   async function removeWebhook(){if(!confirm('Remove this webhook and its delivery log?'))return;try{var r=await whRequest('',{method:'DELETE'});var d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Could not remove webhook.');whApply(null);whStatus('Webhook removed.');var table=el('webhookDeliveries');table.hidden=true;table.tBodies[0].replaceChildren();}catch(e){whStatus(e.message);}}
   function copySecret(){var s=el('webhookSecret').textContent;if(!s)return;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(()=>whStatus('Secret copied.'),()=>whStatus('Copy failed; select the secret manually.'));else whStatus('Select the secret and copy it manually.');}
   el('webhookSave').onclick=()=>saveWebhook(false);el('webhookRotate').onclick=()=>saveWebhook(true);el('webhookTest').onclick=testWebhook;el('webhookDelete').onclick=removeWebhook;el('webhookCopy').onclick=copySecret;
-  addEventListener('storage',e=>{if(e.key==='pf.token'&&e.newValue!==session){if(controller)controller.abort();rows=[];render();el('more').hidden=true;el('signin').hidden=false;el('webhookPanel').hidden=true;status('Session changed. Sign in and reopen this inbox.');controls();}});
+  addEventListener('storage',e=>{if(e.key==='pf.token'&&e.newValue!==session){if(controller)controller.abort();rows=[];render();el('more').hidden=true;el('signin').hidden=false;el('webhookPanel').hidden=true;el('alertPanel').hidden=true;status('Session changed. Sign in and reopen this inbox.');controls();}});
   addEventListener('pagehide',()=>controller&&controller.abort());
   if(!/^[A-Za-z0-9_-]{3,64}$/.test(id||'')){status('Choose a popup from My popups to view its leads.');el('refresh').disabled=true;return;}
   if(!PF.auth.isAuthed()){status('Sign in to view your captured leads.');el('signin').hidden=false;el('refresh').disabled=true;return;}
-  fetch(PF.apiBase+'/api/widgets/'+encodeURIComponent(id),{headers:PF.auth.headers()}).then(r=>r.ok?r.json():null).then(w=>{if(w)el('widgetName').textContent=w.name;}).catch(()=>{});
-  load(true);loadWebhook();
+  // Wait for a one-time move of an old stored token into the session cookie,
+  // then remember the session marker this inbox was opened with.
+  Promise.resolve(PF.auth.ready).then(function(){
+    session=PF.auth.getToken();
+    if(!session){status('Sign in to view your captured leads.');el('signin').hidden=false;el('refresh').disabled=true;return;}
+    fetch(PF.apiBase+'/api/widgets/'+encodeURIComponent(id),{headers:PF.auth.headers()}).then(r=>r.ok?r.json():null).then(w=>{if(w)el('widgetName').textContent=w.name;}).catch(()=>{});
+    load(true);loadAlerts();loadWebhook();
+  });
 })();

@@ -1,5 +1,5 @@
 /*!
- * PopupLoom: self-serve popup runtime (v1.2)
+ * PopupLoom: self-serve popup runtime (v1.3)
  * Drop-in widget engine. No dependencies. Everything rendered by this file.
  * Served at /popuploom.js and, as an immutable release, at /embed/<version>/popuploom.js.
  * Usage: <div data-popuploom="<hosted widget id>"></div><script src="popuploom.js"></script>
@@ -1019,7 +1019,7 @@
   PopupInstance.prototype.mount = function (stage) { this.stage = stage; this.preview = true; };
 
   window.PopupLoom = Runtime;
-  Runtime.version = "1.2.0";
+  Runtime.version = "1.3.0";
   Runtime.show = function (cfg, options) {
     if (!Runtime.EncodeDemo) Runtime.encodeCfg = encodeCfg;
     var inst = new PopupInstance(cfg, null);
@@ -1125,8 +1125,28 @@
     } catch (e) {}
   }
 
+  // 1.3.0: tag managers whose sandbox cannot add elements (such as a Google
+  // Tag Manager community template) list hosted widget ids in
+  // window.POPUPLOOM_WIDGETS before loading this script. Each id gets a mount
+  // node at the end of <body> unless the page already has one for it.
+  function mountQueued() {
+    var queue = window.POPUPLOOM_WIDGETS;
+    if (!queue || typeof queue.length !== "number" || !document.body) return;
+    var present = {};
+    document.querySelectorAll("[data-popuploom]").forEach(function (n) { present[String(n.getAttribute("data-popuploom")).trim()] = true; });
+    for (var i = 0; i < queue.length && i < 20; i++) {
+      var id = String(queue[i] == null ? "" : queue[i]).trim();
+      if (!isHostedRef(id) || present[id]) continue;
+      present[id] = true;
+      var node = document.createElement("div");
+      node.setAttribute("data-popuploom", id);
+      document.body.appendChild(node);
+    }
+  }
+
   function boot() {
     clearLegacyLeadCache();
+    mountQueued();
     document.querySelectorAll("[data-popuploom]").forEach(function (node) {
       if (isReady(node)) return;
       setReady(node, "loading");
