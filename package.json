@@ -17,7 +17,8 @@
     "indexnow": "node scripts/indexnow.cjs",
     "seo:scorecard": "node scripts/seo-scorecard.cjs",
     "sitemap:lastmod": "node scripts/sitemap-lastmod.cjs",
-    "security:scan": "node scripts/secret-scan.cjs"
+    "security:scan": "node scripts/secret-scan.cjs",
+    "funnel": "node scripts/funnel.cjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

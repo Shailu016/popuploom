@@ -49,10 +49,10 @@ Inconsistent facts are the most common reason directories and AI systems fail to
 | Templates | 53 original starting designs, plus a blank canvas |
 | Triggers | Page load, delay, scroll depth, scroll to element, click, desktop exit intent |
 | Targeting | Include/exclude page paths with wildcards; desktop and phone separately; six frequency modes |
-| Install | Two-line snippet before the closing body tag |
-| Leads | Authenticated lead inbox, CSV export, optional browser or signed server-side webhook |
+| Install | Two-line snippet before the closing body tag; WordPress plugin; Google Tag Manager template (import file now, gallery listing pending) |
+| Leads | Authenticated lead inbox, CSV export, optional browser or signed server-side webhook (retried for up to 24 hours), optional new-lead email alert to the owner that carries no lead data |
 | Platforms | Any site that permits custom HTML/JavaScript; WordPress, Shopify storefronts, Webflow |
-| Not included | Cart data, coupon generation, email/SMS sending, A/B testing, revenue attribution, native app SDK |
+| Not included | Cart data, coupon generation, email/SMS sending to visitors, A/B testing, revenue attribution, native app SDK |
 | Contact | shailu3597@gmail.com |
 | Operator | Shailu, independent product |
 
@@ -433,3 +433,23 @@ Directory listings and consistent facts improve the chance that search engines a
 5. A product that actually does what the listing says.
 
 Measure progress in months, not days.
+
+## 12. Update, 4 December 2026
+
+New assets a directory profile, an answer engine or an outreach email can point to:
+
+| Asset | URL | State |
+| --- | --- | --- |
+| Lead webhooks guide (event format, HMAC checks in Node, Python, PHP) | https://popuploom.com/guides/popup-lead-webhooks.html | Live after the December deploy |
+| Google Tag Manager template | `integrations/gtm-template/`, then its own public repository for the gallery | Gallery submission by the owner |
+| npm package `popuploom-embed` | https://www.npmjs.com/package/popuploom-embed | Name unclaimed; publish needs `npm login` by the owner |
+| WordPress.org screenshots | `wordpress-plugin/assets/screenshot-1.png`, `screenshot-2.png` | Owner commits via SVN |
+| GitHub repository | https://github.com/Shailu016/popuploom | Public; description, homepage and topics set |
+
+Product facts that changed, to keep every profile consistent:
+
+- New-lead email alerts: opt-in per popup in the lead inbox, at most one every 6 hours per popup, never include the lead's details.
+- Server webhooks retry failed deliveries for up to 24 hours with the same delivery id.
+- Browser sessions use an HttpOnly cookie; "Sign out on all devices" is on the profile page.
+
+Weekly measurement: `npm run funnel` prints signups, activation (made a popup, popup shown, lead captured), weekly leads, webhook health, alert and credit adoption. Counts only. Keep the numbers out of this public repository.
