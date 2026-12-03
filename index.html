@@ -27,6 +27,7 @@
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable PopupLoom summary">
 <link rel="stylesheet" href="./ui.css">
 <script>document.documentElement.className += " js";</script>
+<script>if (location.hash === "#dash") location.replace("/my-popups.html");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://popuploom.com/#organization","name":"PopupLoom","url":"https://popuploom.com/","description":"PopupLoom is a free website popup builder with a visual editor, 53 templates, hosted embed code and optional lead capture.","logo":{"@type":"ImageObject","url":"https://popuploom.com/assets/press/popuploom-logo-512.png","width":512,"height":512},"founder":{"@type":"Person","name":"Shailu016"},"email":"support@popuploom.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@popuploom.com","url":"https://popuploom.com/contact.html"}},{"@type":"WebSite","@id":"https://popuploom.com/#website","name":"PopupLoom","url":"https://popuploom.com/","publisher":{"@id":"https://popuploom.com/#organization"}},{"@type":"SoftwareApplication","@id":"https://popuploom.com/#app","name":"PopupLoom","url":"https://popuploom.com/","applicationCategory":"BusinessApplication","applicationSubCategory":"Popup Builder","operatingSystem":"Web browser","isAccessibleForFree":true,"screenshot":"https://popuploom.com/assets/press/popuploom-templates-desktop.png","description":"PopupLoom is a free website popup builder with a visual editor, 53 templates, saved designs, website embed code and lead capture.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["53 popup templates","Visual popup editor","Website embed code","Page and device targeting","Lead capture"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is PopupLoom?","acceptedAnswer":{"@type":"Answer","text":"PopupLoom is a free website popup builder with a visual editor, 53 templates, saved designs, website embed code and lead capture."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"You can design and preview popups as a guest. Create an account to save popups online and get installation code. Guest drafts are stored in your browser."}},{"@type":"Question","name":"How do I add a popup to my website?","acceptedAnswer":{"@type":"Answer","text":"Save your design, open Publish in the studio, and copy the installation code. Paste the widget div and script before the closing body tag of your website."}},{"@type":"Question","name":"Can I use PopupLoom with WordPress, Shopify or Webflow?","acceptedAnswer":{"@type":"Answer","text":"You can install the embed where your platform permits custom HTML or theme code. WordPress Custom HTML, Shopify theme code and Webflow embeds are options, depending on your plan and permissions. Popups placed inside an iframe cannot extend outside that iframe."}},{"@type":"Question","name":"What popup triggers are available?","acceptedAnswer":{"@type":"Answer","text":"Choose a page-load, delay, scroll-depth, scroll-to-element, click or desktop exit-intent trigger. Configure page targeting, device settings and frequency rules for each popup."}},{"@type":"Question","name":"Where are captured leads stored?","acceptedAnswer":{"@type":"Answer","text":"Responses submitted through installed hosted popups are stored in the PopupLoom database and associated with your saved widget. Your account controls access to your widget data. Optional client-side webhook URLs are visible to website visitors and must not contain private credentials."}},{"@type":"Question","name":"Does PopupLoom guarantee better conversions?","acceptedAnswer":{"@type":"Answer","text":"No. Results depend on your audience, offer, placement and timing. Test designs on your website and respect visitor preferences."}}]}]}</script>
 <!--pl:fonts--><link rel="preload" href="/assets/fonts/bricolage-grotesque-normal-latin.a79fdb52d4.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-normal-latin.19f9c92546.woff2" as="font" type="font/woff2" crossorigin><!--/pl:fonts-->
 </head>
@@ -40,7 +41,7 @@
       <a href="#templates">Templates</a>
       <a href="/free-popup-builder-no-limits.html">No limits</a>
       <a href="#features">Features</a>
-      <a href="#dash">My popups</a>
+      <a href="/my-popups.html">My popups</a>
       <a href="#docs">Docs</a>
       <a href="/guides/">Guides</a>
     </div>
@@ -270,37 +271,6 @@
       <div class="feat rv"><span class="fnum">07 · Performance</span><h3>Lazy render, light hit</h3><p>Nothing loads until the popup is summoned. Slow pages stay fast. Animation styles are opt-in, not forced.</p></div>
       <div class="feat wide rv"><span class="fnum">08 · Re-entry</span><h3>Sticky door-knock button</h3><p>A round, discreet button that re-opens the popup anytime. Good for deals that deserve a second look.</p></div>
       <div class="feat rv"><span class="fnum">09 · Signals</span><h3>Signals you can actually use</h3><p>Open/submit events stream to GTM's data layer when present, and every view is tallied under My popups.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="dash">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="kicker">Your shelf</div>
-      <div class="sec-title-row">
-        <h2 class="h-sec">My popups</h2>
-        <div class="sec-title-actions">
-          <button class="btn small" id="btnImport">Import file</button>
-          <button class="btn small" id="btnExportLeads">Export leads (.csv)</button>
-          <button class="btn small" id="btnExportAll">Backup popups (.json)</button>
-        </div>
-      </div>
-      <p class="sub" style="max-width:72ch">Your popups live in your account, so they follow you between browsers. Each saved popup gets its own install code, and studio edits sync to the live site.</p>
-    </div>
-    <div id="dashNotice" class="card rv" style="display:none;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;border-color:rgba(255,106,31,.28)">
-      <div style="flex:1;min-width:240px"><b>You're browsing as a guest.</b> <span class="mut">Drafts stay in this browser and can't be installed on a website until you have an account.</span></div>
-      <button class="btn small primary" data-open-auth>Create a free account</button>
-    </div>
-    <div class="card dash rv" id="dashWrap">
-      <div id="dashEmpty" class="empty" style="display:block">
-        <div class="big16">∅</div>
-        <b>The shelf is empty.</b><br>Grab a template above and your first popup will appear here.
-      </div>
-      <table id="dashTable" style="display:none">
-        <thead><tr><th>Name</th><th>Build</th><th>Status</th><th>Views</th><th>Leads saved</th><th>Updated</th><th style="text-align:right">Actions</th></tr></thead>
-        <tbody id="dashRows"></tbody>
-      </table>
     </div>
   </div>
 </section>
@@ -554,160 +524,8 @@
     if (btn) btn.textContent = "Hide";
   }
 
-  /* ---------- dashboard ---------- */
-  var dashRequest = 0;
-  async function refreshDash() {
-    var request = ++dashRequest;
-    try {
-    var list = (await PF.store.loadAll()).sort(function (a, b) { return new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime(); });
-    // fetch submission counts in parallel
-    await Promise.all(list.map(async function (w) {
-      if (!PF.auth.isAuthed()) {
-        try { w.submissions = await PF.store.submissions(w.id); } catch (e) { w.submissions = []; }
-      }
-    }));
-    if (request !== dashRequest) return;
-    var empty = document.getElementById("dashEmpty");
-    var table = document.getElementById("dashTable");
-    var rows = document.getElementById("dashRows");
-    if (!list.length) { empty.style.display = "block"; table.style.display = "none"; return; }
-    empty.style.display = "none"; table.style.display = "table";
-    rows.innerHTML = "";
-    list.forEach(function (w) {
-      var t = PF.templates.find(function (x) { return x.id === (w.cfg && w.cfg.template || "blank"); });
-      var subs = PF.auth.isAuthed() ? Number(w.submissionCount) || 0 : (w.submissions || []).length;
-      var tr = document.createElement("tr");
-      tr.innerHTML =
-        "<td><b>" + esc(w.name) + "</b></td>" +
-        "<td>" + esc((t && t.name) || (w.cfg && w.cfg.template) || "custom") + "</td>" +
-        "<td><span class='pill live'>" + (PF.auth.isAuthed() ? "cloud" : "local") + "</span></td>" +
-        "<td><b>" + (Number(w.viewCount) || 0) + "</b></td>" +
-        "<td>" + subs + "</td>" +
-        "<td>" + new Date(w.updatedAt || 0).toLocaleDateString() + "</td>" +
-        "<td style='text-align:right;white-space:nowrap'>" +
-        "<button class='btn small' data-leads='" + esc(w.id) + "'>Leads</button> " +
-        "<button class='btn small' data-edit='" + esc(w.id) + "'>Edit</button> " +
-        "<button class='btn small' data-copy='" + esc(w.id) + "'>Install code</button> " +
-        "<button class='btn small danger' data-del='" + esc(w.id) + "'>Delete</button></td>";
-      rows.appendChild(tr);
-    });
-    } catch (e) { toast("Could not load your popups: " + e.message, false); }
-  }
-  document.getElementById("dashWrap").addEventListener("click", async function (e) {
-    var ed = e.target.closest("[data-edit]");
-    var cp = e.target.closest("[data-copy]");
-    var dl = e.target.closest("[data-del]");
-    var lead = e.target.closest("[data-leads]");
-    if (lead) location.href = "./leads.html?id=" + encodeURIComponent(lead.getAttribute("data-leads"));
-    if (ed) location.href = "./studio.html?id=" + ed.getAttribute("data-edit");
-    if (cp) {
-      if (!PF.auth.isAuthed()) {
-        toast("Create a free account to get this popup's install code", false);
-        if (window.openAuthModal) window.openAuthModal();
-        return;
-      }
-      copyToClipboard(PF.snippet(cp.getAttribute("data-copy")));
-      toast("Install code copied. Paste it once before </body>", true);
-    }
-    if (dl) {
-      try {
-      if (confirm("Delete this saved popup? This can't be undone.")) {
-        await PF.store.remove(dl.getAttribute("data-del"));
-        refreshDash();
-        toast("Deleted", true);
-      }
-      } catch (err) { toast(err.message || "Delete failed", false); }
-    }
-  });
-  document.getElementById("btnExportLeads").onclick = async function () {
-    var btn = document.getElementById("btnExportLeads");
-    var label = btn.textContent;
-    if (!PF.auth.isAuthed()) { toast("Sign in to export captured leads", false); return; }
-    btn.disabled = true;
-    try {
-      btn.textContent = "Preparing leads…";
-      var rows = await PF.leads.all(function (count) {
-        btn.textContent = "Preparing " + count + " leads…";
-      });
-      if (!rows.length) { toast("No leads captured yet", false); return; }
-      var url = URL.createObjectURL(new Blob([PF.leads.csv(rows)], { type: "text/csv;charset=utf-8" }));
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "popuploom-leads-all-" + new Date().toISOString().slice(0, 10) + ".csv";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      toast("Exported " + rows.length + " leads", true);
-    } catch (err) {
-      toast(err.message || "Could not export leads", false);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = label;
-    }
-  };
-  document.getElementById("btnExportAll").onclick = async function () {
-    var data = JSON.stringify(await PF.store.loadAll(), null, 2);
-    var blob = new Blob([data], { type: "application/json" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "popuploom-widgets-backup.json";
-    a.click();
-    toast("Backup downloaded", true);
-  };
-  document.getElementById("btnImport").onclick = function () {
-    var input = document.createElement("input");
-    input.type = "file"; input.accept = ".json,application/json";
-    input.onchange = async function () {
-      var f = input.files[0]; if (!f) return;
-      f.text().then(async function (txt) {
-        try {
-          var list = JSON.parse(txt);
-          if (!Array.isArray(list) || list.length > 200) throw new Error("bad file");
-          for (var i = 0; i < list.length; i++) {
-            if (list[i] && list[i].cfg) {
-              // A recovered backup creates copies; it must never overwrite a
-              // newer draft or account-owned widget with a matching old ID.
-              var imported = JSON.parse(JSON.stringify(list[i]));
-              imported.id = PF.uid();
-              await PF.store.save(imported);
-            }
-          }
-          refreshDash();
-          toast("Imported " + list.length + " widget(s)", true);
-        } catch (err) { toast("Couldn't read that file", false); }
-      });
-    };
-    input.click();
-  };
-
-  /* helpers */
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function copyToClipboard(text) {
-    var fallback = function () {
-      var ta = document.createElement("textarea");
-      ta.value = text; document.body.appendChild(ta);
-      ta.select(); try { document.execCommand("copy"); } catch (e) {}
-      ta.remove();
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(fallback);
-    else fallback();
-  }
-
   /* ---- auth modal (shared behaviour from app.js) ---- */
-  var authUI = PF.mountAuthUI({
-    buttonId: "btnAuth",
-    onAuthChange: function () {
-      updateDashNotice();
-      refreshDash();
-    }
-  });
-
-  function updateDashNotice() {
-    var n = document.getElementById("dashNotice");
-    if (n) n.style.display = PF.auth.isAuthed() ? "none" : "flex";
-  }
-  updateDashNotice();
+  var authUI = PF.mountAuthUI({ buttonId: "btnAuth", onAuthChange: function () {} });
 
   // Show the real install snippet in the docs section for this host.
   var docCode = document.getElementById("docCode");
@@ -775,11 +593,10 @@
   // if a stored token is expired or the account is gone, drop it and show guest state
   if (PF.auth.isAuthed()) {
     PF.auth.me().then(function (u) {
-      if (!u) { updateAuthButton(); refreshDash(); }
+      if (!u) updateAuthButton();
     }).catch(function (e) { toast(e.message || "Could not check your session", false); });
   }
 
-  refreshDash();
 })();
 </script>
 </body>

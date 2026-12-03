@@ -67,7 +67,7 @@ plan. This zone is on Free, so the feature is implemented at the origin instead:
 - Public HTML pages return `text/markdown; charset=utf-8` when the request sends
   `Accept: text/markdown`, with `Vary: Accept`.
 - HTML remains the default for browsers and for `Accept: text/html`.
-- `/studio.html`, `/profile.html`, `/leads.html`, `/reset-password.html`,
+- `/studio.html`, `/profile.html`, `/leads.html`, `/my-popups.html`, `/reset-password.html`,
   `/verify-email.html` and `/migration.html` stay HTML-only.
 - Conversion is conservative: title/description frontmatter, headings, paragraphs,
   lists, links (absolute), inline code, fenced code, tables, images, blockquotes.
