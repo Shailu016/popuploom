@@ -4,7 +4,7 @@ Free website popup builder with a visual editor, popup templates, hosted embeds,
 
 Canonical site: **https://popuploom.com/**
 
-> The private repository is named `popuploom`. The Worker service and D1 database keep the names they were created with. Those are infrastructure names, not visible branding, and keeping them preserves existing deployments and data.
+> The public repository is named `popuploom`. The Worker service and D1 database keep the names they were created with. Those are infrastructure names, not visible branding, and keeping them preserves existing deployments and data.
 
 ---
 
@@ -339,7 +339,7 @@ const expected = crypto.createHmac("sha256", secret).update(t + "." + rawBody).d
 if (!crypto.timingSafeEqual(Buffer.from(v1, "hex"), Buffer.from(expected, "hex"))) throw new Error("Bad signature");
 ```
 
-Delivery rules: HTTPS only, private/localhost addresses rejected, redirects not followed, 6-second timeout, up to three attempts with short backoff, retrying network errors, 408, 429 and 5xx responses. `POST /webhook/test` sends a sample event, and the delivery table records status, attempts, HTTP response and errors. Disabled endpoints receive nothing, and duplicate `requestId` submissions do not deliver twice. This is retried background delivery, not a durable queue; use the delivery log to detect failures. `ALLOW_INSECURE_WEBHOOKS=true` is only for local testing and permits HTTP (including loopback).
+Delivery rules: HTTPS only, private/localhost addresses rejected, redirects not followed, 6-second timeout, up to three attempts with short backoff, retrying network errors, 408, 429 and 5xx responses. On Cloudflare, a 5-minute cron then retries failed or interrupted lead events from the D1 delivery log (about 5, 20 and 80 minutes after each failed round, up to 12 attempts within 24 hours, same delivery id). `POST /webhook/test` sends a sample event, and the delivery table records status, attempts, HTTP response and errors. Disabled endpoints receive nothing, and duplicate `requestId` submissions do not deliver twice. The local Express server keeps only the in-request attempts. Signature checks in Node, Python and PHP: [guides/popup-lead-webhooks.html](https://popuploom.com/guides/popup-lead-webhooks.html). `ALLOW_INSECURE_WEBHOOKS=true` is only for local testing and permits HTTP (including loopback).
 
 Your account supports password changes and permanent account deletion after current-password verification, or a matching Google identity for Google-only account deletion. Password changes invalidate existing sessions. Account deletion cascades to saved widgets and their leads. Export before deleting.
 
