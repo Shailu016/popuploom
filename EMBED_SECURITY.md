@@ -1,7 +1,7 @@
 # Embed runtime security
 
 Updated: 2026-11-07
-Runtime: `popuploom.js` 1.2.0 (current); 1.1.0 frozen
+Runtime: `popuploom.js` 1.3.0 (current, used by the GTM template); 1.2.0 (install snippets) and 1.1.0 frozen
 
 ## Install contract
 
@@ -19,7 +19,8 @@ A saved widget produces two lines:
 
 ## Versioning and integrity
 
-- `/embed/1.2.0/popuploom.js` is the current release and is immutable for the life of that version.
+- `/embed/1.3.0/popuploom.js` is the current release and is immutable for the life of that version. It adds one entry point: hosted widget ids listed in `window.POPUPLOOM_WIDGETS` get a mount node (max 20, invalid ids ignored), so a sandboxed tag manager template can install a popup without adding elements.
+- `/embed/1.2.0/popuploom.js` is frozen: its exact bytes live in `embed-releases/1.2.0/` and the build fails if they change (sha256 `8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446`). Install snippets point here.
 - `/embed/1.1.0/popuploom.js` is frozen: its exact bytes live in `embed-releases/1.1.0/` and the build fails if they change (sha256 `d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5`). The WordPress plugin and the npm integration still pin 1.1.0.
 - Each version directory publishes `SHA256SUMS` for `popuploom.js`.
 - `/popuploom.js` is a mutable alias of the current release; never put SRI on it.

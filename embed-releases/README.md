@@ -8,3 +8,8 @@ A new runtime ships as a new version directory built from `popuploom.js`
 
 - `1.1.0/popuploom.js` - byte-identical to the live release on 2026-11-18
   (sha256 d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5).
+- `1.2.0/popuploom.js` - byte-identical to the live release on 2026-12-04
+  (sha256 8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446).
+  Install snippets still point here.
+- `1.3.0` is the current `popuploom.js`: adds `window.POPUPLOOM_WIDGETS` for
+  sandboxed tag managers (used by `integrations/gtm-template`).
