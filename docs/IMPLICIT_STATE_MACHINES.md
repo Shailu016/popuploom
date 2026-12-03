@@ -222,7 +222,7 @@ accounts created by `findOrCreateGoogleUser`).
   `Date.now() - verifiedAt < 300000`.
 - Password change bumps `token_version`; account deletion removes the user row, so
   every later token lookup fails. The client clears the token and redirects to
-  `/#dash` in both cases.
+  `/my-popups.html` in both cases.
 - Delete requires a native `confirm()` plus typing the account email, which the server
   re-checks (`worker/auth.js:376-388`).
 

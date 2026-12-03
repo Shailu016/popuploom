@@ -317,7 +317,7 @@ for (const file of [...DOC, ...CHROME_ONLY, "index.html"]) {
   if (out !== raw) { fs.writeFileSync(abs, out); n++; }
 }
 // App pages keep their own chrome; only their font links change.
-for (const file of ["studio.html", "profile.html", "reset-password.html", "verify-email.html"]) {
+for (const file of ["studio.html", "profile.html", "my-popups.html", "reset-password.html", "verify-email.html"]) {
   const abs = path.join(root, file);
   if (!fs.existsSync(abs)) continue;
   const raw = fs.readFileSync(abs, "utf8");

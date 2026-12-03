@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>My popups | PopupLoom</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/ui.css">
+<!--pl:fonts--><link rel="preload" href="/assets/fonts/bricolage-grotesque-normal-latin.a79fdb52d4.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-normal-latin.19f9c92546.woff2" as="font" type="font/woff2" crossorigin><!--/pl:fonts-->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="site-nav">
+  <div class="wrap inner">
+    <a class="logo" href="/"><span class="mark"><svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="12.2" cy="16" r="5.4"/><circle cx="19.8" cy="16" r="5.4"/></svg></span> Popup<span><i>Loom</i></span></a>
+    <div class="nav-links">
+      <a href="/#templates">Templates</a>
+      <a href="/free-popup-builder-no-limits.html">No limits</a>
+      <a href="/#features">Features</a>
+      <a href="/my-popups.html" aria-current="page">My popups</a>
+      <a href="/#docs">Docs</a>
+      <a href="/guides/">Guides</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn primary small" href="/studio.html?tpl=blank">Open the studio</a>
+      <button class="btn small ghost" id="btnAuth" onclick="openAuthModal()">Sign in</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section id="dash">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Your shelf</div>
+      <div class="sec-title-row">
+        <h1 class="h-sec">My popups</h1>
+        <div class="sec-title-actions">
+          <button class="btn small" id="btnImport">Import file</button>
+          <button class="btn small" id="btnExportLeads">Export leads (.csv)</button>
+          <button class="btn small" id="btnExportAll">Backup popups (.json)</button>
+        </div>
+      </div>
+      <p class="sub" style="max-width:72ch">Your popups live in your account, so they follow you between browsers. Each saved popup gets its own install code, and studio edits sync to the live site.</p>
+    </div>
+    <div id="dashNotice" class="card" style="display:none;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;border-color:rgba(255,106,31,.28)">
+      <div style="flex:1;min-width:240px"><b>You're browsing as a guest.</b> <span class="mut">Drafts stay in this browser and can't be installed on a website until you have an account.</span></div>
+      <button class="btn small primary" data-open-auth>Create a free account</button>
+    </div>
+    <div class="card dash" id="dashWrap">
+      <div id="dashEmpty" class="empty" style="display:block">
+        <div class="big16">∅</div>
+        <b>The shelf is empty.</b><br><a href="/templates.html">Grab a template</a> and your first popup will appear here.
+      </div>
+      <table id="dashTable" style="display:none">
+        <thead><tr><th>Name</th><th>Build</th><th>Status</th><th>Views</th><th>Leads saved</th><th>Updated</th><th style="text-align:right">Actions</th></tr></thead>
+        <tbody id="dashRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--pl:footer--><footer class="site-foot"><div class="wrap"><div class="foot-grid">
+<div class="foot-brand"><a class="logo" href="/"><span class="mark"><svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="12.2" cy="16" r="5.4"/><circle cx="19.8" cy="16" r="5.4"/></svg></span> Popup<span><i>Loom</i></span></a><p>A free website popup builder with 53 editable templates, a visual studio and a lead inbox. No pageview cap, no credit card.</p><p><a class="btn primary small" href="/studio.html?tpl=blank">Open the studio</a></p></div>
+<div><p class="foot-h">Product</p><ul><li><a href="/studio.html?tpl=blank">Popup studio</a></li><li><a href="/templates.html">All 53 templates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/free-popup-builder-no-limits.html">No pageview limits</a></li><li><a href="/best-free-popup-builder.html">Nine-point checklist</a></li></ul></div>
+<div><p class="foot-h">Guides</p><ul><li><a href="/guides/install-popups.html">Add a popup to your site</a></li><li><a href="/guides/wordpress-popup.html">WordPress</a></li><li><a href="/guides/shopify-popup.html">Shopify</a></li><li><a href="/guides/webflow-popup.html">Webflow</a></li><li><a href="/guides/popup-builder-for-ecommerce.html">Ecommerce</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+<div><p class="foot-h">Project</p><ul><li><a href="/about.html">About</a></li><li><a href="https://www.linkedin.com/in/shailendra-yadav-3234a11b5" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/Shailu016" rel="me noopener" target="_blank">GitHub</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/security.html">Security</a></li><li><a href="/press.html">Press kit</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+</div><p class="foot-legal">PopupLoom is an independent product. Template offers, codes and countdowns are sample copy; every claim a site publishes must be true and is the site owner's responsibility.</p></div></footer><!--/pl:footer-->
+
+<div class="toast" id="toast"></div>
+
+<!-- Auth modal -->
+<div id="authModal" class="modal">
+  <div class="modal-card">
+    <h3 id="authTitle">Sign in</h3>
+    <p class="mut" id="authSub" style="font-size:13.5px;margin:0 0 20px">Welcome back. Your saved popups and install codes are waiting.</p>
+    <!-- Sign-in fields are added by app.js when the dialog opens. -->
+    <div id="authErr" style="color:var(--danger);font-size:13px;margin-bottom:12px;display:none"></div>
+    <button class="btn primary" style="width:100%;margin-bottom:12px" id="authSubmit" onclick="submitAuth()">Sign in</button>
+    <div style="text-align:center;font-size:13.5px" class="mut">
+      <span id="authSwitchText">New to PopupLoom?</span>
+      <button type="button" onclick="toggleAuthMode()" style="border:0;background:none;padding:0;cursor:pointer;color:var(--acc);font-weight:600;font-size:inherit;font-family:inherit" id="authSwitchLink">Create one</button>
+    </div>
+    <div style="text-align:center;margin-top:16px">
+      <button type="button" onclick="closeAuthModal()" class="mut" style="border:0;background:none;padding:0;cursor:pointer;font-size:12.5px;font-family:inherit">Keep browsing as a guest</button>
+    </div>
+  </div>
+</div>
+
+<script src="/popuploom.js"></script>
+<script src="/lead-csv.js"></script>
+<script src="/app.js"></script>
+<script src="/my-popups.js"></script>
+</body>
+</html>

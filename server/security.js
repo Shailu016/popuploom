@@ -26,7 +26,7 @@ const htmlFiles = new Set([
   "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/popup-lead-webhooks.html",
   "guides/email-signup-popup.html", "guides/exit-intent-popup.html", "guides/free-popup-builders-without-pageview-limits.html",
   "guides/squarespace-wix-popup.html", "verify-email.html",
-  "migration.html", "reset-password.html", "leads.html",
+  "migration.html", "reset-password.html", "leads.html", "my-popups.html",
   "privacy.html", "about.html", "contact.html", "terms.html",
   "templates/email-signup.html", "templates/discount.html", "templates/exit-intent.html",
   "templates/announcements.html", "templates/engagement.html", "templates/social-proof.html",

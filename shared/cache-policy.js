@@ -8,6 +8,7 @@ const PRIVATE_HTML = new Set([
   "/studio.html",
   "/profile.html",
   "/leads.html",
+  "/my-popups.html",
   "/demo.html",
   "/migration.html",
   "/reset-password.html",

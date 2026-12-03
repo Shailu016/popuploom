@@ -599,7 +599,8 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
    assert.ok(String(page.headers.get('content-security-policy')||'').includes(digest),url+' JSON-LD hash is allowed by CSP');
  }
  const home=(await api('/')).data;
- assert.ok(home.includes('popuploom-widgets-backup.json'));
+ assert.ok((await api('/my-popups.js')).data.includes('popuploom-widgets-backup.json'));
+ assert.ok(!home.includes('id="dashRows"'),'account data stays off the ad-carrying homepage');
  assert.ok(home.includes('data-popuploom="wan_your_widget_id"'));
  assert.ok(home.includes('https://popuploom.com/embed/1.2.0/popuploom.js'));
 });
@@ -788,7 +789,7 @@ test('advertising config fails closed and injects only on public content pages',
  assert.ok(withSnippet.includes('src="\' + PF.apiBase'),'install-code string inside inline JS is not rewritten');
  const disabledGuide=await api('/guides/install-popups.html');assert.ok(!disabledGuide.data.includes('adsbygoogle.js')&&!disabledGuide.data.includes('data-pl-ad'),'disabled ad response loads nothing');
  assert.equal(ads.inject(html,'/studio.html',cfg,nonce),html);
- for(const p of ['/studio.html','/profile.html','/leads.html','/reset-password.html','/migration.html','/api/widgets/x/submit','/demo.html','/contact.html','/terms.html','/privacy.html'])assert.equal(ads.inject(html,p,cfg,nonce),html,p);
+ for(const p of ['/studio.html','/profile.html','/leads.html','/my-popups.html','/reset-password.html','/migration.html','/api/widgets/x/submit','/demo.html','/contact.html','/terms.html','/privacy.html'])assert.equal(ads.inject(html,p,cfg,nonce),html,p);
  for(const p of ['/','/index.html','/templates.html','/faq.html','/press.html','/security.html','/about.html','/guides/index.html'])assert.ok(ads.inject(html,p,cfg,nonce).includes('data-pl-ad="1"'),p);
  assert.equal(ads.inject(injected,'/guides/install-popups.html',cfg,nonce),injected,'idempotent');
  const csp=ads.cspAdditions(nonce);
@@ -817,7 +818,7 @@ test('advertising allowlist covers public content and excludes private surfaces'
  const {isAdPage,AD_PAGES}=require('../shared/ad-pages');
  assert.ok(AD_PAGES.size>=15);
  for(const p of ['/','/index.html','/templates.html','/faq.html','/press.html','/security.html','/about.html','/guides/index.html','/guides/install-popups.html','/guides/wordpress-popup.html','/guides/shopify-popup.html','/guides/webflow-popup.html','/guides/squarespace-wix-popup.html','/guides/exit-intent-popup.html','/guides/email-signup-popup.html','/guides/free-popup-builders-without-pageview-limits.html','/guides/collect-and-export-leads.html','/guides/popup-not-showing.html','/guides/popup-builder-for-ecommerce.html','/guides/popup-builder-for-quick-commerce.html','/guides/popup-builder-for-lead-generation.html','/guides/wordpress-popup-without-plugin.html','/guides/nextjs-popup.html','/guides/react-popup.html','/guides/astro-popup.html','/guides/google-tag-manager-popup.html','/guides/static-html-popup.html','/guides/bigcommerce-popup.html','/guides/framer-popup.html','/guides/carrd-popup.html','/best-free-popup-builder.html','/free-popup-builder-no-limits.html'])assert.ok(isAdPage(p),p);
- for(const p of ['/studio.html','/profile.html','/leads.html','/reset-password.html','/migration.html','/popuploom.js','/api/widgets/x/submit','/demo.html','/contact.html','/terms.html','/privacy.html','/templates/email-signup.html','/templates/discount.html','/templates/exit-intent.html','/templates/exit-intent-popup.html','/templates/discount-popup.html','/templates/email-signup-popup.html','/templates/spin-to-win-popup.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html','/tools/','/tools/popup-roi-calculator.html','/tools/popup-copy-swipe-file.html'])assert.ok(!isAdPage(p),p);
+ for(const p of ['/studio.html','/profile.html','/leads.html','/my-popups.html','/reset-password.html','/migration.html','/popuploom.js','/api/widgets/x/submit','/demo.html','/contact.html','/terms.html','/privacy.html','/templates/email-signup.html','/templates/discount.html','/templates/exit-intent.html','/templates/exit-intent-popup.html','/templates/discount-popup.html','/templates/email-signup-popup.html','/templates/spin-to-win-popup.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html','/tools/','/tools/popup-roi-calculator.html','/tools/popup-copy-swipe-file.html'])assert.ok(!isAdPage(p),p);
  const runtime=require('node:fs').readFileSync(require('node:path').join(root,'popuploom.js'),'utf8');
  assert.ok(!/adsbygoogle|googlesyndication|doubleclick|fundingchoicesmessages/i.test(runtime),'customer runtime has no ad code');
  const adsTxt=await api('/ads.txt');assert.equal(adsTxt.status,404,'ads.txt is absent until a real publisher id is configured');
@@ -877,7 +878,7 @@ test('browser: all templates, save failures, installation, test mode, delete and
   await page.evaluate(token=>localStorage.setItem('pf.token',token),account.token);
   for(const width of [320,360,390,768]){
    await page.setViewport({width,height:900});
-   await page.goto(base,{waitUntil:'networkidle0'});
+   await page.goto(base+'/my-popups.html',{waitUntil:'networkidle0'});
    await page.waitForFunction(()=>document.querySelectorAll('#dashRows tr').length>0);
    const dash=await page.evaluate(()=>{
     const vw=document.documentElement.clientWidth;
@@ -916,7 +917,7 @@ test('browser: all templates, save failures, installation, test mode, delete and
   assert.equal(submissions.length,0);
   page.once('dialog',d=>d.accept());await page.click('#btnDel');await page.waitForFunction(()=>document.querySelector('#toast').textContent==='Deleted');
   assert.equal(await page.$eval('#pubSnippetWrap',e=>e.style.display),'none');assert.equal((await api('/api/widgets/'+id+'/config')).status,404);
-  await page.goto(base,{waitUntil:'networkidle0'});
+  await page.goto(base+'/my-popups.html',{waitUntil:'networkidle0'});
   await page.evaluate(()=>{localStorage.removeItem('pf.token');localStorage.setItem('pf.widgets',JSON.stringify([{id:"x'><img src=x onerror=window.importXss=true>",name:'Imported',cfg:{},viewCount:'<img src=x onerror=window.importXss=true>'}]));});
   await page.reload({waitUntil:'networkidle0'});assert.equal(await page.evaluate(()=>window.importXss),undefined);
   await page.evaluate(()=>localStorage.setItem('pf.widgets',JSON.stringify([{id:'wan_recover',name:'Newer draft',cfg:{content:{title:'Keep this newer work'}}}])));
@@ -954,7 +955,7 @@ test('browser: all templates, save failures, installation, test mode, delete and
   await page.evaluate(()=>{URL.createObjectURL=blob=>{blob.text().then(t=>window.exportedCSV=t);return 'blob:qa-export';};HTMLAnchorElement.prototype.click=function(){};});
   await page.click('#export');await page.waitForFunction(()=>window.exportedCSV&&document.querySelector('#status').textContent==='Exported 502 leads.');
   const csv=await page.evaluate(()=>window.exportedCSV);assert.ok(csv.includes('lead0@example.com')&&csv.includes('lead501@example.com'));assert.ok(csv.includes("'=2+2"));
-  await page.goto(base,{waitUntil:'networkidle0'});
+  await page.goto(base+'/my-popups.html',{waitUntil:'networkidle0'});
  await page.evaluate(()=>{URL.createObjectURL=blob=>{blob.text().then(t=>window.exportedLeadsCSV=t);return 'blob:qa-all-leads';};HTMLAnchorElement.prototype.click=function(){};});
  const expectedLeads=testDb.prepare('SELECT COUNT(*) AS n FROM submissions').get().n;
  await page.click('#btnExportLeads');
@@ -973,6 +974,14 @@ test('browser: all templates, save failures, installation, test mode, delete and
   await page.evaluate(()=>Array.from(document.querySelectorAll('.pf-acct-item')).find(el=>el.textContent==='Sign out').click());
   await page.waitForFunction(()=>!localStorage.getItem('pf.token'));
   assert.equal((await api('/api/widgets',{token:logoutToken})).status,401);
+  // Account data has its own page: the homepage (which carries ads) holds none of it,
+  // and old links to the homepage section are forwarded.
+  // From a blank page, as a bookmark would: a hash-only change does not reload.
+  await page.goto('about:blank');
+  await page.goto(base+'/#dash',{waitUntil:'networkidle0'});
+  assert.equal(new URL(page.url()).pathname,'/my-popups.html');
+  await page.goto(base,{waitUntil:'networkidle0'});
+  assert.equal(await page.$('#dashRows'),null);
   assert.deepEqual(errors,[]);
  }finally{await browser.close();}
 });

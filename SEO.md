@@ -93,7 +93,7 @@ No paid links, fake reviews, mass directory spam or AI-only hidden instructions 
 
 Search Console emailed an alert listing three exclusion reasons. All three are expected and none affects a public page:
 
-- **Excluded by 'noindex' tag / header:** `/studio.html`, `/profile.html`, `/leads.html`, `/reset-password.html`, `/migration.html` and `/demo.html` carry `noindex` on purpose. They are app, account, recovery and demo surfaces. The API is blocked in `robots.txt` at the same time.
+- **Excluded by 'noindex' tag / header:** `/studio.html`, `/profile.html`, `/leads.html`, `/my-popups.html`, `/reset-password.html`, `/migration.html` and `/demo.html` carry `noindex` on purpose. They are app, account, recovery and demo surfaces. The API is blocked in `robots.txt` at the same time.
 - **Blocked by robots.txt:** `/api/` plus the private pages above. This is the intended crawl boundary; removing it would expose account and lead surfaces to search.
 - **Page with redirect:** `http://` → `https://`, `www.` → apex and `/index.html` → `/` are single-hop permanent redirects. Google indexes the destination, not the redirect.
 
