@@ -42,8 +42,8 @@ if(metaTags){
 // require a new script URL.
 // Every published version keeps its own frozen bytes (embed-releases/<v>/);
 // the current runtime ships as the newest version. Never overwrite a release.
-const EMBED_CURRENT='1.2.0';
-const EMBED_RELEASES={'1.1.0':'embed-releases/1.1.0/popuploom.js',[EMBED_CURRENT]:'popuploom.js'};
+const EMBED_CURRENT='1.3.0';
+const EMBED_RELEASES={'1.1.0':'embed-releases/1.1.0/popuploom.js','1.2.0':'embed-releases/1.2.0/popuploom.js',[EMBED_CURRENT]:'popuploom.js'};
 const embedDirs=[];
 for(const [version,source] of Object.entries(EMBED_RELEASES)){
   const dir=path.join(out,'embed',version);
@@ -78,8 +78,8 @@ for(const dir of embedDirs){
   const embedHash=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(dir,'popuploom.js'))).digest('hex');
   fs.writeFileSync(path.join(dir,'SHA256SUMS'),embedHash+'  popuploom.js\n');
 }
-// The frozen 1.1.0 release must keep the exact bytes customers already pinned.
-const FROZEN={'1.1.0':'d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5'};
+// Frozen releases must keep the exact bytes customers already pinned.
+const FROZEN={'1.1.0':'d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5','1.2.0':'8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446'};
 for(const [version,expected] of Object.entries(FROZEN)){
   const got=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(out,'embed',version,'popuploom.js'))).digest('hex');
   if(got!==expected)throw new Error('Published embed '+version+' changed: '+got+' != '+expected);

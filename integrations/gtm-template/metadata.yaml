@@ -1,0 +1,7 @@
+homepage: "https://popuploom.com/"
+documentation: "https://popuploom.com/guides/google-tag-manager-popup.html"
+versions:
+  # Latest version first. The sha is the commit in the template repository
+  # that holds this version of template.tpl; it is filled in after that commit.
+  - sha: TEMPLATE_COMMIT_SHA
+    changeNotes: Initial release.
