@@ -195,11 +195,13 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
     return { status: response.status, data };
   };
   const received = [];
+  let failRemaining = 0;
   const receiver = http.createServer(async (req, res) => {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const body = Buffer.concat(chunks).toString('utf8');
     received.push({ headers: req.headers, body });
+    if (failRemaining > 0) { failRemaining--; res.writeHead(503, { 'Content-Type': 'text/plain' }); res.end('busy'); return; }
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     res.end('ok');
   });
@@ -256,6 +258,33 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
     await call('PUT', base, { token: account.data.token, body: { url: 'http://127.0.0.1:' + receiver.address().port + '/hook', enabled: false } });
     await submit({ email: 'disabled@example.com' }, 'req-' + (Date.now() + 1));
     assert.equal(received.length, 2, 'disabled endpoints receive nothing');
+
+    // F-08: a lead whose three quick attempts fail is retried by the cron
+    // from the stored row, with the same delivery id, after its backoff.
+    await call('PUT', base, { token: account.data.token, body: { url: 'http://127.0.0.1:' + receiver.address().port + '/hook', enabled: true } });
+    failRemaining = 3;
+    const beforeRetry = received.length;
+    await submit({ email: 'retry@example.com' }, 'req-' + (Date.now() + 2));
+    assert.equal(received.length, beforeRetry + 3, 'three quick attempts before giving up');
+    const failedRow = db.prepare("SELECT id, status, attempts FROM webhook_deliveries WHERE widget_id = ? ORDER BY rowid DESC LIMIT 1").get(widget.data.id);
+    assert.equal(failedRow.status, 'failed');
+    assert.equal(failedRow.attempts, 3);
+    const runCron = async () => { const jobs = []; await worker.scheduled({ cron: '*/5 * * * *' }, wenv, { waitUntil(p) { jobs.push(p); } }); await Promise.all(jobs); };
+    await runCron();
+    assert.equal(received.length, beforeRetry + 3, 'no retry before the backoff has passed');
+    db.prepare("UPDATE webhook_deliveries SET completed_at = datetime('now','-6 minutes') WHERE id = ?").run(failedRow.id);
+    await runCron();
+    assert.equal(received.length, beforeRetry + 4, 'the cron retries once the backoff has passed');
+    const retriedReq = received[received.length - 1];
+    assert.equal(retriedReq.headers['x-popuploom-delivery'], failedRow.id, 'retries reuse the delivery id');
+    assert.equal(JSON.parse(retriedReq.body).lead.data.email, 'retry@example.com', 'retry rebuilds the lead from the stored row');
+    const doneRow = db.prepare("SELECT status, attempts FROM webhook_deliveries WHERE id = ?").get(failedRow.id);
+    assert.equal(doneRow.status, 'success');
+    assert.equal(doneRow.attempts, 4);
+    db.prepare("UPDATE webhook_deliveries SET completed_at = datetime('now','-2 hours') WHERE id = ?").run(failedRow.id);
+    await runCron();
+    assert.equal(received.length, beforeRetry + 4, 'successful deliveries are never resent');
+    console.log('PASS failed lead webhooks are retried durably by the cron');
 
     const other = await call('POST', '/api/auth/register', { body: { email: 'webhook-other.' + Date.now() + '@example.com', password: 'webhook-password-123' } });
     const denied = await call('GET', base, { token: other.data.token });

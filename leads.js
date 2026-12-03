@@ -28,6 +28,12 @@
   addEventListener('pagehide',()=>controller&&controller.abort());
   if(!/^[A-Za-z0-9_-]{3,64}$/.test(id||'')){status('Choose a popup from My popups to view its leads.');el('refresh').disabled=true;return;}
   if(!PF.auth.isAuthed()){status('Sign in to view your captured leads.');el('signin').hidden=false;el('refresh').disabled=true;return;}
-  fetch(PF.apiBase+'/api/widgets/'+encodeURIComponent(id),{headers:PF.auth.headers()}).then(r=>r.ok?r.json():null).then(w=>{if(w)el('widgetName').textContent=w.name;}).catch(()=>{});
-  load(true);loadWebhook();
+  // Wait for a one-time move of an old stored token into the session cookie,
+  // then remember the session marker this inbox was opened with.
+  Promise.resolve(PF.auth.ready).then(function(){
+    session=PF.auth.getToken();
+    if(!session){status('Sign in to view your captured leads.');el('signin').hidden=false;el('refresh').disabled=true;return;}
+    fetch(PF.apiBase+'/api/widgets/'+encodeURIComponent(id),{headers:PF.auth.headers()}).then(r=>r.ok?r.json():null).then(w=>{if(w)el('widgetName').textContent=w.name;}).catch(()=>{});
+    load(true);loadWebhook();
+  });
 })();

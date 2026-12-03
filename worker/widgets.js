@@ -1,11 +1,20 @@
 // worker/widgets.js — widget CRUD + views + submissions on D1 (port of server/routes/widgets.js)
 const { object, validateConfig, validateShape } = require("./validation");
 const { ApiError } = require("./auth");
-const { json, all, rateLimit, dedupeView } = require("./http");
+const { json, all, rateLimit, dedupeView, sha256Hex, enforceLimit } = require("./http");
 const webhook = require("../shared/webhook");
 
 const viewLimit = rateLimit("view", 600, 60000);
 const submitLimit = rateLimit("submit", 120, 60000);
+// F-05: per-popup quotas on top of the per-IP limit. One visitor rarely sends
+// more than a couple of leads to one popup, and a botnet rotating addresses
+// still cannot push more than 300 rows into one inbox per ten minutes.
+const WIDGET_IP_SUBMITS = 20, WIDGET_SUBMITS = 300, WIDGET_WINDOW_MS = 600000;
+async function widgetSubmitLimit(request, env, widgetId) {
+  const address = request.headers.get("CF-Connecting-IP") || "local";
+  await enforceLimit(env, "submit-wip:" + await sha256Hex(widgetId + ":" + address), WIDGET_IP_SUBMITS, WIDGET_WINDOW_MS);
+  await enforceLimit(env, "submit-w:" + widgetId, WIDGET_SUBMITS, WIDGET_WINDOW_MS);
+}
 const webhookTestLimit = rateLimit("webhook-test", 10, 60000);
 
 function allowInsecureWebhooks(env) {
@@ -73,6 +82,46 @@ async function deliverLead(c, widgetId, submissionId, data) {
   await logDeliveryStart(c.env, widgetId, event, submissionId);
   const result = await webhook.deliver(endpoint, event, webhookOptions(c.env));
   await logDelivery(c.env, widgetId, event, submissionId, result);
+}
+
+// F-08: durable retry. The first delivery runs in waitUntil with three quick
+// attempts. A cron (wrangler.toml [triggers]) then retries real lead events
+// that ended in a retryable failure, or whose worker died mid-flight, from the
+// stored lead row: 5, 20 and 80 minutes after each failed round, up to 12
+// attempts within 24 hours. The event id is reused, so receivers that dedupe on
+// X-PopupLoom-Delivery never double-count a lead.
+const RETRY_MAX_ATTEMPTS = 12;
+const RETRY_BATCH = 25;
+
+async function retryFailedDeliveries(env) {
+  const rows = await all(env.DB.prepare(
+    "SELECT d.id, d.widget_id, d.submission_id, d.attempts, d.status, w.name, s.data, s.created_at AS lead_created, e.url, e.secret " +
+    "FROM webhook_deliveries d " +
+    "JOIN widgets w ON w.id = d.widget_id " +
+    "JOIN webhook_endpoints e ON e.widget_id = d.widget_id AND e.enabled = 1 " +
+    "JOIN submissions s ON s.id = d.submission_id AND s.widget_id = d.widget_id " +
+    "WHERE d.test = 0 AND d.event = 'lead.created' AND d.attempts < ? AND d.created_at > datetime('now','-1 day') AND (" +
+    "(d.status = 'failed' AND (d.response_status IS NULL OR d.response_status IN (408, 429) OR d.response_status >= 500) " +
+    "AND d.completed_at <= datetime('now', '-' || (5 * (1 << (2 * (MAX((d.attempts + 2) / 3, 1) - 1)))) || ' minutes')) " +
+    "OR (d.status = 'pending' AND COALESCE(d.completed_at, d.created_at) < datetime('now','-10 minutes'))) " +
+    "ORDER BY d.created_at LIMIT ?"
+  ).bind(RETRY_MAX_ATTEMPTS, RETRY_BATCH));
+  let retried = 0;
+  for (const row of rows) {
+    // Claim the row so an overlapping run cannot send it twice.
+    const claim = await env.DB.prepare("UPDATE webhook_deliveries SET status = 'pending', completed_at = datetime('now') WHERE id = ? AND status = ? AND attempts = ?")
+      .bind(row.id, row.status, row.attempts).run();
+    if (!claim.meta.changes) continue;
+    let data = {};
+    try { data = JSON.parse(row.data); } catch (e) {}
+    const leadCreated = row.lead_created ? new Date(String(row.lead_created).replace(" ", "T") + "Z").toISOString() : undefined;
+    const event = webhook.payload({ id: row.widget_id, name: row.name }, { id: row.submission_id, createdAt: leadCreated, data }, { id: row.id });
+    const result = await webhook.deliver({ url: row.url, secret: row.secret }, event, webhookOptions(env));
+    await env.DB.prepare("UPDATE webhook_deliveries SET status = ?, attempts = ?, response_status = ?, error = ?, completed_at = datetime('now') WHERE id = ?")
+      .bind(result.ok ? "success" : "failed", row.attempts + (result.attempts || 0), result.status || null, result.error ? String(result.error).slice(0, 500) : null, row.id).run();
+    retried++;
+  }
+  return retried;
 }
 
 function randomWidgetId() {
@@ -277,6 +326,7 @@ async function recordSubmit(c) {
     return json({ ok: false, stored: false, reason: "unknown_widget" }, 202);
   }
   const data = c.body && Object.prototype.hasOwnProperty.call(c.body, "data") ? c.body.data : (c.body || {});
+  await widgetSubmitLimit(c.request, c.env, c.params.id);
   if (!object(data) || validateShape(data) || new TextEncoder().encode(JSON.stringify(data)).length > 16384) return json({ error: "Submission must be an object up to 16 KB" }, 400);
   const requestId = c.body && c.body.requestId;
   if (requestId !== undefined && (typeof requestId !== "string" || !/^[A-Za-z0-9_-]{8,100}$/.test(requestId))) return json({ error: "Invalid request ID" }, 400);
@@ -304,4 +354,4 @@ async function listSubmissions(c) {
   return json(rows.map(x => ({ id: x.id, data: JSON.parse(x.data), createdAt: x.created_at })));
 }
 
-module.exports = { listWidgets, getWidgetConfig, getWidget, createWidget, updateWidget, deleteWidget, getWebhook, putWebhook, deleteWebhook, testWebhook, listWebhookDeliveries, recordView, recordSubmit, listSubmissions };
+module.exports = { listWidgets, getWidgetConfig, getWidget, createWidget, updateWidget, deleteWidget, getWebhook, putWebhook, deleteWebhook, testWebhook, listWebhookDeliveries, recordView, recordSubmit, listSubmissions, retryFailedDeliveries };

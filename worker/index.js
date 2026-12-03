@@ -7,6 +7,7 @@ import passwordReset from "./password-reset.js";
 import sharedReset from "../shared/password-reset.js";
 import email from "../shared/email.js";
 import verifyShared from "../shared/email-verification.js";
+import sessionCookie from "../shared/session-cookie.js";
 import { originCheck, securityHeaders, htmlHeaders } from "./security.js";
 import hostPolicy from "../shared/host-policy.js";
 import markdown from "../shared/markdown.js";
@@ -264,7 +265,31 @@ async function resetRoute(c) {
 
 async function logoutRoute(c) {
   await revokeToken(c.env, c.session);
-  return json({ ok: true });
+  return json({ ok: true }, 200, { "Set-Cookie": sessionCookie.clear(c.request.url) });
+}
+
+// Sign out every device, this one included.
+async function logoutAllRoute(c) {
+  await auth.revokeAllSessions(c.env, c.user.id);
+  return json({ ok: true }, 200, { "Set-Cookie": sessionCookie.clear(c.request.url) });
+}
+
+// F-01 migration: a browser that still holds a localStorage token trades it
+// for the HttpOnly cookie once, then forgets it.
+async function sessionRoute(c) {
+  return json({ ok: true }, 200, { "Set-Cookie": sessionCookie.serialize(c.session.token, c.request.url) });
+}
+
+// Every response that issues a session token also sets the cookie.
+async function withSessionCookie(res, pathname, url) {
+  if (!sessionCookie.SESSION_ISSUERS.has(pathname) || res.status < 200 || res.status >= 300) return res;
+  if (res.headers.has("Set-Cookie")) return res;
+  let data = null;
+  try { data = await res.clone().json(); } catch (e) { return res; }
+  if (!data || typeof data.token !== "string") return res;
+  const headers = new Headers(res.headers);
+  headers.append("Set-Cookie", sessionCookie.serialize(data.token, url));
+  return new Response(res.body, { status: res.status, headers });
 }
 
 // Tells the browser whether a Google button can be rendered at all.
@@ -342,6 +367,10 @@ async function handleApi(request, env, ctx, pathname, method, cors) {
     matched = { handler: resendVerificationRoute, limit: resendLimit };
   } else if (pathname === "/api/auth/logout" && method === "POST") {
     matched = { handler: logoutRoute, needsAuth: true };
+  } else if (pathname === "/api/auth/logout-all" && method === "POST") {
+    matched = { handler: logoutAllRoute, needsAuth: true, limit: accountLimit };
+  } else if (pathname === "/api/auth/session" && method === "POST") {
+    matched = { handler: sessionRoute, needsAuth: true };
   } else if (pathname === "/api/auth/config" && method === "GET") {
     matched = { handler: configRoute };
   } else if (pathname === "/api/auth/google" && method === "POST") {
@@ -376,7 +405,7 @@ async function handleApi(request, env, ctx, pathname, method, cors) {
     c.session = await authMiddleware(env, request);
     c.user = c.session.user;
   }
-  const res = await matched.handler(c);
+  const res = await withSessionCookie(await matched.handler(c), pathname, request.url);
   return withHeaders(res, { ...cors, "Cache-Control": "no-store" });
 }
 
@@ -499,6 +528,10 @@ async function serveStatic(request, env, pathname, sec, cors, headOnly) {
 }
 
 export default {
+  // F-08: retry webhook deliveries that failed or were cut off (cron in wrangler.toml).
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(widgets.retryFailedDeliveries(env).catch(e => console.error("[popuploom] webhook retry run failed:", e && e.message)));
+  },
   async fetch(request, env, ctx) {
     let url;
     try {

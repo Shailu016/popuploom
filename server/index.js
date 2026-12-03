@@ -71,6 +71,21 @@ app.use("/api", rateLimit("api", 1200, 60000));
 // Reject oversized/compressed JSON after cheap origin and rate checks.
 app.use(express.json({ limit: "192kb", inflate: false }));
 
+// F-01: every response that issues a session token also sets the HttpOnly cookie.
+const sessionCookie = require("../shared/session-cookie");
+const fullUrl = (req) => req.protocol + "://" + req.get("host") + req.originalUrl;
+app.use("/api/auth", (req, res, next) => {
+  if (!sessionCookie.SESSION_ISSUERS.has("/api/auth" + req.path.replace(/\/$/, ""))) return next();
+  const send = res.json.bind(res);
+  res.json = (data) => {
+    if (res.statusCode >= 200 && res.statusCode < 300 && data && typeof data.token === "string" && !res.getHeader("Set-Cookie")) {
+      res.append("Set-Cookie", sessionCookie.serialize(data.token, fullUrl(req)));
+    }
+    return send(data);
+  };
+  next();
+});
+
 function noStore(res) {
   res.setHeader("Cache-Control", "no-store");
 }
@@ -209,6 +224,20 @@ app.post("/api/auth/logout", authMiddleware, (req, res) => {
   const now = Math.floor(Date.now() / 1000);
   db.prepare("DELETE FROM revoked_tokens WHERE expires_at <= ?").run(now);
   db.prepare("INSERT OR REPLACE INTO revoked_tokens(token_hash, expires_at) VALUES (?, ?)").run(req.session.tokenHash, req.session.expiresAt);
+  res.append("Set-Cookie", sessionCookie.clear(fullUrl(req)));
+  res.json({ ok: true });
+});
+
+// Sign out every device, this one included.
+app.post("/api/auth/logout-all", rateLimit("account-action", 10, 60000), authMiddleware, (req, res) => {
+  db.prepare("UPDATE users SET token_version = token_version + 1 WHERE id = ?").run(req.user.id);
+  res.append("Set-Cookie", sessionCookie.clear(fullUrl(req)));
+  res.json({ ok: true });
+});
+
+// F-01 migration: trade a localStorage bearer token for the HttpOnly cookie once.
+app.post("/api/auth/session", authMiddleware, (req, res) => {
+  res.append("Set-Cookie", sessionCookie.serialize(req.session.token, fullUrl(req)));
   res.json({ ok: true });
 });
 
