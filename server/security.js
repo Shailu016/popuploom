@@ -23,7 +23,7 @@ const htmlFiles = new Set([
   "guides/webflow-popup.html", "guides/collect-and-export-leads.html", "guides/popup-not-showing.html",
   "guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html",
   "guides/popup-builder-for-lead-generation.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html",
-  "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html",
+  "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/popup-lead-webhooks.html",
   "guides/email-signup-popup.html", "guides/exit-intent-popup.html", "guides/free-popup-builders-without-pageview-limits.html",
   "guides/squarespace-wix-popup.html", "verify-email.html",
   "migration.html", "reset-password.html", "leads.html",

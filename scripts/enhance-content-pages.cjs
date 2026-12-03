@@ -60,7 +60,7 @@ Object.assign(SHOTS, {
 });
 const GUIDE_VISUAL = {
   "popup-builder-for-quick-commerce": "scene-grocery", "popup-builder-for-ecommerce": "scene-store", "popup-builder-for-lead-generation": "scene-blog",
-  "exit-intent-popup": "scene-cart", "email-signup-popup": "scene-welcome", "collect-and-export-leads": "inbox"
+  "exit-intent-popup": "scene-cart", "email-signup-popup": "scene-welcome", "collect-and-export-leads": "inbox", "popup-lead-webhooks": "inbox"
 };
 const GUIDE_TEMPLATES = {
   "popup-builder-for-quick-commerce": ["launchDay", "barnews", "firstCode"],
@@ -68,12 +68,13 @@ const GUIDE_TEMPLATES = {
   "popup-builder-for-lead-generation": ["leadShelf", "guideSplit", "webinarSeat"],
   "exit-intent-popup": ["fullscreenExit", "cartRescue", "exitOnly"],
   "email-signup-popup": ["firstCode", "welcomeHero", "waitlist"],
-  "collect-and-export-leads": ["leadShelf", "waitlist", "smsPass"]
+  "collect-and-export-leads": ["leadShelf", "waitlist", "smsPass"],
+  "popup-lead-webhooks": ["leadShelf", "webinarSeat", "waitlist"]
 };
 const FALLBACK_TEMPLATES = ["drop48", "firstCode", "tapMeter"];
 
 const CLUSTERS = [
-  ["guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/collect-and-export-leads.html", "guides/popup-not-showing.html", "guides/free-popup-builders-without-pageview-limits.html"],
+  ["guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/collect-and-export-leads.html", "guides/popup-lead-webhooks.html", "guides/popup-not-showing.html", "guides/free-popup-builders-without-pageview-limits.html"],
   ["guides/install-popups.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/wordpress-popup-without-plugin.html"],
   docTemplates
 ];
