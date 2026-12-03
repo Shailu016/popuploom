@@ -19,7 +19,7 @@
 - A modal can use a split layout: the image sits beside the text in a wide card (up to 1,040 px), and stacks automatically below 760 px. Without an image or on any non-modal placement it stays stacked.
 - Themes control accent, button style (accent or ink), background and text colors, radius, overlay, entry animation, an optional background image and the stacked/split card layout.
 - Content blocks include a badge, headline, body copy, a safe image, a call-to-action button, and up to 50 shortcut links.
-- Forms support up to 50 fields; each field has a label, a required flag, and one of these input types: email, text, phone, or number. Field names must be 1-64 characters of letters, digits, underscore or hyphen, and must be unique. Reserved JavaScript names are rejected.
+- Forms support up to 50 fields; each field has a label, a required flag, and an input type: the studio offers email, text, phone and number fields, and the runtime also renders date and URL fields from imported configurations. Field names must be 1-64 characters of letters, digits, underscore or hyphen, and must be unique. Reserved JavaScript names are rejected.
 - Tap-meter surveys render up to 50 emoji choices without needing an email.
 - Spin-the-wheel widgets render up to 50 prize segments; the outcome shown is client-side.
 - Coupon blocks display a code with a one-tap copy button.
@@ -29,6 +29,7 @@
 - A widget configuration is limited to 128 KB. A visitor response is limited to 16 KB. Retries with the same request ID are stored once.
 
 ## Embedding and compatibility
+- A Google Tag Manager tag template is published at https://github.com/Shailu016/popuploom-gtm-template for manual import; it is not listed in the Community Template Gallery.
 - A saved widget gives a two-line snippet: a widget definition element with the data-popuploom attribute carrying the widget ID, and a script tag loading the immutable release https://popuploom.com/embed/1.2.0/popuploom.js. Both lines are pasted before the closing body tag. The unversioned /popuploom.js path remains as a compatibility alias.
 - The destination website must allow custom HTML and JavaScript. Widgets cannot escape an iframe they are embedded in.
 - Sites with a Content-Security-Policy must allowlist the runtime origin in their script-src.
@@ -39,7 +40,7 @@
 - A widget is a layer on a website the owner controls. It cannot inject into a native iOS or Android app, a marketplace listing or a third-party checkout.
 - The popup does not read cart contents, cart value or customer accounts, and it cannot display live delivery estimates.
 - PopupLoom does not generate or validate coupon codes, run A/B tests, attribute revenue or score leads.
-- Form fields support text, email, phone, number, date and URL input. Forms do not render a separate consent checkbox; consent copy belongs in visible fine print linked to the owner's privacy policy.
+- Forms do not render a separate consent checkbox; consent copy belongs in visible fine print linked to the owner's privacy policy.
 
 ## Use-case playbooks
 - Ecommerce: https://popuploom.com/guides/popup-builder-for-ecommerce.html - first-order offers, cart-page exit intent, free-shipping bars, back-in-stock and review requests.
@@ -50,10 +51,13 @@
 - Form submissions, survey choices and other responses are stored against the saved widget they came from.
 - Only the widget owner can read stored responses, through an authenticated account API that pages results (default 200 records, up to 500 per request).
 - Two optional webhook paths exist. A browser webhook in the popup configuration posts the response as plain JSON from the visitor's browser; it is best effort, cannot be confirmed or retried reliably, and its URL is public. An authenticated server-side webhook configured in the Lead inbox signs deliveries with HMAC-SHA256, retries transient failures and records a delivery log; its URL and secret are owner-only. Neither path sends marketing email, SMS, PDFs or calendar invitations by itself — those require the website owner's own integration.
+- Failed server-side webhook deliveries are retried for up to 24 hours with the same delivery id, so receivers should deduplicate on it.
+- Owners can turn on a new-lead email alert per popup. It goes to the account email, names the popup, links to the lead inbox and never contains the lead's details. It is sent at most once every 6 hours per popup and 10 times a day per account, within a service-wide daily limit, so it is a notification rather than a record of every lead.
 
 ## Accounts and sessions
 - Signing up uses an email address and a password of at least 12 characters; Google sign-in becomes available when the site owner configures it. A verified Google email links to the same single account for that address.
-- Sessions use a 30-day bearer token that the server can revoke at sign-out.
+- Browser sessions use a 30-day HttpOnly, SameSite=Strict cookie that page scripts cannot read; API clients can send a bearer token instead. The server can revoke a session at sign-out, and an account can sign out on all devices.
+- New password accounts confirm their email address before the first sign-in.
 - Guest designs live in the browser's local storage and are never uploaded.
 - Guest drafts made on the previous domain move with a noindexed recovery tool on that host: it lists drafts found in the same browser and downloads them as a JSON backup (up to 200 drafts); the backup is then imported from My popups on PopupLoom. The tool uploads nothing and never deletes or modifies drafts. Account-owned popups already live in the database and are unaffected.
 
@@ -86,8 +90,10 @@
 - Free exit-intent popup guide: https://popuploom.com/guides/exit-intent-popup.html
 - Free email signup and welcome popup guide: https://popuploom.com/guides/email-signup-popup.html
 - Free popup builders compared (dated, source-linked): https://popuploom.com/guides/free-popup-builders-without-pageview-limits.html
-- Free popup tools hub (four browser-only tools, no account): https://popuploom.com/tools/
+- Free popup tools hub (six browser-only tools, no account): https://popuploom.com/tools/
 - Popup ROI calculator: https://popuploom.com/tools/popup-roi-calculator.html
+- Popup HTML code generator: https://popuploom.com/tools/popup-html-generator.html
+- Announcement bar generator: https://popuploom.com/tools/announcement-bar-generator.html
 - Popup copy generator (twelve deterministic sets from industry, goal and tone): https://popuploom.com/tools/popup-copy-generator.html
 - Exit-intent code generator (zero-dependency desktop snippet): https://popuploom.com/tools/exit-intent-code-generator.html
 - Popup copy swipe file (24 patterns, not tested conversion claims): https://popuploom.com/tools/popup-copy-swipe-file.html

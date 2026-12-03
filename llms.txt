@@ -2,7 +2,7 @@
 
 > PopupLoom is a free website popup builder with 53 templates, a visual editor, hosted widget configuration, optional lead capture, CSV export and signed webhooks. It is built for site owners who can add custom HTML or JavaScript to their own website.
 
-Last reviewed: 2026-11-12. Canonical site: https://popuploom.com/
+Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 
 ## Product summary
 - Category: website popup builder / lead-capture widget.
@@ -19,10 +19,12 @@ Last reviewed: 2026-11-12. Canonical site: https://popuploom.com/
 - Desktop and phone can be enabled or disabled separately. Exit intent is desktop only.
 - Frequency rules: every load, once per day, once per week, once ever, or until dismissed with a rest day.
 - Content blocks include badge, heading, text, image, video embed, countdown, copyable code, quick-pick choices, CTA, link rows and fine print.
-- Form fields support text, email, phone, number, date and URL input. Forms do not render a separate consent checkbox.
-- Lead inbox, CSV export, optional browser webhook and optional signed server-side webhook with HMAC-SHA256, retries and a delivery log.
+- Form fields: the studio offers email, text, phone and number fields, and the runtime also renders date and URL fields from imported configurations. Forms do not render a separate consent checkbox.
+- Lead inbox, CSV export, optional browser webhook and optional signed server-side webhook with HMAC-SHA256, retries and a delivery log. Failed server webhooks are retried for up to 24 hours with the same delivery id.
+- Optional new-lead email alerts to the account owner, turned on per popup. The email names the popup and links to the lead inbox, never contains the lead's details, and is limited to once every 6 hours per popup and 10 a day per account.
+- Accounts can sign out on all devices.
 - Open and submit events can be pushed to the Google Tag Manager data layer when GTM is present.
-- Views are counted per saved popup under My popups.
+- Views are counted per saved popup under My popups. A small credit link on popups is optional and off by default.
 
 ## What PopupLoom does not do
 - It does not read cart contents, cart value, customer accounts or order history.
@@ -45,7 +47,7 @@ Last reviewed: 2026-11-12. Canonical site: https://popuploom.com/
 - Does it work on mobile? Yes. Desktop and phone are configured separately. Exit intent is desktop only.
 - Where are leads stored? Against the saved widget, readable only by the signed-in owner through the lead inbox. CSV export is included.
 - Can I connect a CRM? Not natively. Use the signed server-side webhook and your own endpoint or automation service.
-- Does it send emails? No. It stores the response and can forward it to a webhook; follow-up delivery is the owner's responsibility.
+- Does it send emails? Not to visitors. It stores the response and can forward it to a webhook; follow-up delivery is the owner's responsibility. Owners can opt in to a new-lead alert sent to their own account email.
 - Can it show cart contents? No. It does not read cart data or customer accounts.
 - Can it run in a native app? No. It is a website widget and cannot inject into native iOS or Android apps or marketplace listings.
 - Does it guarantee more conversions? No. Results depend on traffic, offer, audience, placement and timing.
@@ -74,6 +76,7 @@ Last reviewed: 2026-11-12. Canonical site: https://popuploom.com/
 - [Installation guide](https://popuploom.com/guides/install-popups.html): the hosted widget model, exact snippet, testing and updating.
 - [WordPress guide](https://popuploom.com/guides/wordpress-popup.html), [Shopify guide](https://popuploom.com/guides/shopify-popup.html), [Webflow guide](https://popuploom.com/guides/webflow-popup.html): platform-specific placement and caveats.
 - [PopupLoom Popup Builder Embeds on WordPress.org](https://wordpress.org/plugins/popuploom/): optional WordPress.org plugin that adds a Settings > PopupLoom screen for a widget ID and loads the runtime in the site footer. The two-line snippet still works without it.
+- [PopupLoom tag template for Google Tag Manager](https://github.com/Shailu016/popuploom-gtm-template): imported manually into a container; not listed in the Community Template Gallery.
 - Framework guides: [Next.js](https://popuploom.com/guides/nextjs-popup.html) (App Router and Pages), [React](https://popuploom.com/guides/react-popup.html), [Astro](https://popuploom.com/guides/astro-popup.html), [Google Tag Manager](https://popuploom.com/guides/google-tag-manager-popup.html), [static HTML](https://popuploom.com/guides/static-html-popup.html) and [BigCommerce](https://popuploom.com/guides/bigcommerce-popup.html). Each names the exact placement path and the limits that matter.
 - [Framer guide](https://popuploom.com/guides/framer-popup.html) and [Carrd guide](https://popuploom.com/guides/carrd-popup.html): Custom Code placement for Framer; the Code embed (Pro Standard or higher) for Carrd.
 - [Squarespace and Wix guide](https://popuploom.com/guides/squarespace-wix-popup.html): code injection and custom code, plan gates, checkout limits.
