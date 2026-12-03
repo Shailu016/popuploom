@@ -1,5 +1,5 @@
 /*!
- * PopupLoom: self-serve popup runtime (v1.3)
+ * PopupLoom: self-serve popup runtime (v1.4)
  * Drop-in widget engine. No dependencies. Everything rendered by this file.
  * Served at /popuploom.js and, as an immutable release, at /embed/<version>/popuploom.js.
  * Usage: <div data-popuploom="<hosted widget id>"></div><script src="popuploom.js"></script>
@@ -13,12 +13,43 @@
   // filenames, including when the script is relocated by a bundler.
   var executingScript = document.currentScript || null;
 
+  var HOSTED_ID = /^[A-Za-z0-9_-]{3,64}$/;
+
+  function isHostedRef(raw) {
+    var s = String(raw || "").trim();
+    if (!s || s.length > 64) return false;
+    if (s.charAt(0) === "{" || s.slice(0, 3) === "eyJ") return false;
+    if (s.indexOf("/") !== -1 || s.indexOf(":") !== -1) return false;
+    return HOSTED_ID.test(s);
+  }
+
+  // 1.3.0: tag managers whose sandbox cannot add elements (such as a Google
+  // Tag Manager community template) list hosted widget ids in
+  // window.POPUPLOOM_WIDGETS before loading this script. Each id gets a mount
+  // node at the end of <body> unless the page already has one for it.
+  function mountQueued() {
+    var queue = window.POPUPLOOM_WIDGETS;
+    if (!queue || typeof queue.length !== "number" || !document.body) return;
+    var present = {};
+    document.querySelectorAll("[data-popuploom]").forEach(function (n) { present[String(n.getAttribute("data-popuploom")).trim()] = true; });
+    for (var i = 0; i < queue.length && i < 20; i++) {
+      var id = String(queue[i] == null ? "" : queue[i]).trim();
+      if (!isHostedRef(id) || present[id]) continue;
+      present[id] = true;
+      var node = document.createElement("div");
+      node.setAttribute("data-popuploom", id);
+      document.body.appendChild(node);
+    }
+  }
+
   // A second copy of this script on the same page re-scans and returns instead
-  // of mounting everything twice.
+  // of mounting everything twice. It adds queued ids first: the copy already on
+  // the page may be older than 1.3.0 and not know about the queue.
   var existing = (window.PopupLoom && window.PopupLoom.scan && window.PopupLoom) || null;
   if (existing) {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", existing.scan);
-    else existing.scan();
+    var rescan = function () { mountQueued(); existing.scan(); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", rescan);
+    else rescan();
     return;
   }
 
@@ -1019,7 +1050,7 @@
   PopupInstance.prototype.mount = function (stage) { this.stage = stage; this.preview = true; };
 
   window.PopupLoom = Runtime;
-  Runtime.version = "1.3.0";
+  Runtime.version = "1.4.0";
   Runtime.show = function (cfg, options) {
     if (!Runtime.EncodeDemo) Runtime.encodeCfg = encodeCfg;
     var inst = new PopupInstance(cfg, null);
@@ -1039,16 +1070,6 @@
   // Hosted widgets: the snippet carries only an id ("wan_xxx") and the live
   // config is fetched from the PopupLoom API at page load. Inline base64 configs
   // from older snippets keep working (they always start with "eyJ").
-  var HOSTED_ID = /^[A-Za-z0-9_-]{3,64}$/;
-
-  function isHostedRef(raw) {
-    var s = String(raw || "").trim();
-    if (!s || s.length > 64) return false;
-    if (s.charAt(0) === "{" || s.slice(0, 3) === "eyJ") return false;
-    if (s.indexOf("/") !== -1 || s.indexOf(":") !== -1) return false;
-    return HOSTED_ID.test(s);
-  }
-
   function apiFor(node) {
     var override = node && node.getAttribute("data-api");
     return override ? String(override).replace(/\/$/, "") : API_BASE;
@@ -1123,25 +1144,6 @@
         if (key && key.indexOf("pfsubs.") === 0) localStorage.removeItem(key);
       }
     } catch (e) {}
-  }
-
-  // 1.3.0: tag managers whose sandbox cannot add elements (such as a Google
-  // Tag Manager community template) list hosted widget ids in
-  // window.POPUPLOOM_WIDGETS before loading this script. Each id gets a mount
-  // node at the end of <body> unless the page already has one for it.
-  function mountQueued() {
-    var queue = window.POPUPLOOM_WIDGETS;
-    if (!queue || typeof queue.length !== "number" || !document.body) return;
-    var present = {};
-    document.querySelectorAll("[data-popuploom]").forEach(function (n) { present[String(n.getAttribute("data-popuploom")).trim()] = true; });
-    for (var i = 0; i < queue.length && i < 20; i++) {
-      var id = String(queue[i] == null ? "" : queue[i]).trim();
-      if (!isHostedRef(id) || present[id]) continue;
-      present[id] = true;
-      var node = document.createElement("div");
-      node.setAttribute("data-popuploom", id);
-      document.body.appendChild(node);
-    }
   }
 
   function boot() {

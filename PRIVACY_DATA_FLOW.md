@@ -22,8 +22,9 @@ This is an engineering map of what the current code stores and where. It supplem
 | Lead responses | Form submission | `submissions.data` | Owner through authenticated inbox/CSV | Until popup/account deletion |
 | Browser webhook URL | Owner configuration | Public `widgets.config` | Anyone who can read the public config | Until popup change/deletion |
 | Server webhook URL + secret | Owner configuration | `webhook_endpoints` | Owner only | Until webhook/popup/account deletion |
-| Webhook delivery log | Delivery attempt | `webhook_deliveries` | Owner only | Newest 100 per widget |
-| Session token | Sign-in | Browser `localStorage` (`pf.token`) | Page JavaScript | 30 days or revocation |
+| Webhook delivery log | Delivery attempt | `webhook_deliveries` | Owner only | Newest 100 per widget, plus any still awaiting retry |
+| Session token | Sign-in | HttpOnly `pl_session` cookie (`SameSite=Strict`, `Path=/api`) | Server; not page JavaScript | 30 days or revocation |
+| Signed-in marker | Sign-in | Browser `localStorage` (`pf.token`), random value, not a credential | Page JavaScript | Until sign-out |
 | Revoked token hash | Logout | `revoked_tokens` | Server | Until token expiry |
 | Password reset token | Forgot-password | Only SHA-256 hash in `password_reset_tokens` | Server | 30 minutes; cleared/used |
 | Rate-limit counters | API requests | `rate_limits` | Server | Short window; expired rows cleaned |
@@ -57,11 +58,10 @@ No host cookies or unrelated host fields are read.
 | --- | --- | --- |
 | Cloudflare | Workers, D1, DNS, CDN | Hosted application and database data |
 | Google | Identity Services (when configured) | Verified identity token |
-| Resend | Password-reset email | Recipient address, reset link |
+| Resend | Password-reset, signup-verification and opt-in new-lead alert email | Recipient address and message; alerts carry no lead data |
 | Customer's own webhook | Owner integration | Lead payload, signed |
-| Google Fonts | Font delivery | Visitor IP/request metadata |
 
-Advertising is disabled. If enabled later, the existing gate requires AdSense approval, a real slot and Google Privacy & messaging; no ad script loads now.
+Advertising (Google AdSense with Google Privacy & messaging) runs only on the public content pages allowed by `shared/ad-pages.js`, never on app, account, lead or embed surfaces.
 
 ## Deletion
 

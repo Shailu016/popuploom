@@ -286,6 +286,37 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
     assert.equal(received.length, beforeRetry + 4, 'successful deliveries are never resent');
     console.log('PASS failed lead webhooks are retried durably by the cron');
 
+    // The schedule reaches most of a day, one attempt per run, then stops.
+    failRemaining = 1000;
+    await submit({ email: 'schedule@example.com' }, 'req-' + (Date.now() + 3));
+    const slow = db.prepare("SELECT id FROM webhook_deliveries WHERE widget_id = ? ORDER BY rowid DESC LIMIT 1").get(widget.data.id).id;
+    const state = () => db.prepare("SELECT status, attempts FROM webhook_deliveries WHERE id = ?").get(slow);
+    const age = minutes => db.prepare("UPDATE webhook_deliveries SET completed_at = datetime('now', ?) WHERE id = ?").run('-' + minutes + ' minutes', slow);
+    for (const [index, minutes] of [5, 20, 80, 240, 480, 540].entries()) {
+      const count = received.length;
+      age(minutes - 1);
+      await runCron();
+      assert.equal(received.length, count, 'step ' + index + ' waits ' + minutes + ' minutes');
+      age(minutes + 1);
+      await runCron();
+      assert.equal(received.length, count + 1, 'one attempt per retry run');
+      assert.equal(state().attempts, 4 + index);
+    }
+    const spent = received.length;
+    age(1000);
+    await runCron();
+    assert.equal(received.length, spent, 'no attempt after the last step');
+
+    // A long outage must not push waiting rows out of the 100-row log.
+    const waiting = 'waiting-' + Date.now();
+    db.prepare("INSERT INTO webhook_deliveries (id, widget_id, submission_id, event, test, status, attempts, completed_at) VALUES (?, ?, 1, 'lead.created', 0, 'failed', 3, datetime('now'))").run(waiting, widget.data.id);
+    for (let i = 0; i < 105; i++) db.prepare("INSERT INTO webhook_deliveries (id, widget_id, event, test, status, attempts) VALUES (?, ?, 'lead.created', 0, 'success', 1)").run(waiting + '-' + i, widget.data.id);
+    failRemaining = 0;
+    await submit({ email: 'trim@example.com' }, 'req-' + (Date.now() + 4));
+    assert.ok(db.prepare("SELECT 1 AS hit FROM webhook_deliveries WHERE id = ?").get(waiting), 'a row awaiting retry survives the trim');
+    assert.ok(db.prepare("SELECT COUNT(*) AS n FROM webhook_deliveries WHERE widget_id = ?").get(widget.data.id).n <= 101);
+    console.log('PASS webhook retries follow the day-long schedule and survive log trimming');
+
     const other = await call('POST', '/api/auth/register', { body: { email: 'webhook-other.' + Date.now() + '@example.com', password: 'webhook-password-123' } });
     const denied = await call('GET', base, { token: other.data.token });
     assert.equal(denied.status, 404, 'webhook settings stay private to the owner');
@@ -301,9 +332,10 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
   // Opt-in new-lead alerts: owner-only setting, survives studio saves, never
   // public, throttled, and the email carries no lead data.
   const sent = [];
+  let providerStatus = 200;
   const realFetch = global.fetch;
   global.fetch = (url, opts) => String(url).startsWith('https://api.resend.com/')
-    ? (sent.push(JSON.parse(opts.body)), Promise.resolve(new Response('{}', { status: 200 })))
+    ? (sent.push(JSON.parse(opts.body)), Promise.resolve(new Response('{}', { status: providerStatus })))
     : realFetch(url, opts);
   const call = async (method, pathname, { token, body } = {}) => {
     const headers = {};
@@ -344,6 +376,29 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
     assert.ok(sent[0].html.includes('Spring &lt;sale&gt;'), 'the popup name is escaped');
     await call('POST', base + '/submit', { body: { data: { email: 'second@example.com' } } });
     assert.equal(sent.length, 1, 'alerts are throttled per popup');
+    const cooldown = 'leadalert:last:' + widget.data.id;
+    const expires = db.prepare('SELECT expires_at FROM rate_limits WHERE key = ?').get(cooldown).expires_at;
+    assert.ok(expires - Date.now() > 5.9 * 3600000, 'the cooldown runs six hours from the send, not to a clock boundary');
+    const cool = () => db.prepare('UPDATE rate_limits SET expires_at = ? WHERE key = ?').run(Date.now() - 1, cooldown);
+    cool();
+    providerStatus = 500;
+    await call('POST', base + '/submit', { body: { data: { email: 'failed-send@example.com' } } });
+    assert.equal(sent.length, 2);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM rate_limits WHERE key = ?').get(cooldown).n, 0, 'a failed send frees the cooldown');
+    providerStatus = 200;
+    await call('POST', base + '/submit', { body: { data: { email: 'next@example.com' } } });
+    assert.equal(sent.length, 3, 'the next lead alerts after a failed send');
+    // One account cannot use more than its daily share.
+    db.prepare("UPDATE rate_limits SET count = 10 WHERE key LIKE 'leadalert:owner:%'").run();
+    cool();
+    await call('POST', base + '/submit', { body: { data: { email: 'capped@example.com' } } });
+    assert.equal(sent.length, 3, 'the per-account daily cap holds');
+
+    // Popup-wide ceiling: counts stored leads only, and only recent ones.
+    for (let i = 0; i < 1000; i++) db.prepare('INSERT INTO submissions (widget_id, data) VALUES (?, ?)').run(widget.data.id, '{}');
+    assert.equal((await call('POST', base + '/submit', { body: { data: { email: 'full@example.com' } } })).status, 429);
+    db.prepare("UPDATE submissions SET created_at = datetime('now','-11 minutes') WHERE widget_id = ?").run(widget.data.id);
+    assert.equal((await call('POST', base + '/submit', { body: { data: { email: 'later@example.com' } } })).status, 201);
     await call('PUT', base + '/alerts', { token, body: { newLead: false } });
     assert.deepEqual((await call('GET', base + '/alerts', { token })).data, { newLead: false });
     console.log('PASS new-lead alerts are opt-in, private, throttled and contain no lead data');

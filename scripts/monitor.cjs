@@ -56,6 +56,10 @@ function check(name, condition, detail) {
   check("embed immutable cache", (embed.headers.get("cache-control") || "").includes("immutable"));
   check("embed version marker", embed.text.includes('Runtime.version = "1.2.0"'));
   const frozen = await get(SITE + "/embed/1.1.0/popuploom.js");
+  for (const [version, expected] of [["1.3.0", "6027944846007e2265c1094b7e8cf58399daf6a65910b6b8b66c68bc989ef083"], ["1.4.0", "6e2a88dbd7772f327cb9fa1e301d51e7cf0d2adbce0194ca833a42ad2d6e7d03"]]) {
+    const release = await get(SITE + "/embed/" + version + "/popuploom.js");
+    check("frozen " + version + " embed unchanged", crypto.createHash("sha256").update(release.text).digest("hex") === expected);
+  }
   check("frozen 1.1.0 embed unchanged", require("crypto").createHash("sha256").update(frozen.text).digest("hex") === "d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5");
 
   for (const path of ["/security.html", "/faq.html", "/press.html", "/sitemap.xml"]) {

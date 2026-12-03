@@ -607,6 +607,8 @@
       pages: Object.assign({ mode: "all", include: [], exclude: [] }, c.pages || {}),
       devices: Object.assign({ desktop: true, mobile: true }, c.devices || {}),
       sticky: Object.assign({ enabled: false, label: "" }, c.sticky || {}),
+      // Optional credit link, off unless the owner turned it on.
+      credit: c.credit === true,
       theme: Object.assign({ style: "light", accent: "#F99A1F", accentText: "#261303", text: "#171A20", bg: "#FFFFFF", bgImage: "", radius: 18, animation: "pop", overlay: true }, c.theme || {}),
       content: Object.assign({
         badge: "", title: "", body: "", image: "", videoEmbed: "",
