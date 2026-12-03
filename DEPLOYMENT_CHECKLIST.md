@@ -89,7 +89,7 @@ Use this before and after every production deployment.
 - Commit: `1cad808`
 - Deploy run: `42271385281` — success
 - Security page: live
-- Embed version: `1.3.0` current (GTM template); `1.2.0` frozen and used by install snippets; `1.1.0` frozen for pinned sites
+- Embed version: `1.4.0` current (GTM template); `1.3.0` frozen; `1.2.0` frozen and used by install snippets; `1.1.0` frozen for pinned sites
 - Embed SHA-256: `633468cef2cb8837dce749d0c9673d74b23f6dae299037998436304a3129d017`
 - IndexNow: 18 URLs accepted (HTTP 202)
 - Ads: disabled

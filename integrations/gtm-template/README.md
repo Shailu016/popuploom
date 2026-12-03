@@ -23,8 +23,8 @@ PopupLoom tags can run on the same page.
 ## What it does
 
 - Adds the widget ID to `window.POPUPLOOM_WIDGETS`.
-- Loads `https://popuploom.com/embed/1.3.0/popuploom.js`, an immutable
-  release with a published SHA-256 at `/embed/1.3.0/SHA256SUMS`.
+- Loads `https://popuploom.com/embed/1.4.0/popuploom.js`, an immutable
+  release with a published SHA-256 at `/embed/1.4.0/SHA256SUMS`.
 
 The runtime then creates a mount point for each queued ID, fetches the
 popup's live settings and shows it. Permissions requested: inject that one

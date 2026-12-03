@@ -41,9 +41,10 @@ if(metaTags){
 // the live configuration still syncs through the API, so content edits do not
 // require a new script URL.
 // Every published version keeps its own frozen bytes (embed-releases/<v>/);
-// the current runtime ships as the newest version. Never overwrite a release.
-const EMBED_CURRENT='1.3.0';
-const EMBED_RELEASES={'1.1.0':'embed-releases/1.1.0/popuploom.js','1.2.0':'embed-releases/1.2.0/popuploom.js',[EMBED_CURRENT]:'popuploom.js'};
+// the newest one included. Never overwrite a release: a runtime change needs a
+// new version directory, and popuploom.js must match the current one.
+const EMBED_CURRENT='1.4.0';
+const EMBED_RELEASES=Object.fromEntries(['1.1.0','1.2.0','1.3.0',EMBED_CURRENT].map(v=>[v,'embed-releases/'+v+'/popuploom.js']));
 const embedDirs=[];
 for(const [version,source] of Object.entries(EMBED_RELEASES)){
   const dir=path.join(out,'embed',version);
@@ -52,6 +53,8 @@ for(const [version,source] of Object.entries(EMBED_RELEASES)){
   embedDirs.push(dir);
 }
 if(!fs.readFileSync('popuploom.js','utf8').includes('Runtime.version = "'+EMBED_CURRENT+'"'))throw new Error('popuploom.js version does not match EMBED_CURRENT '+EMBED_CURRENT);
+const lf=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
+if(lf('popuploom.js')!==lf(EMBED_RELEASES[EMBED_CURRENT]))throw new Error('popuploom.js differs from the published '+EMBED_CURRENT+' release. Ship runtime changes as a new version directory.');
 fs.cpSync('assets',path.join(out,'assets'),{recursive:true});
 
 // Line endings must not depend on the machine that built the bundle. A Windows
@@ -79,7 +82,7 @@ for(const dir of embedDirs){
   fs.writeFileSync(path.join(dir,'SHA256SUMS'),embedHash+'  popuploom.js\n');
 }
 // Frozen releases must keep the exact bytes customers already pinned.
-const FROZEN={'1.1.0':'d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5','1.2.0':'8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446'};
+const FROZEN={'1.1.0':'d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5','1.2.0':'8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446','1.3.0':'6027944846007e2265c1094b7e8cf58399daf6a65910b6b8b66c68bc989ef083','1.4.0':'6e2a88dbd7772f327cb9fa1e301d51e7cf0d2adbce0194ca833a42ad2d6e7d03'};
 for(const [version,expected] of Object.entries(FROZEN)){
   const got=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(out,'embed',version,'popuploom.js'))).digest('hex');
   if(got!==expected)throw new Error('Published embed '+version+' changed: '+got+' != '+expected);

@@ -448,7 +448,7 @@ New assets a directory profile, an answer engine or an outreach email can point 
 
 Product facts that changed, to keep every profile consistent:
 
-- New-lead email alerts: opt-in per popup in the lead inbox, at most one every 6 hours per popup, never include the lead's details.
+- New-lead email alerts: opt-in per popup in the lead inbox, at most one every 6 hours per popup and 10 a day per account, never include the lead's details.
 - Server webhooks retry failed deliveries for up to 24 hours with the same delivery id.
 - Browser sessions use an HttpOnly cookie; "Sign out on all devices" is on the profile page.
 

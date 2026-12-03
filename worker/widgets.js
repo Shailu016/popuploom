@@ -8,13 +8,18 @@ const email = require("../shared/email");
 const viewLimit = rateLimit("view", 600, 60000);
 const submitLimit = rateLimit("submit", 120, 60000);
 // F-05: per-popup quotas on top of the per-IP limit. One visitor rarely sends
-// more than a couple of leads to one popup, and a botnet rotating addresses
-// still cannot push more than 300 rows into one inbox per ten minutes.
-const WIDGET_IP_SUBMITS = 20, WIDGET_SUBMITS = 300, WIDGET_WINDOW_MS = 600000;
+// more than a couple of leads to one popup. The popup-wide ceiling counts only
+// stored leads, so rejected requests cannot use it up.
+const WIDGET_IP_SUBMITS = 20, WIDGET_STORED_LEADS = 1000, WIDGET_WINDOW_MS = 600000;
 async function widgetSubmitLimit(request, env, widgetId) {
   const address = request.headers.get("CF-Connecting-IP") || "local";
   await enforceLimit(env, "submit-wip:" + await sha256Hex(widgetId + ":" + address), WIDGET_IP_SUBMITS, WIDGET_WINDOW_MS);
-  await enforceLimit(env, "submit-w:" + widgetId, WIDGET_SUBMITS, WIDGET_WINDOW_MS);
+}
+async function storedLeadCeiling(env, widgetId) {
+  // The 1000th newest lead being under ten minutes old means the window is full.
+  const full = await env.DB.prepare("SELECT 1 AS hit FROM (SELECT created_at FROM submissions WHERE widget_id = ? ORDER BY id DESC LIMIT 1 OFFSET ?) WHERE created_at > datetime('now','-10 minutes')")
+    .bind(widgetId, WIDGET_STORED_LEADS - 1).first();
+  if (full) throw new ApiError(429, "Too many requests. Try again later.", undefined, { "Retry-After": "600" });
 }
 const webhookTestLimit = rateLimit("webhook-test", 10, 60000);
 
@@ -41,8 +46,21 @@ function webhookJson(row) {
   };
 }
 
+// F-08 retry schedule. The first delivery makes up to three quick attempts;
+// the cron then makes one attempt per step: about 5, 25 and 105 minutes, then
+// 6, 14 and 23 hours after the first failure.
+const RETRY_DELAYS_MIN = [5, 20, 80, 240, 480, 540];
+const FIRST_ROUND_ATTEMPTS = 3;
+const RETRY_MAX_ATTEMPTS = FIRST_ROUND_ATTEMPTS + RETRY_DELAYS_MIN.length;
+// Workers Free allows 50 outbound requests per run. One attempt costs three
+// (two DNS lookups and the POST), so a run handles at most 12 rows.
+const RETRY_BATCH = 12, RETRY_PER_WIDGET = 4;
+// A row the cron may still send: recent, unfinished and worth retrying.
+const AWAITING_RETRY = "test = 0 AND attempts < " + RETRY_MAX_ATTEMPTS + " AND created_at > datetime('now','-1 day') AND (status = 'pending' OR (status = 'failed' AND (response_status IS NULL OR response_status IN (408, 429) OR response_status >= 500)))";
+
+// Keeps the newest 100 rows, plus older ones that still await a retry.
 async function trimDeliveries(env, widgetId) {
-  await env.DB.prepare("DELETE FROM webhook_deliveries WHERE widget_id = ? AND rowid NOT IN (SELECT rowid FROM webhook_deliveries WHERE widget_id = ? ORDER BY rowid DESC LIMIT 100)").bind(widgetId, widgetId).run();
+  await env.DB.prepare("DELETE FROM webhook_deliveries WHERE widget_id = ? AND NOT (" + AWAITING_RETRY + ") AND rowid NOT IN (SELECT rowid FROM webhook_deliveries WHERE widget_id = ? ORDER BY rowid DESC LIMIT 100)").bind(widgetId, widgetId).run();
 }
 
 // Insert the in-flight row before the first attempt so a platform kill leaves a
@@ -85,67 +103,91 @@ async function deliverLead(c, widgetId, submissionId, data) {
   await logDelivery(c.env, widgetId, event, submissionId, result);
 }
 
-// F-08: durable retry. The first delivery runs in waitUntil with three quick
-// attempts. A cron (wrangler.toml [triggers]) then retries real lead events
-// that ended in a retryable failure, or whose worker died mid-flight, from the
-// stored lead row: 5, 20 and 80 minutes after each failed round, up to 12
-// attempts within 24 hours. The event id is reused, so receivers that dedupe on
-// X-PopupLoom-Delivery never double-count a lead.
-const RETRY_MAX_ATTEMPTS = 12;
-const RETRY_BATCH = 25;
-
+// F-08: durable retry. A cron (wrangler.toml [triggers]) retries real lead
+// events that ended in a retryable failure, or whose worker died mid-flight,
+// from the stored lead row, on the schedule above and for at most a day. The
+// event id is reused, so receivers that dedupe on X-PopupLoom-Delivery never
+// double-count a lead.
 async function retryFailedDeliveries(env) {
+  const step = "MIN(MAX(attempts - " + FIRST_ROUND_ATTEMPTS + ", 0), " + (RETRY_DELAYS_MIN.length - 1) + ")";
+  const delay = "CASE " + step + " " + RETRY_DELAYS_MIN.map((minutes, i) => "WHEN " + i + " THEN " + minutes).join(" ") + " END";
+  // Oldest first, with a per-popup share so one dead endpoint cannot fill the run.
   const rows = await all(env.DB.prepare(
-    "SELECT d.id, d.widget_id, d.submission_id, d.attempts, d.status, w.name, s.data, s.created_at AS lead_created, e.url, e.secret " +
-    "FROM webhook_deliveries d " +
+    "WITH due AS (SELECT id, widget_id, submission_id, attempts, status, completed_at, created_at, " +
+    "ROW_NUMBER() OVER (PARTITION BY widget_id ORDER BY created_at, rowid) AS position " +
+    "FROM webhook_deliveries WHERE event = 'lead.created' AND " + AWAITING_RETRY + " AND (" +
+    "(status = 'failed' AND completed_at <= datetime('now', '-' || (" + delay + ") || ' minutes')) " +
+    "OR (status = 'pending' AND COALESCE(completed_at, created_at) < datetime('now','-10 minutes'))) " +
+    "AND EXISTS (SELECT 1 FROM webhook_endpoints WHERE webhook_endpoints.widget_id = webhook_deliveries.widget_id AND enabled = 1)) " +
+    "SELECT d.id, d.widget_id, d.submission_id, d.attempts, d.status, d.completed_at, w.name, s.data, s.created_at AS lead_created, e.url, e.secret " +
+    "FROM due d " +
     "JOIN widgets w ON w.id = d.widget_id " +
     "JOIN webhook_endpoints e ON e.widget_id = d.widget_id AND e.enabled = 1 " +
     "JOIN submissions s ON s.id = d.submission_id AND s.widget_id = d.widget_id " +
-    "WHERE d.test = 0 AND d.event = 'lead.created' AND d.attempts < ? AND d.created_at > datetime('now','-1 day') AND (" +
-    "(d.status = 'failed' AND (d.response_status IS NULL OR d.response_status IN (408, 429) OR d.response_status >= 500) " +
-    "AND d.completed_at <= datetime('now', '-' || (5 * (1 << (2 * (MAX((d.attempts + 2) / 3, 1) - 1)))) || ' minutes')) " +
-    "OR (d.status = 'pending' AND COALESCE(d.completed_at, d.created_at) < datetime('now','-10 minutes'))) " +
-    "ORDER BY d.created_at LIMIT ?"
-  ).bind(RETRY_MAX_ATTEMPTS, RETRY_BATCH));
+    "WHERE d.position <= ? ORDER BY d.position, d.created_at LIMIT ?"
+  ).bind(RETRY_PER_WIDGET, RETRY_BATCH));
   let retried = 0;
   for (const row of rows) {
     // Claim the row so an overlapping run cannot send it twice.
-    const claim = await env.DB.prepare("UPDATE webhook_deliveries SET status = 'pending', completed_at = datetime('now') WHERE id = ? AND status = ? AND attempts = ?")
-      .bind(row.id, row.status, row.attempts).run();
+    const claim = await env.DB.prepare("UPDATE webhook_deliveries SET status = 'pending', completed_at = datetime('now') WHERE id = ? AND status = ? AND attempts = ? AND completed_at IS ?")
+      .bind(row.id, row.status, row.attempts, row.completed_at).run();
     if (!claim.meta.changes) continue;
     let data = {};
     try { data = JSON.parse(row.data); } catch (e) {}
     const leadCreated = row.lead_created ? new Date(String(row.lead_created).replace(" ", "T") + "Z").toISOString() : undefined;
     const event = webhook.payload({ id: row.widget_id, name: row.name }, { id: row.submission_id, createdAt: leadCreated, data }, { id: row.id });
-    const result = await webhook.deliver({ url: row.url, secret: row.secret }, event, webhookOptions(env));
+    const result = await webhook.deliver({ url: row.url, secret: row.secret }, event, { ...webhookOptions(env), attempts: 1 });
     await env.DB.prepare("UPDATE webhook_deliveries SET status = ?, attempts = ?, response_status = ?, error = ?, completed_at = datetime('now') WHERE id = ?")
-      .bind(result.ok ? "success" : "failed", row.attempts + (result.attempts || 0), result.status || null, result.error ? String(result.error).slice(0, 500) : null, row.id).run();
+      // A row cut off before any result counts its first round as used.
+      .bind(result.ok ? "success" : "failed", Math.max(row.attempts, row.status === "pending" && !row.attempts ? FIRST_ROUND_ATTEMPTS : 0) + (result.attempts || 0), result.status || null, result.error ? String(result.error).slice(0, 500) : null, row.id).run();
     retried++;
   }
   return retried;
 }
 
-// Opt-in new-lead alert (cfg.notify.newLead). One email per popup every six
-// hours and at most 40 a day across the service, which keeps most of the
-// Resend free-plan quota (100 a day) for sign-up and password email.
-const ALERT_WINDOW_MS = 6 * 60 * 60 * 1000, ALERT_DAILY_CAP = 40;
+// Opt-in new-lead alert (cfg.notify.newLead). One email per popup in any six
+// hours, at most 10 a day per account and 40 a day across the service, which
+// keeps most of the Resend free-plan quota (100 a day) for account email.
+const ALERT_COOLDOWN_MS = 6 * 60 * 60 * 1000, ALERT_OWNER_DAILY_CAP = 10, ALERT_DAILY_CAP = 40;
 async function takeSlot(env, key, max, windowMs) {
   try { await enforceLimit(env, key, max, windowMs); return true; }
   catch (e) { if (e && e.status === 429) return false; throw e; }
 }
 
+// A sliding cooldown, unlike takeSlot's fixed clock windows. Returns the expiry
+// it set, or null while an earlier alert is still cooling down.
+async function claimCooldown(env, key, durationMs) {
+  const now = Date.now(), until = now + durationMs;
+  const row = await env.DB.prepare("INSERT INTO rate_limits (key, count, expires_at) VALUES (?, 1, ?) ON CONFLICT(key) DO UPDATE SET expires_at = excluded.expires_at WHERE rate_limits.expires_at <= ? RETURNING expires_at")
+    .bind(key, until, now).first();
+  return row ? until : null;
+}
+
 async function alertOwner(env, widgetId) {
-  const row = await env.DB.prepare("SELECT w.name, w.config, u.email, u.email_verified FROM widgets w JOIN users u ON u.id = w.user_id WHERE w.id = ?").bind(widgetId).first();
+  const row = await env.DB.prepare("SELECT w.name, w.config, w.user_id, u.email, u.email_verified FROM widgets w JOIN users u ON u.id = w.user_id WHERE w.id = ?").bind(widgetId).first();
   if (!row || !row.email || row.email_verified === 0) return false;
   let cfg = null;
   try { cfg = JSON.parse(row.config); } catch (e) { return false; }
   if (!cfg || !cfg.notify || cfg.notify.newLead !== true) return false;
   const config = email.readConfig(env, "https://popuploom.com");
   if (!config.configured) return false;
-  if (!await takeSlot(env, "leadalert:" + widgetId, 1, ALERT_WINDOW_MS)) return false;
-  if (!await takeSlot(env, "leadalert:all", ALERT_DAILY_CAP, 86400000)) return false;
-  await email.sendLeadAlertEmail(config, { to: row.email, popupName: row.name, widgetId });
-  return true;
+  const key = "leadalert:last:" + widgetId;
+  const until = await claimCooldown(env, key, ALERT_COOLDOWN_MS);
+  if (!until) return false;
+  // Nothing sent means the popup stays free to alert on its next lead.
+  const release = () => env.DB.prepare("DELETE FROM rate_limits WHERE key = ? AND expires_at = ?").bind(key, until).run();
+  try {
+    if (!await takeSlot(env, "leadalert:owner:" + row.user_id, ALERT_OWNER_DAILY_CAP, 86400000) ||
+        !await takeSlot(env, "leadalert:all", ALERT_DAILY_CAP, 86400000)) {
+      await release();
+      return false;
+    }
+    await email.sendLeadAlertEmail(config, { to: row.email, popupName: row.name, widgetId });
+    return true;
+  } catch (e) {
+    await release();
+    throw e;
+  }
 }
 
 function readCfg(text) {
@@ -382,6 +424,7 @@ async function recordSubmit(c) {
   if (!object(data) || validateShape(data) || new TextEncoder().encode(JSON.stringify(data)).length > 16384) return json({ error: "Submission must be an object up to 16 KB" }, 400);
   const requestId = c.body && c.body.requestId;
   if (requestId !== undefined && (typeof requestId !== "string" || !/^[A-Za-z0-9_-]{8,100}$/.test(requestId))) return json({ error: "Invalid request ID" }, 400);
+  await storedLeadCeiling(c.env, c.params.id);
   const inserted = await c.env.DB.prepare("INSERT INTO submissions (widget_id, data, request_id) VALUES (?, ?, ?) ON CONFLICT(widget_id, request_id) WHERE request_id IS NOT NULL DO NOTHING")
     .bind(c.params.id, JSON.stringify(data), requestId || null).run();
   if (inserted.meta.changes > 0) {
