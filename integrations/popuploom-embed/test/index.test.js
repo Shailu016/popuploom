@@ -30,3 +30,22 @@ test("mountPopup explains the missing-browser case", () => {
 test("mountPopup rejects an invalid id before touching the DOM", () => {
   assert.throws(() => mountPopup("not-a-widget"), /wan_/);
 });
+
+test("a popup mounted after the runtime has loaded asks it to scan again", () => {
+  const appended = [];
+  let scans = 0;
+  const node = () => ({ setAttribute() {}, parentNode: null });
+  globalThis.window = { PopupLoom: { scan() { scans += 1; assert.equal(appended.length, 1); } } };
+  globalThis.document = {
+    getElementById: () => ({}),
+    createElement: node,
+    body: { appendChild: (child) => appended.push(child) }
+  };
+  try {
+    mountPopup("wan_0123456789abcdef");
+    assert.equal(scans, 1);
+  } finally {
+    delete globalThis.window;
+    delete globalThis.document;
+  }
+});

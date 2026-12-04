@@ -2,7 +2,7 @@
 // The popup is designed and hosted by PopupLoom; this module only inserts the
 // mount element and loads the immutable runtime once.
 
-export const RUNTIME_URL = "https://popuploom.com/embed/1.1.0/popuploom.js";
+export const RUNTIME_URL = "https://popuploom.com/embed/1.4.0/popuploom.js";
 export const WIDGET_ID_PATTERN = /^wan_[A-Za-z0-9]{6,64}$/;
 
 export function isWidgetId(value) {
@@ -41,6 +41,12 @@ export function mountPopup(widgetId, options = {}) {
   const mount = document.createElement("div");
   mount.setAttribute("data-popuploom", widgetId);
   (target.body || document.body).appendChild(mount);
+
+  // The runtime scans the page once when it loads. A popup mounted after that
+  // (a client-side route change, say) has to ask for another scan.
+  if (typeof window !== "undefined" && window.PopupLoom && window.PopupLoom.scan) {
+    window.PopupLoom.scan();
+  }
 
   return () => {
     if (mount.parentNode) mount.parentNode.removeChild(mount);
