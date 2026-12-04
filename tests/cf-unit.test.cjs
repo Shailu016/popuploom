@@ -5,7 +5,10 @@ const verification=require('../shared/verification');
 function setup(skip=[]){const db=new DatabaseSync(':memory:');for(const f of ['0001_init.sql','0003_rate_limits.sql','0004_password_reset_tokens.sql','0005_webhooks.sql','0006_email_verification.sql']){if(!skip.includes(f))db.exec(fs.readFileSync(path.join(root,'worker/migrations',f),'utf8'));}return {db,env:{JWT_SECRET:'a'.repeat(64),RESEND_API_KEY:'test-resend-key',RESET_EMAIL_FROM:'PopupLoom <reset@popuploom.com>',PUBLIC_ORIGIN:'https://popuploom.com',DB:{prepare(sql){return {bind(...args){return {first:async()=>db.prepare(sql).get(...args),run:async()=>{const r=db.prepare(sql).run(...args);return {meta:{changes:r.changes,last_row_id:r.lastInsertRowid}};},all:async()=>({results:db.prepare(sql).all(...args)})};}};}}}};}
 test('legacy bcrypt login preserves passwords and upgrades to PBKDF2',async()=>{const {db,env}=setup();try{const hash=require('bcryptjs').hashSync('original-password',10);db.prepare('INSERT INTO users(email,password_hash) VALUES (?,?)').run('legacy@example.com',hash);const login=await auth.login(env,'legacy@example.com','original-password');assert.ok(login.token);assert.match(db.prepare('SELECT password_hash FROM users').get().password_hash,/^pbkdf2\$/);await assert.rejects(auth.login(env,'legacy@example.com','wrong-password'));}finally{db.close();}});
 test('all Worker environments require a stable secret',async()=>{const {db,env}=setup();try{const user=await auth.register(env,'new@example.com','original-password','Name');assert.ok(user.token);await assert.rejects(auth.signToken({...env,JWT_SECRET:''},user.user),/JWT_SECRET/);}finally{db.close();}});
-test('rate counters are shared between independently created limiters',async()=>{const {db,env}=setup();try{const a=http.rateLimit('test',2,60000),b=http.rateLimit('test',2,60000),r=new Request('https://example.com');await a(r,env);await b(r,env);await assert.rejects(a(r,env),e=>e.status===429);}finally{db.close();}});
+// The Worker counts in fixed windows. A counting test that straddles a window
+// boundary sees the counter restart, so wait for the next window instead.
+async function clearOfWindowEnd(windowMs=60000,marginMs=5000){const left=windowMs-(Date.now()%windowMs);if(left<marginMs)await new Promise(resolve=>setTimeout(resolve,left+100));}
+test('rate counters are shared between independently created limiters',async()=>{const {db,env}=setup();try{const a=http.rateLimit('test',2,60000),b=http.rateLimit('test',2,60000),r=new Request('https://example.com');await clearOfWindowEnd();await a(r,env);await b(r,env);await assert.rejects(a(r,env),e=>e.status===429);}finally{db.close();}});
 test('new widgets always use server-generated ids and cannot reclaim a deleted id',async()=>{
  const {db,env}=setup();
  try{
@@ -213,6 +216,7 @@ test('worker email rate limits are normalized and hashed',async()=>{
  const {db,env}=setup();try{
   const limit=http.emailRateLimit('reset-email-test',1,60000);
   const request=new Request('https://example.com/api/auth/forgot-password');
+  await clearOfWindowEnd();
   await limit(request,env,'Person@Example.com');
   await assert.rejects(limit(request,env,' person@example.com '),e=>e.status===429);
   const keys=db.prepare('SELECT key FROM rate_limits').all().map(r=>r.key);
