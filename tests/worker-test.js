@@ -58,9 +58,9 @@ async function clearOfWindowEnd(windowMs = 600000, marginMs = 30000) {
   check("studio.html CSP present", r.status === 200 && /content-security-policy/i.test(Array.from(r.headers.keys()).join(",")));
   r = await req("GET", "/embed/1.2.0/popuploom.js", { raw: true });
   check("embed 1.2.0 200 immutable", r.status === 200 && /immutable/.test(r.headers.get("cache-control") || ""));
-  r = await req("GET", "/embed/1.4.0/popuploom.js", { raw: true });
-  check("embed 1.4.0 200 immutable", r.status === 200 && /immutable/.test(r.headers.get("cache-control") || ""));
-  const releaseRuntime = await (await fetch(BASE + "/embed/1.4.0/popuploom.js")).text();
+  r = await req("GET", "/embed/1.5.0/popuploom.js", { raw: true });
+  check("embed 1.5.0 200 immutable", r.status === 200 && /immutable/.test(r.headers.get("cache-control") || ""));
+  const releaseRuntime = await (await fetch(BASE + "/embed/1.5.0/popuploom.js")).text();
   r = await req("GET", "/popuploom.js", { raw: true });
   check("popuploom.js 200 no-store", r.status === 200 && r.headers.get("cache-control") === "no-store");
   check("runtime alias is byte-identical to the current release", (await (await fetch(BASE + "/popuploom.js")).text()) === releaseRuntime);

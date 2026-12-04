@@ -14,5 +14,8 @@ A new runtime ships as a new version directory built from `popuploom.js`
 - `1.3.0/popuploom.js` - released 2026-12-04, adds `window.POPUPLOOM_WIDGETS`
   for sandboxed tag managers (sha256
   6027944846007e2265c1094b7e8cf58399daf6a65910b6b8b66c68bc989ef083).
-- `1.4.0/popuploom.js` - current. Also mounts queued ids when an older copy is
+- `1.5.0/popuploom.js` - current. Adds `window.PopupLoom.unmount(node)` so an app
+  can take a popup down again (sha256
+  35c76ac3e3a5bb28899845e56b9062c8f64a322e7ab6aecfeb6f3f605c346070).
+- `1.4.0/popuploom.js` - Also mounts queued ids when an older copy is
   already on the page. `popuploom.js` must match it, or the build fails.

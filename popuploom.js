@@ -525,6 +525,7 @@
       }
     },
     fire: function () {
+      if (this.dead) return;
       this.unbind();
       if (!this.preview && !this.freqOk()) return;
       this.show();
@@ -541,7 +542,7 @@
     },
     /* ---- render ---- */
     show: function () {
-      if (this.visible) return;
+      if (this.visible || this.dead) return;
       this.visible = true;
       var c = this.cfg, th = c.theme || {}, mc = c.content || {};
       var isProof = mc.proof && mc.proof.enabled;
@@ -690,7 +691,7 @@
         dispatchEvent(new CustomEvent("popuploom:" + evName, { detail: { id: this.cfg.id, name: this.cfg.name } }));
       } catch (e) {}
     },
-    destroy: function () { this.unbind(); if (this.stickyEl) this.stickyEl.remove(); this.close({ persist: false }); }
+    destroy: function () { this.dead = true; this.unbind(); if (this.stickyEl) this.stickyEl.remove(); this.close({ persist: false }); }
   };
 
   /* ------------------------------------------------------------------ */
@@ -1050,7 +1051,7 @@
   PopupInstance.prototype.mount = function (stage) { this.stage = stage; this.preview = true; };
 
   window.PopupLoom = Runtime;
-  Runtime.version = "1.4.0";
+  Runtime.version = "1.5.0";
   Runtime.show = function (cfg, options) {
     if (!Runtime.EncodeDemo) Runtime.encodeCfg = encodeCfg;
     var inst = new PopupInstance(cfg, null);
@@ -1103,6 +1104,7 @@
     var inst = new PopupInstance(cfg, null);
     inst.apiBase = apiFor(node);
     inst.test = isTestNode(node);
+    inst.node = node;
     (Runtime._inst || (Runtime._inst = [])).push(inst);
     inst.arm();
     setReady(node, "1");
@@ -1123,6 +1125,7 @@
           console.warn("[PopupLoom] widget " + id + " has no published config");
           return;
         }
+        if (node.popuploomRemoved) return;
         var cfg = data.cfg;
         cfg.id = data.id || id;
         if (!cfg.name && data.name) cfg.name = data.name;
@@ -1166,6 +1169,18 @@
     });
   }
   Runtime.scan = boot;
+  // 1.5.0: take down the popup that belongs to a mount node, for apps that
+  // remove it again (a client-side route change). Covers a popup still waiting
+  // for its config or trigger as well as one already on screen.
+  Runtime.unmount = function (node) {
+    if (!node) return;
+    node.popuploomRemoved = true;
+    Runtime._inst = (Runtime._inst || []).filter(function (inst) {
+      if (inst.node !== node) return true;
+      inst.destroy();
+      return false;
+    });
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
