@@ -49,3 +49,22 @@ test("a popup mounted after the runtime has loaded asks it to scan again", () =>
     delete globalThis.document;
   }
 });
+
+test("cleanup asks the runtime to take the popup down", () => {
+  const removed = [];
+  let mounted;
+  const node = () => ({ setAttribute() {}, parentNode: null });
+  globalThis.window = { PopupLoom: { scan() {}, unmount(el) { removed.push(el); } } };
+  globalThis.document = {
+    getElementById: () => ({}),
+    createElement: node,
+    body: { appendChild: (child) => { mounted = child; } }
+  };
+  try {
+    mountPopup("wan_0123456789abcdef")();
+    assert.deepEqual(removed, [mounted]);
+  } finally {
+    delete globalThis.window;
+    delete globalThis.document;
+  }
+});

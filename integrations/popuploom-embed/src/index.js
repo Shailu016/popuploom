@@ -2,7 +2,7 @@
 // The popup is designed and hosted by PopupLoom; this module only inserts the
 // mount element and loads the immutable runtime once.
 
-export const RUNTIME_URL = "https://popuploom.com/embed/1.4.0/popuploom.js";
+export const RUNTIME_URL = "https://popuploom.com/embed/1.5.0/popuploom.js";
 export const WIDGET_ID_PATTERN = /^wan_[A-Za-z0-9]{6,64}$/;
 
 export function isWidgetId(value) {
@@ -49,6 +49,10 @@ export function mountPopup(widgetId, options = {}) {
   }
 
   return () => {
+    // Removing the element is not enough: the popup is drawn on <body>.
+    if (typeof window !== "undefined" && window.PopupLoom && window.PopupLoom.unmount) {
+      window.PopupLoom.unmount(mount);
+    }
     if (mount.parentNode) mount.parentNode.removeChild(mount);
   };
 }

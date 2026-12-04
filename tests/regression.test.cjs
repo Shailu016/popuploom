@@ -605,14 +605,14 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok(home.includes('https://popuploom.com/embed/1.2.0/popuploom.js'));
 });
 test('versioned embed is immutable and its checksum matches the served runtime',async()=>{
- const runtime=await api('/embed/1.4.0/popuploom.js');
+ const runtime=await api('/embed/1.5.0/popuploom.js');
  assert.equal(runtime.status,200);
  assert.match(String(runtime.headers.get('cache-control')||''),/immutable/);
- const sums=await api('/embed/1.4.0/SHA256SUMS');
+ const sums=await api('/embed/1.5.0/SHA256SUMS');
  assert.equal(sums.status,200);
  const expected=require('crypto').createHash('sha256').update(String(runtime.data).replace(/\r\n/g,'\n')).digest('hex');
  assert.ok(String(sums.data).startsWith(expected+'  popuploom.js'),'published checksum matches the immutable bytes');
- assert.ok(String(runtime.data).includes('Runtime.version = "1.4.0"'));
+ assert.ok(String(runtime.data).includes('Runtime.version = "1.5.0"'));
 });
 test('a published embed release is frozen: 1.3.0 keeps its original bytes',async()=>{
  const runtime=await api('/embed/1.3.0/popuploom.js');
@@ -985,7 +985,7 @@ test('browser: all templates, save failures, installation, test mode, delete and
   assert.deepEqual(errors,[]);
  }finally{await browser.close();}
 });
-test('browser: runtime 1.4.0 mounts widgets queued by a tag manager in POPUPLOOM_WIDGETS',{skip:!browserPath,timeout:60000},async()=>{
+test('browser: runtime 1.5.0 mounts widgets queued by a tag manager in POPUPLOOM_WIDGETS',{skip:!browserPath,timeout:60000},async()=>{
  const http=require('node:http');const id='wan_queuedwidget01';let configHits=0;
  const host='<!doctype html><html><head><title>host</title></head><body><p>host page</p><script>window.POPUPLOOM_WIDGETS=["'+id+'","bad/id","'+id+'"];var s=document.createElement("script");s.src="/popuploom.js";document.head.appendChild(s);</script></body></html>';
  const server=http.createServer((req,res)=>{
@@ -1001,7 +1001,7 @@ test('browser: runtime 1.4.0 mounts widgets queued by a tag manager in POPUPLOOM
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await page.waitForFunction(()=>document.querySelector('[data-popuploom-ready="1"]'),{timeout:10000});
   const state=await page.evaluate(()=>({version:window.PopupLoom.version,nodes:[...document.querySelectorAll('[data-popuploom]')].map(n=>n.getAttribute('data-popuploom'))}));
-  assert.equal(state.version,'1.4.0');
+  assert.equal(state.version,'1.5.0');
   assert.deepEqual(state.nodes,[id],'one mount node per valid queued id; invalid ids are ignored');
   assert.equal(configHits,1);
  }finally{await browser.close();await new Promise(r=>server.close(r));}
@@ -1024,5 +1024,34 @@ test('browser: a tag-manager popup still mounts when the 1.2.0 install snippet i
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await page.waitForFunction(()=>document.querySelectorAll('[data-popuploom-ready="1"]').length===2,{timeout:10000});
   assert.deepEqual(hits.sort(),['wan_snippetpopup1','wan_tagpopup0001']);
+ }finally{await browser.close();await new Promise(r=>server.close(r));}
+});
+test('browser: PopupLoom.unmount takes a popup down whether it is shown, waiting or still loading',{skip:!browserPath,timeout:60000},async()=>{
+ const http=require('node:http');
+ const server=http.createServer((req,res)=>{
+  const config=req.url.match(/^\/api\/widgets\/(wan_\w+)\/config$/);
+  if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html'});return res.end('<!doctype html><html><head><title>host</title></head><body><script src="/popuploom.js"></script></body></html>');}
+  if(req.url==='/popuploom.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(fs.readFileSync(path.join(root,'popuploom.js')));}
+  if(config){res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify({id:config[1],name:'x',cfg:{content:{title:'UNMOUNT ME'},trigger:{type:'load'}}}));}
+  res.writeHead(204);res.end();
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const puppeteer=require('puppeteer-core');const browser=await puppeteer.launch({executablePath:browserPath,headless:true,args:['--no-sandbox'],userDataDir:path.join(temp,'browser-unmount')});
+ try{
+  const page=await browser.newPage();
+  await page.goto('http://127.0.0.1:'+server.address().port+'/');
+  const counts=await page.evaluate(async()=>{
+   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+   const add=()=>{const n=document.createElement('div');n.setAttribute('data-popuploom','wan_unmountpopup1');document.body.appendChild(n);window.PopupLoom.scan();return n;};
+   const drop=n=>{window.PopupLoom.unmount(n);n.remove();};
+   const shown=()=>document.querySelectorAll('.pf-holder').length;
+   const out={};
+   let n=add();await sleep(900);out.mounted=shown();drop(n);await sleep(500);out.removed=shown();
+   n=add();await sleep(900);out.remounted=shown();drop(n);await sleep(500);
+   drop(add());await sleep(900);out.removedWhileLoading=shown();
+   n=add();await sleep(100);drop(n);await sleep(900);out.removedBeforeTrigger=shown();
+   return out;
+  });
+  assert.deepEqual(counts,{mounted:1,removed:0,remounted:1,removedWhileLoading:0,removedBeforeTrigger:0});
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 });
