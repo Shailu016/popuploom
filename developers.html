@@ -38,7 +38,7 @@
       <span>By <a href="/about.html">Shailu016</a>, founder of PopupLoom</span>
       <span>Published 4 December 2026</span>
       <span>Last updated 4 December 2026</span>
-      <span>Checked against the embed 1.4.0 and package 1.0.0 code on 4 December 2026</span>
+      <span>Checked against the embed 1.5.0 and package 1.0.1 code on 4 December 2026</span>
     <span class="doc-rt">4 min read</span></div><nav class="doc-actions" aria-label="Next steps"><a class="btn primary" href="/studio.html?tpl=drop48">Try 48-Hour Drop in the studio</a><a class="btn ghost" href="/templates.html">Browse 53 templates</a></nav><p class="doc-trust">Free to use · no credit card · no pageview cap</p></div><aside class="doc-hero-vis"><figure class="doc-shot"><img class="doc-shot-img" src="/assets/guides/scene-store.webp" srcset="/assets/guides/scene-store-600.webp 600w, /assets/guides/scene-store.webp 1200w" sizes="(max-width: 1000px) 100vw, 520px" width="1200" height="750" alt="A sample online store page with a discount popup showing a countdown and a code field over it (illustration)" fetchpriority="high" decoding="async"><figcaption>A discount popup over a sample store page.</figcaption></figure></aside></div></div><!--/pl:hero-->
 <div class="wrap doc-wrap"><div class="doc-grid"><!--pl:grid-->
 <!--pl:toc-m--><nav class="doc-toc-m" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#choose">Pick a way to install</a></li><li><a href="#html">HTML snippet</a></li><li><a href="#npm">The npm package</a></li><li><a href="#tag-manager">Google Tag Manager template</a></li><li><a href="#wordpress">WordPress plugin</a></li><li><a href="#events">Browser events</a></li><li><a href="#webhooks">Leads on your own server</a></li><li><a href="#api">Public API</a></li><li><a href="#csp">Content Security Policy and privacy</a></li></ol></details></nav><!--/pl:toc-m-->
@@ -59,14 +59,15 @@
     <h2 id="html">HTML snippet</h2>
     <p>Paste both lines before the closing <code>&lt;/body&gt;</code> tag:</p>
 <pre class="pl-code"><code>&lt;div data-popuploom="wan_your_widget_id"&gt;&lt;/div&gt;
-&lt;script src="https://popuploom.com/embed/1.4.0/popuploom.js" defer&gt;&lt;/script&gt;</code></pre>
-    <p><code>/embed/1.4.0/</code> is a fixed release: its file does not change, and its checksum is published at <a href="/embed/1.4.0/SHA256SUMS">/embed/1.4.0/SHA256SUMS</a>. See the <a href="/guides/install-popups.html">installation guide</a> for testing.</p>
+&lt;script src="https://popuploom.com/embed/1.5.0/popuploom.js" defer&gt;&lt;/script&gt;</code></pre>
+    <p><code>/embed/1.5.0/</code> is a fixed release: its file does not change, and its checksum is published at <a href="/embed/1.5.0/SHA256SUMS">/embed/1.5.0/SHA256SUMS</a>. See the <a href="/guides/install-popups.html">installation guide</a> for testing.</p>
     <p>If your app adds a <code>data-popuploom</code> element after the script has loaded, for example on a client-side route change, ask for another scan:</p>
 <pre class="pl-code"><code>window.PopupLoom &amp;&amp; window.PopupLoom.scan();</code></pre>
+    <p>Before you remove that element again, call <code>window.PopupLoom.unmount(element)</code> so its popup closes too. This needs release 1.5.0 or later.</p>
 
     <!--pl:inline-cta--><aside class="doc-inline-cta"><span class="doc-inline-img"><img class="doc-card-pic" src="/assets/templates/drop48.webp" srcset="/assets/templates/drop48-600.webp 600w, /assets/templates/drop48.webp 1200w" sizes="180px" width="1200" height="750" alt="48-Hour Drop popup template preview: Ember-lit modal with a live countdown and a copyable code field" loading="lazy" decoding="async"></span><div><strong>Try it on your own page</strong><p>Open the 48-Hour Drop template, replace the sample text with your own and preview it on desktop and mobile. Free, no credit card.</p><a class="btn primary small" href="/studio.html?tpl=drop48">Open it in the studio</a></div></aside><!--/pl:inline-cta-->
 <h2 id="npm">The npm package</h2>
-    <p><a href="https://www.npmjs.com/package/popuploom-embed" target="_blank" rel="noopener">popuploom-embed</a> is a small MIT-licensed helper. It adds the mount element, loads the script once and handles the extra scan for you. The popup itself still loads from popuploom.com. Source and issues are on <a href="https://github.com/Shailu016/popuploom-embed" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p><a href="https://www.npmjs.com/package/popuploom-embed" target="_blank" rel="noopener">popuploom-embed</a> is a small MIT-licensed helper. It adds the mount element, loads the script once and handles the extra scan for you. From version 1.0.1, removing the component also closes its popup. The popup itself still loads from popuploom.com. Source and issues are on <a href="https://github.com/Shailu016/popuploom-embed" target="_blank" rel="noopener">GitHub</a>.</p>
 <pre class="pl-code"><code>npm install popuploom-embed</code></pre>
     <h3>Plain JavaScript</h3>
 <pre class="pl-code"><code>import { mountPopup } from "popuploom-embed";
