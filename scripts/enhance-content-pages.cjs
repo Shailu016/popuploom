@@ -37,7 +37,7 @@ const list = (dir, re) => fs.existsSync(path.join(root, dir)) ? fs.readdirSync(p
 
 const docGuides = list("guides", /\.html$/).filter((f) => f !== "guides/index.html");
 const docTemplates = list("templates", /-(popup|bar)\.html$/);
-const DOC = new Set([...docGuides, ...docTemplates]);
+const DOC = new Set([...docGuides, ...docTemplates, "developers.html"]);
 const CHROME_ONLY = [
   ...list("guides", /^index\.html$/), "templates.html", ...list("templates", /\.html$/).filter((f) => !DOC.has(f)),
   ...list("tools", /\.html$/), "about.html", "faq.html", "press.html", "security.html", "contact.html", "terms.html", "privacy.html",
@@ -60,7 +60,7 @@ Object.assign(SHOTS, {
 });
 const GUIDE_VISUAL = {
   "popup-builder-for-quick-commerce": "scene-grocery", "popup-builder-for-ecommerce": "scene-store", "popup-builder-for-lead-generation": "scene-blog",
-  "exit-intent-popup": "scene-cart", "email-signup-popup": "scene-welcome", "collect-and-export-leads": "inbox", "popup-lead-webhooks": "inbox"
+  "exit-intent-popup": "scene-cart", "email-signup-popup": "scene-welcome", "collect-and-export-leads": "inbox", "popup-lead-webhooks": "inbox", "developers": "scene-store"
 };
 const GUIDE_TEMPLATES = {
   "popup-builder-for-quick-commerce": ["launchDay", "barnews", "firstCode"],
@@ -75,7 +75,7 @@ const FALLBACK_TEMPLATES = ["drop48", "firstCode", "tapMeter"];
 
 const CLUSTERS = [
   ["guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/collect-and-export-leads.html", "guides/popup-lead-webhooks.html", "guides/popup-not-showing.html", "guides/free-popup-builders-without-pageview-limits.html"],
-  ["guides/install-popups.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/wordpress-popup-without-plugin.html"],
+  ["guides/install-popups.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/wordpress-popup-without-plugin.html", "developers.html"],
   docTemplates
 ];
 
@@ -97,7 +97,7 @@ const FONTS = `<!--pl:fonts-->${fontsLinks.preloadLinks()}<!--/pl:fonts-->`;
 
 const FOOTER = `<!--pl:footer--><footer class="site-foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-brand">${LOGO_HTML}<p>A free website popup builder with ${COUNT} editable templates, a visual studio and a lead inbox. No pageview cap, no credit card.</p><p><a class="btn primary small" href="/studio.html?tpl=blank">Open the studio</a></p></div>
-<div><p class="foot-h">Product</p><ul><li><a href="/studio.html?tpl=blank">Popup studio</a></li><li><a href="/templates.html">All ${COUNT} templates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/free-popup-builder-no-limits.html">No pageview limits</a></li><li><a href="/best-free-popup-builder.html">Nine-point checklist</a></li></ul></div>
+<div><p class="foot-h">Product</p><ul><li><a href="/studio.html?tpl=blank">Popup studio</a></li><li><a href="/templates.html">All ${COUNT} templates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/developers.html">Developers</a></li><li><a href="/free-popup-builder-no-limits.html">No pageview limits</a></li><li><a href="/best-free-popup-builder.html">Nine-point checklist</a></li></ul></div>
 <div><p class="foot-h">Guides</p><ul><li><a href="/guides/install-popups.html">Add a popup to your site</a></li><li><a href="/guides/wordpress-popup.html">WordPress</a></li><li><a href="/guides/shopify-popup.html">Shopify</a></li><li><a href="/guides/webflow-popup.html">Webflow</a></li><li><a href="/guides/popup-builder-for-ecommerce.html">Ecommerce</a></li><li><a href="/guides/">All guides</a></li></ul></div>
 <div><p class="foot-h">Project</p><ul><li><a href="/about.html">About</a></li><li><a href="https://www.linkedin.com/in/shailendra-yadav-3234a11b5" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/Shailu016" rel="me noopener" target="_blank">GitHub</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/security.html">Security</a></li><li><a href="/press.html">Press kit</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
 </div><p class="foot-legal">PopupLoom is an independent product. Template offers, codes and countdowns are sample copy; every claim a site publishes must be true and is the site owner's responsibility.</p></div></footer><!--/pl:footer-->`;
@@ -268,7 +268,7 @@ function doc(html, file) {
   const byline2 = byline ? (/^\s*<div/.test(byline)
     ? byline.trim().replace(/^<div class="([a-z-]*meta)">/, '<div class="$1 doc-byline">').replace(/<\/div>$/, `<span class="doc-rt">${mins} min read</span></div>`)
     : byline.replace('<p class="mut"', '<p class="mut doc-byline"').replace(/<\/p>$/, ` · <span class="doc-rt">${mins} min read</span></p>`)) :`<p class="mut doc-byline"><span class="doc-rt">${mins} min read</span></p>`;
-  const hero = `<!--pl:hero--><div class="doc-hero"><div class="wrap doc-hero-in"><div class="doc-hero-copy">${crumb}<div class="kicker">${isTemplatePage ? "Template guide" : "Guide"}</div>${h1m[0]}${byline2}<nav class="doc-actions" aria-label="Next steps"><a class="btn primary" href="${primaryHref}">${esc(primaryLabel)}</a><a class="btn ghost" href="/templates.html">Browse ${COUNT} templates</a></nav>${trust}</div>${shot.html ? `<aside class="doc-hero-vis"><figure class="doc-shot">${shot.html}<figcaption>${esc(shot.cap)}</figcaption></figure></aside>` : ""}</div></div><!--/pl:hero-->`;
+  const hero = `<!--pl:hero--><div class="doc-hero"><div class="wrap doc-hero-in"><div class="doc-hero-copy">${crumb}<div class="kicker">${isTemplatePage ? "Template guide" : file === "developers.html" ? "Developers" : "Guide"}</div>${h1m[0]}${byline2}<nav class="doc-actions" aria-label="Next steps"><a class="btn primary" href="${primaryHref}">${esc(primaryLabel)}</a><a class="btn ghost" href="/templates.html">Browse ${COUNT} templates</a></nav>${trust}</div>${shot.html ? `<aside class="doc-hero-vis"><figure class="doc-shot">${shot.html}<figcaption>${esc(shot.cap)}</figcaption></figure></aside>` : ""}</div></div><!--/pl:hero-->`;
 
   // Inline call to action before the third section (only on longer pages).
   let inline = "";
