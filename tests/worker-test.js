@@ -43,6 +43,13 @@ function hostReq(host, path, method = "GET", extraHeaders = {}) {
   });
 }
 
+// The Worker counts in fixed ten-minute windows. A counting test that straddles a
+// window boundary sees the counter restart, so wait for the next window instead.
+async function clearOfWindowEnd(windowMs = 600000, marginMs = 30000) {
+  const left = windowMs - (Date.now() % windowMs);
+  if (left < marginMs) await new Promise(resolve => setTimeout(resolve, left + 100));
+}
+
 (async () => {
   console.log("== static/security ==");
   let r = await req("GET", "/", { raw: true });
@@ -309,6 +316,7 @@ function hostReq(host, path, method = "GET", extraHeaders = {}) {
     r = await req("POST", "/api/widgets", { headers: { Cookie: cookie, Origin: new URL(BASE).origin }, body: { name: "Cookie popup", config: {} } });
     check("same-origin cookie write succeeds", r.status === 201, r);
     const quotaWid = r.data && r.data.id;
+    await clearOfWindowEnd();
     let quotaStatuses = [];
     for (let i = 0; i < 21; i++) {
       const q = await req("POST", "/api/widgets/" + quotaWid + "/submit", { body: { data: { email: "q" + i + "@example.com" } } });
@@ -324,6 +332,7 @@ function hostReq(host, path, method = "GET", extraHeaders = {}) {
   }
 
   console.log("== rate limit (login 40/10min) ==");
+  await clearOfWindowEnd();
   let got429 = false, count = 0;
   for (let i = 0; i < 45; i++) {
     const rr = await req("POST", "/api/auth/login", { body: { email: email, password: "secure-pass-1234" }, raw: true });
