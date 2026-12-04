@@ -85,6 +85,7 @@ Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 - [Free popup builders compared](https://popuploom.com/guides/free-popup-builders-without-pageview-limits.html): dated, source-linked free-plan limits, including when not to use PopupLoom.
 - [Collect and export leads](https://popuploom.com/guides/collect-and-export-leads.html): lead inbox, CSV, browser and server webhooks, privacy boundaries.
 - [Lead webhooks](https://popuploom.com/guides/popup-lead-webhooks.html): the signed lead.created event, HMAC checks in Node, Python and PHP, retry schedule and deduplication.
+- [For developers](https://popuploom.com/developers.html): HTML snippet, the popuploom-embed npm package for React, Vue and Astro, Tag Manager template, WordPress plugin, browser events, webhooks and the public embed API.
 - [Popup not showing](https://popuploom.com/guides/popup-not-showing.html): diagnostic sequence for saved widgets.
 - [About PopupLoom](https://popuploom.com/about.html): who operates the product and how templates should be understood.
 - [Contact](https://popuploom.com/contact.html): support, privacy, security and blocklist questions.

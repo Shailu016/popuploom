@@ -18,7 +18,7 @@ function browserOrigin(req, res, next) {
   cors({ origin: publicRoute ? "*" : origin || false, credentials: false, methods: ["GET", "HEAD", "POST", "PUT", "DELETE", "OPTIONS"], allowedHeaders: ["Content-Type", "Authorization"] })(req, res, next);
 }
 const htmlFiles = new Set([
-  "index.html", "studio.html", "profile.html", "demo.html", "templates.html", "faq.html", "press.html", "security.html",
+  "index.html", "studio.html", "profile.html", "demo.html", "developers.html", "templates.html", "faq.html", "press.html", "security.html",
   "guides/install-popups.html", "guides/index.html", "guides/wordpress-popup.html", "guides/shopify-popup.html",
   "guides/webflow-popup.html", "guides/collect-and-export-leads.html", "guides/popup-not-showing.html",
   "guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html",
