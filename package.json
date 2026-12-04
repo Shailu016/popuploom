@@ -32,9 +32,9 @@
     "node": ">=22.13"
   },
   "devDependencies": {
-    "puppeteer-core": "^25.18.1",
-    "sharp": "0.35.5",
-    "wrangler": "^4.167.0"
+    "puppeteer-core": "^25.19.0",
+    "sharp": "0.35.6",
+    "wrangler": "^4.169.1"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
