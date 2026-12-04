@@ -14,7 +14,7 @@ Or copy the file you need. There is no build step.
 
 ```html
 <div data-popuploom="wan_your_widget_id"></div>
-<script src="https://popuploom.com/embed/1.1.0/popuploom.js" defer></script>
+<script src="https://popuploom.com/embed/1.4.0/popuploom.js" defer></script>
 ```
 
 ## ESM helper
