@@ -48,7 +48,7 @@ Inconsistent facts are the most common reason directories and AI systems fail to
 | Account | Optional to design and preview; required to save and install |
 | Templates | 53 original starting designs, plus a blank canvas |
 | Triggers | Page load, delay, scroll depth, scroll to element, click, desktop exit intent |
-| Targeting | Include/exclude page paths with wildcards; desktop and phone separately; six frequency modes |
+| Targeting | Include/exclude page paths with wildcards; desktop and phone separately; five frequency modes |
 | Install | Two-line snippet before the closing body tag; WordPress plugin; Google Tag Manager template (import file now, gallery listing pending) |
 | Leads | Authenticated lead inbox, CSV export, optional browser or signed server-side webhook (retried for up to 24 hours), optional new-lead email alert to the owner that carries no lead data |
 | Platforms | Any site that permits custom HTML/JavaScript; WordPress, Shopify storefronts, Webflow |
