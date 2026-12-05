@@ -84,6 +84,9 @@ Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 - [Email signup popup guide](https://popuploom.com/guides/email-signup-popup.html): welcome popup timing, fields, consent basics and lead export.
 - [Free popup builders compared](https://popuploom.com/guides/free-popup-builders-without-pageview-limits.html): dated, source-linked free-plan limits, including when not to use PopupLoom.
 - [Collect and export leads](https://popuploom.com/guides/collect-and-export-leads.html): lead inbox, CSV, browser and server webhooks, privacy boundaries.
+- [Popup code tutorial](https://popuploom.com/guides/popup-html-css-javascript.html): copyable HTML, CSS and JavaScript for a popup with the native dialog element, triggers, a signup form and a no-JavaScript popover. Needs no account.
+- [Are popups bad for SEO?](https://popuploom.com/guides/popup-seo-accessibility.html): source-linked notes on Google's guidance, accessibility checks and browser storage, plus what PopupLoom popups do and do not do, including that keyboard focus does not move into them.
+- [Popup size and design](https://popuploom.com/guides/popup-size-design.html): measured popup widths and heights on desktop and phone, image shapes, six design examples and a checklist.
 - [Lead webhooks](https://popuploom.com/guides/popup-lead-webhooks.html): the signed lead.created event, HMAC checks in Node, Python and PHP, retry schedule and deduplication.
 - [For developers](https://popuploom.com/developers.html): HTML snippet, the popuploom-embed npm package for React, Vue and Astro, Tag Manager template, WordPress plugin, browser events, webhooks and the public embed API.
 - [Popup not showing](https://popuploom.com/guides/popup-not-showing.html): diagnostic sequence for saved widgets.

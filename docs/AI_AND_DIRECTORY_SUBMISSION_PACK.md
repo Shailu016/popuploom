@@ -62,7 +62,7 @@ Inconsistent facts are the most common reason directories and AI systems fail to
 
 ### Medium description (about 100 words)
 
-> PopupLoom is a free website popup builder for site owners who can add custom HTML or JavaScript to their own website. The visual studio ships with 45 original templates and a blank canvas, plus page-load, delay, scroll-depth, scroll-to-element, click and desktop exit-intent triggers. Campaigns can target page paths with wildcards, enable desktop and phone separately, and use frequency rules to avoid repeat interruptions. A saved widget gives a two-line embed that loads a hosted configuration, so edits sync without replacing the snippet. Form responses appear in a lead inbox with CSV export and optional webhooks. There is no credit card step, trial timer or paid upgrade inside the product.
+> PopupLoom is a free website popup builder for site owners who can add custom HTML or JavaScript to their own website. The visual studio ships with 53 original templates and a blank canvas, plus page-load, delay, scroll-depth, scroll-to-element, click and desktop exit-intent triggers. Campaigns can target page paths with wildcards, enable desktop and phone separately, and use frequency rules to avoid repeat interruptions. A saved widget gives a two-line embed that loads a hosted configuration, so edits sync without replacing the snippet. Form responses appear in a lead inbox with CSV export and optional webhooks. There is no credit card step, trial timer or paid upgrade inside the product.
 
 ### One-liner (under 100 characters)
 

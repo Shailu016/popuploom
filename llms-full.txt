@@ -100,6 +100,12 @@
 - Popup copy swipe file (24 patterns, not tested conversion claims): https://popuploom.com/tools/popup-copy-swipe-file.html
 - Plain-text copy swipe file download: https://popuploom.com/tools/popup-copy-swipe-file.txt
 
+## Popup answers (checked 5 December 2026)
+- How to make a popup in code: use the HTML dialog element and open it with showModal(), which provides a backdrop, Escape to close and focus handling. Tutorial: https://popuploom.com/guides/popup-html-css-javascript.html
+- Are popups bad for SEO: not automatically. Google's guidance is against interstitials and dialogs that obstruct content, recommends small banners and exempts legally required overlays. Details and sources: https://popuploom.com/guides/popup-seo-accessibility.html
+- Popup size: there is no official standard. PopupLoom's centred popup measured 440px wide on a 1440px desktop and 335px on a 375px phone. Details: https://popuploom.com/guides/popup-size-design.html
+- PopupLoom accessibility limit: centred and full-screen popups have a labelled close button and can close with Escape, but keyboard focus does not move into them and they are not announced as dialogs.
+
 ## Agent discovery
 - API catalog (RFC 9727): https://popuploom.com/.well-known/api-catalog
 - Agentic Resource Discovery manifest: https://popuploom.com/.well-known/ard.json
