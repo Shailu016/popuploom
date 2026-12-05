@@ -289,7 +289,7 @@ async function clearOfWindowEnd(windowMs = 600000, marginMs = 30000) {
   // Content negotiation: markdown for agents, HTML by default, HTML for private pages.
   const mdRes = await fetch(BASE + '/guides/wordpress-popup.html', { headers: { Accept: 'text/markdown' } });
   const mdText = await mdRes.text();
-  check('markdown negotiation returns text/markdown', mdRes.status === 200 && /text\/markdown/.test(mdRes.headers.get('content-type') || '') && mdText.includes('# Add a popup to WordPress') && !mdText.includes('<html'));
+  check('markdown negotiation returns text/markdown', mdRes.status === 200 && /text\/markdown/.test(mdRes.headers.get('content-type') || '') && mdText.includes('# Free WordPress popup builder') && !mdText.includes('<html'));
   check('markdown response varies on Accept', /accept/i.test(mdRes.headers.get('vary') || ''));
   const htmlRes = await fetch(BASE + '/guides/wordpress-popup.html', { headers: { Accept: 'text/html' } });
   check('HTML stays the default', /text\/html/.test(htmlRes.headers.get('content-type') || ''));

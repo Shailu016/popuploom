@@ -41,10 +41,10 @@ const CATEGORY_OF = {
 const CATEGORIES = {
   email: {
     slug: "email-signup",
-    updated: "2 December 2026",
+    updated: "6 December 2026",
     label: "Email signup",
-    title: "Free Email Signup Popup Templates | PopupLoom",
-    h1: "Free email signup popup templates",
+    title: "Email Popup Examples: Free Signup Templates | PopupLoom",
+    h1: "Email popup examples: free signup templates",
     description: "13 free email signup, lead magnet and waitlist popup templates. Collect emails, offer a lead magnet or open a waitlist, then install with two lines of code.",
     intro: [
       "Email is the one audience a site owner keeps even when an algorithm changes. These thirteen templates cover the common reasons a visitor gives an address: a welcome offer, a launch waitlist, a lead magnet, a restock alert or a webinar seat. Each is an editable starting design, not a promise of a particular conversion rate.",
@@ -60,7 +60,7 @@ const CATEGORIES = {
       "Ask for one thing. A single email field usually beats a name, phone and company field stacked together.",
       "State the value in the heading, not the fine print: what the visitor gets and when.",
       "Only promise a file, code or reply you can actually deliver.",
-      "Use exit intent on desktop and a short delay or scroll trigger on mobile.",
+      "One saved popup has one trigger. For exit intent on desktop, save a second popup with a delay or scroll trigger for phones.",
       "Keep consent language honest and link to your privacy notice."
     ],
     faq: [
@@ -486,15 +486,15 @@ const SECTIONS = {
     h2: "Email signup popup use cases and setup steps",
     paras: [
       "Match the template to the reason someone would give an address. A welcome offer suits a store with a first-order code you have already created. A waitlist suits a launch with a real date. A lead magnet suits a guide or checklist you can send straight away. A restock alert suits a product page that is sold out. A webinar seat suits an event page with a fixed time. Pick the one promise your page can keep and delete the rest.",
-      "Setup takes four steps. Open a template in the studio and replace the sample words with your own offer. Set the trigger: a short delay or scroll depth on mobile, and exit intent as a desktop option. Choose the pages it appears on and how often a visitor sees it. Save, copy the two-line install code and paste it before the closing body tag, then load a page in a private window to confirm it appears and that a test submission reaches your lead inbox.",
-      "PopupLoom stores each response in the lead inbox and does not send email on your behalf, so decide in advance how the code, file or confirmation reaches the visitor. For the full walk-through, with trigger advice and a design checklist, read the email signup popup guide."
+      "Setup takes four steps. Open a template in the studio and replace the sample words with your own offer. Set the trigger. A short delay or scroll depth works on phones and desktop; exit intent is desktop only, so a phone version needs its own popup. Choose the pages it appears on and how often a visitor sees it. Save, copy the two-line install code and paste it before the closing body tag, then load a page in a private window to confirm it appears and that a test submission reaches your lead inbox.",
+      "PopupLoom stores each response in the lead inbox. It does not send the follow-up email, code or file, run double opt-in or connect natively to an email provider, so decide in advance how those reach the visitor: export CSV or use the signed webhook and send from your own tool. Optional new-lead alerts email you the popup name and an inbox link, never the lead details. For the full walk-through, with trigger advice and a design checklist, read the email signup popup guide."
     ]
   },
   exit: {
     h2: "Exit intent use cases and setup steps",
     paras: [
       "Exit intent is a desktop signal: the pointer moves toward the browser edge or tab bar. Phones have no pointer to track, so on mobile use a short delay or a scroll-depth trigger instead. Use a template where leaving costs the visitor something. A cart page suits a rescue offer, a pricing or account page suits a pause or downgrade option, and a long article suits a content upgrade or a short email form.",
-      "Setup takes four steps. Open a template in the studio and write one clear reason to stay. Set the trigger to exit intent and add a mobile fallback. Limit the pages it runs on and set a frequency so the same visitor is not asked twice in a session. Keep it off checkout and payment steps. Then save, install the two-line code and test it in a private window by moving the pointer out of the page.",
+      "Setup takes four steps. Open a template in the studio and write one clear reason to stay. Set the trigger to exit intent, and save a second popup with a delay or scroll trigger for phones. Limit the pages it runs on and set a frequency so the same visitor is not asked twice in a session. Keep it off checkout and payment steps. Then save, install the two-line code and test it in a private window by moving the pointer out of the page.",
       "Keep the offer honest: only name a discount you have created in your store, and let the visitor close the popup in one click. The exit-intent popup guide covers trigger rules and examples in more detail."
     ]
   },
