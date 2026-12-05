@@ -1,6 +1,6 @@
 {
   "name": "popuploom-embed",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Dependency-free helpers for mounting a PopupLoom popup in vanilla, React, Vue and Astro sites.",
   "repository": {
     "type": "git",
