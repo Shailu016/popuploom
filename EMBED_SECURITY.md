@@ -1,7 +1,7 @@
 # Embed runtime security
 
-Updated: 2026-11-07
-Runtime: `popuploom.js` 1.6.0 (current, used by install snippets); 1.5.0, 1.4.0 (GTM template), 1.3.0, 1.2.0 and 1.1.0 frozen
+Updated: 2026-12-05
+Runtime: `popuploom.js` 1.6.0 (current, used by install snippets); 1.5.0, 1.4.0, 1.3.0, 1.2.0 and 1.1.0 frozen
 
 ## Install contract
 
@@ -19,10 +19,12 @@ A saved widget produces two lines:
 
 ## Versioning and integrity
 
-- `/embed/1.4.0/popuploom.js` is the current release and is immutable for the life of that version. It also mounts queued ids when an older copy of the runtime is already on the page. The build fails if `popuploom.js` or any release directory differs from its published bytes.
+- `/embed/1.6.0/popuploom.js` is the current release and is immutable for the life of that version. Centred and full-screen popups behave as modal dialogs. The Tag Manager template, WordPress plugin 1.1.0 and npm package 1.0.2 load it. The build fails if `popuploom.js` or any release directory differs from its published bytes.
+- `/embed/1.5.0/popuploom.js` is frozen. It added `window.PopupLoom.unmount(node)`.
+- `/embed/1.4.0/popuploom.js` is frozen. It also mounts queued ids when an older copy of the runtime is already on the page. Tag templates imported before 2026-12-05 load it.
 - `/embed/1.3.0/popuploom.js` is frozen. It added one entry point: hosted widget ids listed in `window.POPUPLOOM_WIDGETS` get a mount node (max 20, invalid ids ignored), so a sandboxed tag manager template can install a popup without adding elements.
-- `/embed/1.2.0/popuploom.js` is frozen: its exact bytes live in `embed-releases/1.2.0/` and the build fails if they change (sha256 `8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446`). Install snippets point here.
-- `/embed/1.1.0/popuploom.js` is frozen: its exact bytes live in `embed-releases/1.1.0/` and the build fails if they change (sha256 `d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5`). The WordPress plugin and the npm integration still pin 1.1.0.
+- `/embed/1.2.0/popuploom.js` is frozen: its exact bytes live in `embed-releases/1.2.0/` and the build fails if they change (sha256 `8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446`). Older install snippets point here.
+- `/embed/1.1.0/popuploom.js` is frozen: its exact bytes live in `embed-releases/1.1.0/` and the build fails if they change (sha256 `d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5`). WordPress plugin 1.0.2 and earlier pin it.
 - Each version directory publishes `SHA256SUMS` for `popuploom.js`.
 - `/popuploom.js` is a mutable alias of the current release; never put SRI on it.
 - A future release must use a new version directory. Do not overwrite a published version.

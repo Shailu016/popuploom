@@ -58,7 +58,7 @@ ___TEMPLATE_PARAMETERS___
 ___SANDBOXED_JS_FOR_WEB_TEMPLATE___
 
 // Queues the widget ID for the PopupLoom runtime, then loads the runtime.
-// The runtime (1.4.0) creates a mount point for each queued ID, so
+// The runtime (1.6.0) creates a mount point for each queued ID, so
 // several PopupLoom tags can run on one page. Injecting again on a later tag
 // makes the already-loaded runtime scan the queue once more.
 const copyFromWindow = require('copyFromWindow');
@@ -66,7 +66,7 @@ const setInWindow = require('setInWindow');
 const injectScript = require('injectScript');
 const getType = require('getType');
 
-const RUNTIME_URL = 'https://popuploom.com/embed/1.4.0/popuploom.js';
+const RUNTIME_URL = 'https://popuploom.com/embed/1.6.0/popuploom.js';
 const widgetId = data.widgetId;
 
 let queue = copyFromWindow('POPUPLOOM_WIDGETS');
@@ -94,7 +94,7 @@ ___WEB_PERMISSIONS___
             "listItem": [
               {
                 "type": 1,
-                "string": "https://popuploom.com/embed/1.4.0/popuploom.js"
+                "string": "https://popuploom.com/embed/1.6.0/popuploom.js"
               }
             ]
           }
@@ -181,7 +181,7 @@ scenarios:
     mock('setInWindow', (key, value) => { stored = value; return true; });
     mock('injectScript', (url, onSuccess) => { injectedUrl = url; onSuccess(); });
     runCode({ widgetId: 'wan_test1234' });
-    assertThat(injectedUrl).isEqualTo('https://popuploom.com/embed/1.4.0/popuploom.js');
+    assertThat(injectedUrl).isEqualTo('https://popuploom.com/embed/1.6.0/popuploom.js');
     assertThat(stored).isEqualTo(['wan_test1234']);
     assertApi('gtmOnSuccess').wasCalled();
 - name: Adds a second widget without duplicating the first

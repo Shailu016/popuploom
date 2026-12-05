@@ -20,11 +20,18 @@ Until the template is listed in the Community Template Gallery, you can import
 Edits you save in PopupLoom go live without changing the tag. Several
 PopupLoom tags can run on the same page.
 
+**Imported the template before 5 December 2026?** Your copy still loads release
+1.4.0. Import the new `template.tpl` over it, accept the changed script URL in
+the template's permissions, then preview and publish the container. Release
+1.6.0 makes centred and full-screen popups behave as keyboard dialogs (focus
+moves into the popup, Tab stays inside, focus returns on close) and uses 16px
+text in form fields.
+
 ## What it does
 
 - Adds the widget ID to `window.POPUPLOOM_WIDGETS`.
-- Loads `https://popuploom.com/embed/1.4.0/popuploom.js`, an immutable
-  release with a published SHA-256 at `/embed/1.4.0/SHA256SUMS`.
+- Loads `https://popuploom.com/embed/1.6.0/popuploom.js`, an immutable
+  release with a published SHA-256 at `/embed/1.6.0/SHA256SUMS`.
 
 The runtime then creates a mount point for each queued ID, fetches the
 popup's live settings and shows it. Permissions requested: inject that one
