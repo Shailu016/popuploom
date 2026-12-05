@@ -137,7 +137,8 @@ These are known findings from `SECURITY_AUDIT.md`. Each is a separate, testable 
 - [x] Optional “Popup by PopupLoom” credit toggle (off by default)
 - [x] Markdown negotiation implemented at the origin (`Accept: text/markdown`); Cloudflare's native toggle requires a Pro plan and stays off
 - [x] Replied to the WordPress.org review email with 1.0.2 (2026-11-21). Next: watch the inbox for round 2 and reply on the same thread; do not resubmit or ask for a status update for about a month
-- [ ] Decide later: publish `popuploom-embed` to npm, and how to measure badge referrals
+- [x] 2026-12-05: npm package 1.0.2, WordPress plugin 1.1.0 and the Tag Manager template all load embed 1.6.0
+- [ ] Decide later: how to measure badge referrals
 
 ---
 

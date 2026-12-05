@@ -24,6 +24,7 @@ History: submitted 2026-11-12 as 1.0.1; pended 2026-11-17 (drop "Free" from the 
 Contributor); 1.0.2 uploaded 2026-11-21; pended 2026-11-24 for an ownership check, cleared by adding the
 DNS TXT record `wordpressorg-shailu016-verification` at the popuploom.com root (keep it in Cloudflare DNS);
 approved the same day. Version 1.0.2 was committed to SVN (revision 3819647) in `trunk` and `tags/1.0.2`.
+Version 1.1.0 (loads embed 1.6.0) was released on 2026-12-05 (revision 3845729) in `trunk` and `tags/1.1.0`.
 To release a new version: bump `Version` and `Stable tag`, copy to `trunk`, `svn copy trunk tags/X.Y.Z`,
 then commit with the SVN password from the WordPress.org profile (Account & Security). Never share it.
 
@@ -68,7 +69,7 @@ Location in this repository: `integrations/popuploom-embed/`
 Public repository: <https://github.com/Shailu016/popuploom-embed> (MIT)
 
 Dependency-free ESM helper plus React, Vue and Astro wrappers. Tests:
-`npm test --prefix integrations/popuploom-embed` (4 tests).
+`npm test --prefix integrations/popuploom-embed`.
 
 The public repository was created on 2026-11-12. The copy inside this private
 repository is the source of truth for review; keep the two in sync when the
@@ -84,9 +85,22 @@ git push
 Pop-Location
 ```
 
-The package is **not** published to npm. Running `npm publish` would create a
-public package under the `popuploom-embed` name; do that only after deciding who
-owns the npm name and adding a release process.
+Published on npm as <https://www.npmjs.com/package/popuploom-embed>; 1.0.2
+(loads embed 1.6.0) was released on 2026-12-05. To release: bump `version` in
+`package.json`, run the tests, run `npm publish` from
+`integrations/popuploom-embed` (the owner approves it in the browser), then sync
+the public repository.
+
+## Tag Manager template
+
+Location in this repository: `integrations/gtm-template/`  
+Public repository: <https://github.com/Shailu016/popuploom-gtm-template> (Apache 2.0)
+
+Imported into a container by hand; not listed in the Community Template Gallery.
+It loads embed 1.6.0 since 2026-12-05. To release: change `template.tpl` in the
+public repository, commit, then add that commit's sha to `metadata.yaml` in a
+second commit, and copy both files back here. Containers keep their imported copy
+until the owner imports the new one.
 
 ## Optional brand credit
 

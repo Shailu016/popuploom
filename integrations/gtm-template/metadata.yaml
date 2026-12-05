@@ -3,5 +3,9 @@ documentation: "https://popuploom.com/guides/google-tag-manager-popup.html"
 versions:
   # Latest version first. The sha is the commit in the template repository
   # that holds this version of template.tpl; it is filled in after that commit.
-  - sha: TEMPLATE_COMMIT_SHA
+  - sha: 80f688c0b124ed8a559668ba047e15577769e656
+    changeNotes: Load embed 1.6.0. Centred and full-screen popups work as keyboard dialogs.
+  - sha: 1cb36ccee0be17de3917ed755579182d86fe8228
+    changeNotes: Load embed 1.4.0, which also works beside an older PopupLoom script.
+  - sha: 82e02102e7e0e5e22ee802c35ab58d29bffb8907
     changeNotes: Initial release.
