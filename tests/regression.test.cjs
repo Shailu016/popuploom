@@ -605,17 +605,23 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok((await api('/my-popups.js')).data.includes('popuploom-widgets-backup.json'));
  assert.ok(!home.includes('id="dashRows"'),'account data stays off the ad-carrying homepage');
  assert.ok(home.includes('data-popuploom="wan_your_widget_id"'));
- assert.ok(home.includes('https://popuploom.com/embed/1.2.0/popuploom.js'));
+ assert.ok(home.includes('https://popuploom.com/embed/1.6.0/popuploom.js'));
 });
 test('versioned embed is immutable and its checksum matches the served runtime',async()=>{
- const runtime=await api('/embed/1.5.0/popuploom.js');
+ const runtime=await api('/embed/1.6.0/popuploom.js');
  assert.equal(runtime.status,200);
  assert.match(String(runtime.headers.get('cache-control')||''),/immutable/);
- const sums=await api('/embed/1.5.0/SHA256SUMS');
+ const sums=await api('/embed/1.6.0/SHA256SUMS');
  assert.equal(sums.status,200);
  const expected=require('crypto').createHash('sha256').update(String(runtime.data).replace(/\r\n/g,'\n')).digest('hex');
  assert.ok(String(sums.data).startsWith(expected+'  popuploom.js'),'published checksum matches the immutable bytes');
- assert.ok(String(runtime.data).includes('Runtime.version = "1.5.0"'));
+ assert.ok(String(runtime.data).includes('Runtime.version = "1.6.0"'));
+});
+test('a published embed release is frozen: 1.5.0 keeps its original bytes',async()=>{
+ const runtime=await api('/embed/1.5.0/popuploom.js');
+ assert.equal(runtime.status,200);
+ const hash=require('crypto').createHash('sha256').update(String(runtime.data)).digest('hex');
+ assert.equal(hash,'35c76ac3e3a5bb28899845e56b9062c8f64a322e7ab6aecfeb6f3f605c346070','1.5.0 bytes must never change: the npm package points at it');
 });
 test('a published embed release is frozen: 1.3.0 keeps its original bytes',async()=>{
  const runtime=await api('/embed/1.3.0/popuploom.js');
@@ -988,7 +994,7 @@ test('browser: all templates, save failures, installation, test mode, delete and
   assert.deepEqual(errors,[]);
  }finally{await browser.close();}
 });
-test('browser: runtime 1.5.0 mounts widgets queued by a tag manager in POPUPLOOM_WIDGETS',{skip:!browserPath,timeout:60000},async()=>{
+test('browser: the current runtime mounts widgets queued by a tag manager in POPUPLOOM_WIDGETS',{skip:!browserPath,timeout:60000},async()=>{
  const http=require('node:http');const id='wan_queuedwidget01';let configHits=0;
  const host='<!doctype html><html><head><title>host</title></head><body><p>host page</p><script>window.POPUPLOOM_WIDGETS=["'+id+'","bad/id","'+id+'"];var s=document.createElement("script");s.src="/popuploom.js";document.head.appendChild(s);</script></body></html>';
  const server=http.createServer((req,res)=>{
@@ -1004,7 +1010,7 @@ test('browser: runtime 1.5.0 mounts widgets queued by a tag manager in POPUPLOOM
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await page.waitForFunction(()=>document.querySelector('[data-popuploom-ready="1"]'),{timeout:10000});
   const state=await page.evaluate(()=>({version:window.PopupLoom.version,nodes:[...document.querySelectorAll('[data-popuploom]')].map(n=>n.getAttribute('data-popuploom'))}));
-  assert.equal(state.version,'1.5.0');
+  assert.equal(state.version,'1.6.0');
   assert.deepEqual(state.nodes,[id],'one mount node per valid queued id; invalid ids are ignored');
   assert.equal(configHits,1);
  }finally{await browser.close();await new Promise(r=>server.close(r));}
@@ -1056,5 +1062,62 @@ test('browser: PopupLoom.unmount takes a popup down whether it is shown, waiting
    return out;
   });
   assert.deepEqual(counts,{mounted:1,removed:0,remounted:1,removedWhileLoading:0,removedBeforeTrigger:0});
+ }finally{await browser.close();await new Promise(r=>server.close(r));}
+});
+test('browser: centred popups behave as keyboard dialogs; bars and previews never take focus',{skip:!browserPath,timeout:90000},async()=>{
+ const http=require('node:http');
+ const host='<!doctype html><html><head><title>host</title></head><body><button id="opener">Open</button><a id="after" href="#">link</a><div id="stage" style="position:relative;width:600px;height:400px"></div><script src="/popuploom.js"></script></body></html>';
+ const server=http.createServer((req,res)=>{
+  if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html'});return res.end(host);}
+  if(req.url==='/popuploom.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(fs.readFileSync(path.join(root,'popuploom.js')));}
+  res.writeHead(204);res.end();
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const puppeteer=require('puppeteer-core');const browser=await puppeteer.launch({executablePath:browserPath,headless:true,args:['--no-sandbox'],userDataDir:path.join(temp,'browser-dialog')});
+ try{
+  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:'+server.address().port+'/');
+  await page.waitForFunction(()=>window.PopupLoom);
+  const cfg=(placement,extra)=>({v:1,placement,trigger:{type:'load'},content:Object.assign({title:'Join the\nlist',buttonText:'Go',buttonUrl:'https://example.com/'},extra||{})});
+  const open=async c=>{await page.focus('#opener');await page.evaluate(x=>{window.__inst=window.PopupLoom.show(x,{test:true});},c);};
+  const focus=()=>page.evaluate(()=>{const a=document.activeElement,h=document.querySelector('.pf-holder');return {id:a.id,cls:String(a.className),inside:!!h&&h.contains(a)};});
+  const gone=()=>page.waitForFunction(()=>!document.querySelector('.pf-holder'));
+
+  for(const placement of ['modal','fullscreen']){
+   await open(cfg(placement));
+   const dialog=await page.$eval('.pf-card',el=>({role:el.getAttribute('role'),modal:el.getAttribute('aria-modal'),label:el.getAttribute('aria-label'),focused:document.activeElement===el}));
+   assert.deepEqual(dialog,{role:'dialog',modal:'true',label:'Join the list',focused:true},placement);
+   for(let i=0;i<5;i++){await page.keyboard.press('Tab');assert.ok((await focus()).inside,placement+' Tab stays inside, step '+i);}
+   for(let i=0;i<5;i++){await page.keyboard.down('Shift');await page.keyboard.press('Tab');await page.keyboard.up('Shift');assert.ok((await focus()).inside,placement+' Shift+Tab stays inside, step '+i);}
+   await page.keyboard.press('Escape');await gone();
+   assert.equal((await focus()).id,'opener',placement+' returns focus after Escape');
+  }
+
+  await open(cfg('modal'));await page.click('.pf-close');await gone();
+  assert.equal((await focus()).id,'opener','close button returns focus');
+  await page.keyboard.press('Tab');assert.equal((await focus()).id,'after','the trap is removed after close');
+
+  await open(cfg('modal',{buttonText:'',form:{enabled:true,buttonLabel:'Send',fields:[{name:'email',type:'email',label:'Email'}]}}));
+  await page.type('.pf-form input','a@example.com');await page.keyboard.press('Enter');
+  await page.waitForSelector('.pf-thanks');
+  await page.waitForFunction(()=>document.activeElement.classList.contains('pf-thanks'));
+  await page.keyboard.press('Tab');assert.ok((await focus()).inside,'focus stays in the popup after the thank-you');
+  await page.keyboard.press('Escape');await gone();
+
+  await open(cfg('modal'));await page.evaluate(()=>window.__inst.destroy());await gone();
+  assert.equal((await focus()).id,'opener','programmatic removal returns focus');
+
+  for(const placement of ['bottombar','slide:br']){
+   await open(cfg(placement));
+   assert.equal((await focus()).id,'opener',placement+' does not take focus');
+   assert.equal(await page.$('.pf-card[role="dialog"]'),null,placement+' is not a dialog');
+   await page.evaluate(()=>window.__inst.destroy());await gone();
+  }
+
+  await page.focus('#opener');
+  await page.evaluate(c=>{window.PopupLoom.preview(document.getElementById('stage'),c);},cfg('modal'));
+  assert.equal((await focus()).id,'opener','builder previews do not take focus');
+  assert.equal(await page.$('[data-pf-modal]'),null);
+  assert.deepEqual(errors,[]);
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 });

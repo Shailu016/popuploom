@@ -197,7 +197,7 @@ window.addEventListener("scroll", onScroll, { passive: true });</code></pre>
 
     <h2 id="when-to-use-a-builder">When a hosted popup builder is less work</h2>
     <p>Hand-written code is a good fit for one popup that rarely changes and needs no data. A builder helps when you want to edit text without redeploying, target certain pages, set how often it appears or collect responses without running a server. PopupLoom does those for free and installs as two lines; start from a <a href="/templates.html">template</a> or follow the <a href="/guides/install-popups.html">installation guide</a>.</p>
-    <p>One honest difference: PopupLoom popups do not currently move keyboard focus into the popup the way the <code>&lt;dialog&gt;</code> code above does. The <a href="/guides/popup-seo-accessibility.html#what-popuploom-does">safety page</a> lists what they do and do not do. For a smaller script generator, see the <a href="/tools/popup-html-generator.html">popup HTML code generator</a>.</p>
+    <p>PopupLoom's centred and full-screen popups also take keyboard focus and give it back, from release 1.6.0; bars and slide-ins do not take focus. The <a href="/guides/popup-seo-accessibility.html#what-popuploom-does">safety page</a> lists what they do and do not do. For a smaller script generator, see the <a href="/tools/popup-html-generator.html">popup HTML code generator</a>.</p>
 
     <h2 id="common-questions">Common questions</h2>
     <h3>How do I make a popup appear when the page loads?</h3>

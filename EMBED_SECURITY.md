@@ -1,7 +1,7 @@
 # Embed runtime security
 
 Updated: 2026-11-07
-Runtime: `popuploom.js` 1.4.0 (current, used by the GTM template); 1.3.0, 1.2.0 (install snippets) and 1.1.0 frozen
+Runtime: `popuploom.js` 1.6.0 (current, used by install snippets); 1.5.0, 1.4.0 (GTM template), 1.3.0, 1.2.0 and 1.1.0 frozen
 
 ## Install contract
 
@@ -9,7 +9,7 @@ A saved widget produces two lines:
 
 ```html
 <div data-popuploom="wan_<server-generated-id>"></div>
-<script src="https://popuploom.com/embed/1.2.0/popuploom.js"></script>
+<script src="https://popuploom.com/embed/1.6.0/popuploom.js"></script>
 ```
 
 - The widget id is public and is not an authentication token.

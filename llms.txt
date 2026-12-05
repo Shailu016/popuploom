@@ -9,7 +9,7 @@ Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 - Price: free. No credit card, trial countdown or paid upgrade inside the product.
 - Account: optional for designing and previewing; required to save a widget and get its hosted install code.
 - Templates: 53 original starting designs, plus a blank canvas.
-- Installation: two lines pasted before the closing body tag: a widget element with the saved widget id, and a script tag loading the immutable release https://popuploom.com/embed/1.2.0/popuploom.js. The unversioned /popuploom.js path remains as a compatibility alias.
+- Installation: two lines pasted before the closing body tag: a widget element with the saved widget id, and a script tag loading the immutable release https://popuploom.com/embed/1.6.0/popuploom.js. The unversioned /popuploom.js path remains as a compatibility alias.
 - Hosting: saved widget configuration is hosted by PopupLoom and fetched by the runtime on each embedded page, so owner edits go live without replacing the snippet.
 - Platform requirement: the destination site must allow custom HTML and JavaScript. A widget cannot escape an iframe it is embedded in.
 
@@ -85,7 +85,7 @@ Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 - [Free popup builders compared](https://popuploom.com/guides/free-popup-builders-without-pageview-limits.html): dated, source-linked free-plan limits, including when not to use PopupLoom.
 - [Collect and export leads](https://popuploom.com/guides/collect-and-export-leads.html): lead inbox, CSV, browser and server webhooks, privacy boundaries.
 - [Popup code tutorial](https://popuploom.com/guides/popup-html-css-javascript.html): copyable HTML, CSS and JavaScript for a popup with the native dialog element, triggers, a signup form and a no-JavaScript popover. Needs no account.
-- [Are popups bad for SEO?](https://popuploom.com/guides/popup-seo-accessibility.html): source-linked notes on Google's guidance, accessibility checks and browser storage, plus what PopupLoom popups do and do not do, including that keyboard focus does not move into them.
+- [Are popups bad for SEO?](https://popuploom.com/guides/popup-seo-accessibility.html): source-linked notes on Google's guidance, accessibility checks and browser storage, plus what PopupLoom popups do and do not do, including which layouts take keyboard focus.
 - [Popup size and design](https://popuploom.com/guides/popup-size-design.html): measured popup widths and heights on desktop and phone, image shapes, six design examples and a checklist.
 - [Lead webhooks](https://popuploom.com/guides/popup-lead-webhooks.html): the signed lead.created event, HMAC checks in Node, Python and PHP, retry schedule and deduplication.
 - [For developers](https://popuploom.com/developers.html): HTML snippet, the popuploom-embed npm package for React, Vue and Astro, Tag Manager template, WordPress plugin, browser events, webhooks and the public embed API.

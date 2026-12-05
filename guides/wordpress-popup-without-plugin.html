@@ -49,7 +49,7 @@
       <li>Save the popup, open <strong>Publish</strong>, and copy the install code. It looks like this:</li>
     </ol>
     <pre class="card" style="padding:16px;overflow-x:auto"><code>&lt;div data-popuploom="wan_your_widget_id"&gt;&lt;/div&gt;
-&lt;script src="https://popuploom.com/embed/1.2.0/popuploom.js"&gt;&lt;/script&gt;</code></pre>
+&lt;script src="https://popuploom.com/embed/1.6.0/popuploom.js"&gt;&lt;/script&gt;</code></pre>
     <p>Keep the widget id exact. The script loads the saved configuration for that id; the config changes in the studio do not require a new snippet.</p>
 
     <!--pl:inline-cta--><aside class="doc-inline-cta"><span class="doc-inline-img"><img class="doc-card-pic" src="/assets/templates/welcomeHero.webp" srcset="/assets/templates/welcomeHero-600.webp 600w, /assets/templates/welcomeHero.webp 1200w" sizes="180px" width="1200" height="750" alt="Welcome Offer, Image Header popup template preview: Light modal with an image running edge to edge above a one-field email signup" loading="lazy" decoding="async"></span><div><strong>Try it on your own page</strong><p>Open the Welcome Offer, Image Header template, replace the sample text with your own and preview it on desktop and mobile. Free, no credit card.</p><a class="btn primary small" href="/studio.html?tpl=welcomeHero">Open it in the studio</a></div></aside><!--/pl:inline-cta-->
@@ -58,7 +58,7 @@
     <pre class="card" style="padding:16px;overflow-x:auto"><code>add_action( 'wp_footer', function () {
     ?&gt;
     &lt;div data-popuploom="wan_your_widget_id"&gt;&lt;/div&gt;
-    &lt;script src="https://popuploom.com/embed/1.2.0/popuploom.js"&gt;&lt;/script&gt;
+    &lt;script src="https://popuploom.com/embed/1.6.0/popuploom.js"&gt;&lt;/script&gt;
     &lt;?php
 } );</code></pre>
     <p><code>wp_footer</code> runs before the closing body tag on the public site. It does not run in the WordPress admin, which is what you want. If your theme does not call <code>wp_footer()</code>, the hook will not run; add the snippet to the child theme’s <code>footer.php</code> before <code>&lt;/body&gt;</code> instead.</p>
@@ -84,9 +84,9 @@
     <h2 id="caching-optimization-and-csp">Caching, optimization and CSP</h2>
     <ul>
       <li><strong>Clear the page cache and CDN cache.</strong> A cached page can keep serving the old footer after the code is added.</li>
-      <li><strong>Exclude the script from combine/defer.</strong> If a performance plugin combines or delays scripts, the popup may load late or not at all. Exclude <code>popuploom.com/embed/1.2.0/popuploom.js</code>.</li>
+      <li><strong>Exclude the script from combine/defer.</strong> If a performance plugin combines or delays scripts, the popup may load late or not at all. Exclude <code>popuploom.com/embed/1.6.0/popuploom.js</code>.</li>
       <li><strong>Allow the script in your CSP.</strong> If the site sends a Content Security Policy, allow <code>https://popuploom.com</code> in <code>script-src</code>. Do not add a hash; the file is updated independently of your HTML.</li>
-      <li><strong>Do not add SRI unless you pin the version.</strong> The immutable <code>/embed/1.2.0/</code> path is stable, but the configuration is fetched separately. If you add an integrity attribute, you own the update process.</li>
+      <li><strong>Do not add SRI unless you pin the version.</strong> The immutable <code>/embed/1.6.0/</code> path is stable, but the configuration is fetched separately. If you add an integrity attribute, you own the update process.</li>
       <li><strong>Check the console.</strong> A blocked script, a CSP violation or a 404 on the widget config is visible there.</li>
     </ul>
 
