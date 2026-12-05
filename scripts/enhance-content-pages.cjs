@@ -60,7 +60,8 @@ Object.assign(SHOTS, {
 });
 const GUIDE_VISUAL = {
   "popup-builder-for-quick-commerce": "scene-grocery", "popup-builder-for-ecommerce": "scene-store", "popup-builder-for-lead-generation": "scene-blog",
-  "exit-intent-popup": "scene-cart", "email-signup-popup": "scene-welcome", "collect-and-export-leads": "inbox", "popup-lead-webhooks": "inbox", "developers": "scene-store"
+  "exit-intent-popup": "scene-cart", "email-signup-popup": "scene-welcome", "collect-and-export-leads": "inbox", "popup-lead-webhooks": "inbox", "developers": "scene-store",
+  "popup-html-css-javascript": "scene-blog", "popup-size-design": "scene-welcome"
 };
 const GUIDE_TEMPLATES = {
   "popup-builder-for-quick-commerce": ["launchDay", "barnews", "firstCode"],
@@ -69,12 +70,15 @@ const GUIDE_TEMPLATES = {
   "exit-intent-popup": ["fullscreenExit", "cartRescue", "exitOnly"],
   "email-signup-popup": ["firstCode", "welcomeHero", "waitlist"],
   "collect-and-export-leads": ["leadShelf", "waitlist", "smsPass"],
-  "popup-lead-webhooks": ["leadShelf", "webinarSeat", "waitlist"]
+  "popup-lead-webhooks": ["leadShelf", "webinarSeat", "waitlist"],
+  "popup-html-css-javascript": ["blank", "leadShelf", "freeship"],
+  "popup-seo-accessibility": ["freeship", "leadShelf", "firstCode"],
+  "popup-size-design": ["firstCode", "leadShelf", "freeship"]
 };
 const FALLBACK_TEMPLATES = ["drop48", "firstCode", "tapMeter"];
 
 const CLUSTERS = [
-  ["guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/collect-and-export-leads.html", "guides/popup-lead-webhooks.html", "guides/popup-not-showing.html", "guides/free-popup-builders-without-pageview-limits.html"],
+  ["guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/popup-size-design.html", "guides/popup-seo-accessibility.html", "guides/popup-html-css-javascript.html", "guides/collect-and-export-leads.html", "guides/popup-lead-webhooks.html", "guides/popup-not-showing.html", "guides/free-popup-builders-without-pageview-limits.html"],
   ["guides/install-popups.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/wordpress-popup-without-plugin.html", "developers.html"],
   docTemplates
 ];
@@ -98,7 +102,7 @@ const FONTS = `<!--pl:fonts-->${fontsLinks.preloadLinks()}<!--/pl:fonts-->`;
 const FOOTER = `<!--pl:footer--><footer class="site-foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-brand">${LOGO_HTML}<p>A free website popup builder with ${COUNT} editable templates, a visual studio and a lead inbox. No pageview cap, no credit card.</p><p><a class="btn primary small" href="/studio.html?tpl=blank">Open the studio</a></p></div>
 <div><p class="foot-h">Product</p><ul><li><a href="/studio.html?tpl=blank">Popup studio</a></li><li><a href="/templates.html">All ${COUNT} templates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/developers.html">Developers</a></li><li><a href="/free-popup-builder-no-limits.html">No pageview limits</a></li><li><a href="/best-free-popup-builder.html">Nine-point checklist</a></li></ul></div>
-<div><p class="foot-h">Guides</p><ul><li><a href="/guides/install-popups.html">Add a popup to your site</a></li><li><a href="/guides/wordpress-popup.html">WordPress</a></li><li><a href="/guides/shopify-popup.html">Shopify</a></li><li><a href="/guides/webflow-popup.html">Webflow</a></li><li><a href="/guides/popup-builder-for-ecommerce.html">Ecommerce</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+<div><p class="foot-h">Guides</p><ul><li><a href="/guides/install-popups.html">Add a popup to your site</a></li><li><a href="/guides/wordpress-popup.html">WordPress</a></li><li><a href="/guides/shopify-popup.html">Shopify</a></li><li><a href="/guides/webflow-popup.html">Webflow</a></li><li><a href="/guides/popup-builder-for-ecommerce.html">Ecommerce</a></li><li><a href="/guides/popup-html-css-javascript.html">Popup code tutorial</a></li><li><a href="/guides/popup-size-design.html">Popup sizes</a></li><li><a href="/guides/popup-seo-accessibility.html">Popups and SEO</a></li><li><a href="/guides/">All guides</a></li></ul></div>
 <div><p class="foot-h">Project</p><ul><li><a href="/about.html">About</a></li><li><a href="https://www.linkedin.com/in/shailendra-yadav-3234a11b5" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/Shailu016" rel="me noopener" target="_blank">GitHub</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/security.html">Security</a></li><li><a href="/press.html">Press kit</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
 </div><p class="foot-legal">PopupLoom is an independent product. Template offers, codes and countdowns are sample copy; every claim a site publishes must be true and is the site owner's responsibility.</p></div></footer><!--/pl:footer-->`;
 

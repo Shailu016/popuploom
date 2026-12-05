@@ -537,7 +537,10 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
   '/templates/trust-badge-popup.html':['Free Trust Badge Popup Template for Checkout | PopupLoom','https://popuploom.com/templates/trust-badge-popup.html'],
   '/templates/giveaway-popup.html':['Free Giveaway Popup Template With Entry Form | PopupLoom','https://popuploom.com/templates/giveaway-popup.html'],
   '/templates/shipping-notice-popup.html':['Free Shipping Notice Popup Template (Top Bar) | PopupLoom','https://popuploom.com/templates/shipping-notice-popup.html'],
-  '/privacy.html':['Privacy and data handling | PopupLoom','https://popuploom.com/privacy.html']
+  '/privacy.html':['Privacy and data handling | PopupLoom','https://popuploom.com/privacy.html'],
+ '/guides/popup-html-css-javascript.html':['How to Make a Popup in HTML, CSS and JavaScript | PopupLoom','https://popuploom.com/guides/popup-html-css-javascript.html'],
+ '/guides/popup-seo-accessibility.html':['Are Popups Bad for SEO? Safe Popup Rules | PopupLoom','https://popuploom.com/guides/popup-seo-accessibility.html'],
+ '/guides/popup-size-design.html':['Popup Size Guide: Dimensions That Fit Phones | PopupLoom','https://popuploom.com/guides/popup-size-design.html']
  };
  for(const [url,[title,canonical]] of Object.entries(pages)){
   const html=(await api(url)).data;
@@ -575,7 +578,7 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok(best.includes('nine checks')&&best.includes('Metered unit'),'checklist page keeps its nine checks');
  // The comparison cluster is deliberately vendor-neutral. Guard the whole set.
  const named=['OptinMonster','OptiMonk','Poptin','Popupsmart','Popup Maker'];
- for(const p of ['/','/guides/','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/free-popup-builders-without-pageview-limits.html','/tools/popup-roi-calculator.html','/templates.html','/guides/wordpress-popup-without-plugin.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html']){
+ for(const p of ['/guides/popup-html-css-javascript.html','/guides/popup-seo-accessibility.html','/guides/popup-size-design.html','/','/guides/','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/free-popup-builders-without-pageview-limits.html','/tools/popup-roi-calculator.html','/templates.html','/guides/wordpress-popup-without-plugin.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html']){
   const html=String((await api(p)).data);
   for(const n of named) assert.ok(!html.includes(n),p+' must not name '+n);
  }
