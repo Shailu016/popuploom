@@ -2,7 +2,7 @@
 // The popup is designed and hosted by PopupLoom; this module only inserts the
 // mount element and loads the immutable runtime once.
 
-export const RUNTIME_URL = "https://popuploom.com/embed/1.5.0/popuploom.js";
+export const RUNTIME_URL = "https://popuploom.com/embed/1.6.0/popuploom.js";
 export const WIDGET_ID_PATTERN = /^wan_[A-Za-z0-9]{6,64}$/;
 
 export function isWidgetId(value) {

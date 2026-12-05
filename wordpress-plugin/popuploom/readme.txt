@@ -4,7 +4,7 @@ Tags: popup, popup builder, exit intent, lead capture, email signup
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ This plugin prints the PopupLoom widget mount point and the hosted runtime in yo
 
 * Adds one widget ID field under Settings > PopupLoom.
 * Validates the ID against the PopupLoom format (starts with `wan_`).
-* Loads `https://popuploom.com/embed/1.1.0/popuploom.js` with `defer`.
+* Loads `https://popuploom.com/embed/1.6.0/popuploom.js` in the site footer.
 * Prints the mount element only when a valid ID is saved.
 
 **What it does not do**
@@ -68,6 +68,19 @@ The embedded runtime requests the saved popup configuration and records views an
 
 == Changelog ==
 
+= 1.1.0 =
+
+Loads PopupLoom popup release 1.6.0 instead of 1.1.0. Your widget ID and the saved popup, targeting and frequency settings carry over, but the popup looks and behaves differently, so check it on desktop and phone after updating.
+
+* **Action may be needed: popup event names changed.** Window events are now `popuploom:view`, `popuploom:open`, `popuploom:close` and `popuploom:submit`, and `dataLayer` events are `popuploom_view`, `popuploom_open`, `popuploom_close` and `popuploom_submit`. The names sent before are no longer sent, so update any analytics trigger or script that listens for popup events.
+* Custom code that uses a mount attribute or JavaScript object from before the product was named PopupLoom no longer works. Use `data-popuploom` and `window.PopupLoom`.
+* Popups have a new design: spacing, type, buttons, badges and animations. Check any custom CSS that restyles them.
+* Centred and full-screen popups now work as keyboard dialogs: focus moves into the popup when it opens, Tab stays inside it, and focus returns when it closes. Bars and slide-ins do not take focus.
+* On screens up to 640px wide, bar popups hide the body text and keep the headline and button.
+* If you have not set your own, the confirmation message is now "Thank you. Your response has been saved." with a check mark.
+* Form fields use 16px text, copy-code and choice buttons work from the keyboard, and reduced-motion settings are respected.
+* Purge your page cache after updating so visitors get the new release.
+
 = 1.0.2 =
 * Display name is now "PopupLoom Popup Builder Embeds"; the redundant "Free" is dropped from the name and the header.
 * Contributors lists shailu016, the account that owns the submission.
@@ -78,3 +91,8 @@ The embedded runtime requests the saved popup configuration and records views an
 
 = 1.0.0 =
 * First release. Single widget ID, footer output, validation, settings link.
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+New popup design and keyboard behaviour. Popup event names are now popuploom:* and popuploom_*, so update any analytics trigger that listens for them, then check your popup on desktop and phone.

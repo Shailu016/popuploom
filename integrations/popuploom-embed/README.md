@@ -14,8 +14,10 @@ Or copy the file you need. There is no build step.
 
 ```html
 <div data-popuploom="wan_your_widget_id"></div>
-<script src="https://popuploom.com/embed/1.5.0/popuploom.js" defer></script>
+<script src="https://popuploom.com/embed/1.6.0/popuploom.js" defer></script>
 ```
+
+Package 1.0.2 loads runtime 1.6.0. In 1.6.0, centred and full-screen popups behave as modal dialogs (focus moves into the popup, Tab stays inside, focus returns on close) and form inputs use 16px text. Bars and slide-ins do not take focus.
 
 ## ESM helper
 
