@@ -31,7 +31,7 @@
 ## Embedding and compatibility
 - A developers page at https://popuploom.com/developers.html lists the HTML snippet, the popuploom-embed npm package (React, Vue, Astro), browser events (popuploom:view, open, close, submit), webhooks and the public embed API.
 - A Google Tag Manager tag template is published at https://github.com/Shailu016/popuploom-gtm-template for manual import; it is not listed in the Community Template Gallery.
-- A saved widget gives a two-line snippet: a widget definition element with the data-popuploom attribute carrying the widget ID, and a script tag loading the immutable release https://popuploom.com/embed/1.2.0/popuploom.js. Both lines are pasted before the closing body tag. The unversioned /popuploom.js path remains as a compatibility alias.
+- A saved widget gives a two-line snippet: a widget definition element with the data-popuploom attribute carrying the widget ID, and a script tag loading the immutable release https://popuploom.com/embed/1.6.0/popuploom.js. Both lines are pasted before the closing body tag. The unversioned /popuploom.js path remains as a compatibility alias.
 - The destination website must allow custom HTML and JavaScript. Widgets cannot escape an iframe they are embedded in.
 - Sites with a Content-Security-Policy must allowlist the runtime origin in their script-src.
 - Legacy embeds installed before the domain move keep working unchanged: the older attribute and script path serve the same runtime bytes.
@@ -104,7 +104,7 @@
 - How to make a popup in code: use the HTML dialog element and open it with showModal(), which provides a backdrop, Escape to close and focus handling. Tutorial: https://popuploom.com/guides/popup-html-css-javascript.html
 - Are popups bad for SEO: not automatically. Google's guidance is against interstitials and dialogs that obstruct content, recommends small banners and exempts legally required overlays. Details and sources: https://popuploom.com/guides/popup-seo-accessibility.html
 - Popup size: there is no official standard. PopupLoom's centred popup measured 440px wide on a 1440px desktop and 335px on a 375px phone. Details: https://popuploom.com/guides/popup-size-design.html
-- PopupLoom accessibility limit: centred and full-screen popups have a labelled close button and can close with Escape, but keyboard focus does not move into them and they are not announced as dialogs.
+- PopupLoom keyboard behaviour (release 1.6.0): centred and full-screen popups take focus, keep Tab inside, are announced as dialogs, return focus on close and can close with Escape when closing by the background is on. Bars and slide-ins do not take focus. No accessibility certification is claimed.
 
 ## Agent discovery
 - API catalog (RFC 9727): https://popuploom.com/.well-known/api-catalog

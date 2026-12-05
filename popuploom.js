@@ -166,6 +166,7 @@
 .pf-ink .pf-close { background: rgba(255,255,255,.08); }
 .pf-close:hover { background: rgba(15,20,26,.11); opacity: 1; }
 .pf-ink .pf-close:hover { background: rgba(255,255,255,.14); }
+.pf-card[tabindex="-1"]:focus, .pf-thanks[tabindex="-1"]:focus { outline: none; }
 .pf-close:focus-visible, .pf-btn:focus-visible, .pf-choice:focus-visible, .pf-coupon:focus-visible, .pf-age-deny:focus-visible { outline: 2px solid var(--pf-accent, #F99A1F); outline-offset: 2px; }
 
 /* interior blocks */
@@ -215,7 +216,7 @@
 }
 .pf-form .field { margin-bottom: 10px; }
 .pf-form input, .pf-form .inp {
-  width: 100%; padding: 13px 14px; border-radius: 10px; font-size: 15px; outline: none;
+  width: 100%; padding: 13px 14px; border-radius: 10px; font-size: 16px; outline: none;
   border: 1px solid rgba(127,127,127,.3); background: rgba(127,127,127,.04); color: inherit;
   transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
 }
@@ -565,6 +566,9 @@
         holder.appendChild(previewTag);
       }
 
+      var modal = !this.preview && (pc === "modal" || pc === "fullscreen");
+      if (modal) this._returnFocus = document.activeElement;
+
       // where does it mount?
       if (this.preview) { this.stage.appendChild(holder); this.holderEl = holder; }
       else { document.body.appendChild(holder); this.holderEl = holder; }
@@ -605,6 +609,7 @@
         if (!self.preview && ag.denyUrl) { location.href = safeUrl(ag.denyUrl, false); return; }
         var cv = self.holderEl.querySelector(".pf-body");
         if (cv) cv.innerHTML = '<div class="pf-thanks">' + thanksIcon(null, "deny") + '<div class="pf-title" style="font-size:18px">' + esc(ag.denyMessage || "Sorry, this site is for adults only.") + '</div></div>';
+        keepFocus(self);
       };
 
       var choices = holder.querySelectorAll(".pf-choice");
@@ -651,6 +656,7 @@
 
       if (mc.countdown) startCountdown(holder, mc.countdown, self);
       this.holderEl = holder;
+      if (modal) openDialog(this, holder, mc.title);
       this.notify("view");
       if (!this.preview && !this.test) {
         // local guest counter
@@ -674,6 +680,7 @@
         self.notify("close");
       };
       if (this.preview) { done(); return; }
+      closeDialog(this, H);
       // Programmatic teardown (destroy) must not look like the visitor closed
       // the popup: writing a `closed` stamp would suppress it for close24h.
       if (!(opts && opts.persist === false)) {
@@ -1004,6 +1011,7 @@
         if (self._unavailable && !el.classList.contains("pf-close")) el.disabled = true;
         else el.disabled = disabled[i];
       });
+      keepFocus(self);
     }
   }
   function safeUrl(value, image) {
@@ -1040,6 +1048,65 @@
   function keydownEscape(self) {
     return function (ev) { if (ev.key === "Escape") self.close(); };
   }
+  /* 1.6.0: centred and full-screen popups behave as modal dialogs for keyboard
+     and screen-reader users. Bars and slide-ins stay non-modal and never move
+     focus. Builder previews are left alone. */
+  var TABBABLE = "a[href],button,input,select,textarea,iframe,[tabindex]";
+  function tabbable(box) {
+    return Array.from(box.querySelectorAll(TABBABLE)).filter(function (el) {
+      return !el.disabled && el.type !== "hidden" && el.getAttribute("tabindex") !== "-1" &&
+        el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden";
+    });
+  }
+  function focusQuietly(el) { try { el.focus({ preventScroll: true }); } catch (e) {} }
+  function openDialog(self, holder, title) {
+    var card = holder.querySelector(".pf-card");
+    if (!card) return;
+    holder.setAttribute("data-pf-modal", "");
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("aria-label", String(title || "").replace(/\s+/g, " ").trim() || "Popup");
+    card.setAttribute("tabindex", "-1");
+    self._dialog = card;
+    self._trap = function (ev) {
+      if (ev.key !== "Tab") return;
+      var open = document.querySelectorAll("[data-pf-modal]");
+      if (open[open.length - 1] !== holder) return;
+      var active = document.activeElement;
+      // Another dialog on the host page (a consent banner, say) keeps its own focus.
+      if (!holder.contains(active) && active && active.closest &&
+        active.closest('dialog,[role="dialog"],[role="alertdialog"],[aria-modal="true"]')) return;
+      var items = tabbable(card), at = items.indexOf(active);
+      if (at !== -1 && (ev.shiftKey ? at > 0 : at < items.length - 1)) return;
+      ev.preventDefault();
+      focusQuietly(items.length ? items[ev.shiftKey ? items.length - 1 : 0] : card);
+    };
+    document.addEventListener("keydown", self._trap);
+    focusQuietly(card);
+  }
+  function closeDialog(self, holder) {
+    if (!self._trap) return;
+    document.removeEventListener("keydown", self._trap);
+    holder.removeAttribute("data-pf-modal");
+    var back = self._returnFocus, active = document.activeElement;
+    self._trap = self._dialog = self._returnFocus = null;
+    // Give focus back only if the visitor has not already moved somewhere else.
+    if (active && active !== document.body && !holder.contains(active)) return;
+    if (back && back !== document.body && back.isConnected && back.focus) focusQuietly(back);
+    else if (active && holder.contains(active)) active.blur();
+  }
+  // A content swap (thank-you, age refusal) or a disabled button drops focus.
+  function keepFocus(self) {
+    var card = self._dialog, active = document.activeElement;
+    if (!card) return;
+    if (active && active !== document.body) {
+      if (!self.holderEl || !self.holderEl.contains(active)) return;
+      if (!active.disabled) return;
+    }
+    var target = card.querySelector(".pf-thanks") || card;
+    target.setAttribute("tabindex", "-1");
+    focusQuietly(target);
+  }
   function buildStylesOnce() {
     if (!document.getElementById("pf-style")) {
       var st = document.createElement("style");
@@ -1051,7 +1118,7 @@
   PopupInstance.prototype.mount = function (stage) { this.stage = stage; this.preview = true; };
 
   window.PopupLoom = Runtime;
-  Runtime.version = "1.5.0";
+  Runtime.version = "1.6.0";
   Runtime.show = function (cfg, options) {
     if (!Runtime.EncodeDemo) Runtime.encodeCfg = encodeCfg;
     var inst = new PopupInstance(cfg, null);

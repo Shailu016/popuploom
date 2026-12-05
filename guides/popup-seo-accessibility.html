@@ -101,13 +101,13 @@
     <p>For site owners the real question is the script. Any third-party popup script runs on your pages with access to them, so add scripts only from providers you trust, load a fixed version where one is offered and remove scripts you no longer use.</p>
 
     <h2 id="what-popuploom-does">What PopupLoom popups do and do not do</h2>
-    <p>Checked against the current popup script on 5 December 2026.</p>
+    <p>Checked against popup release 1.6.0 on 5 December 2026. New install code uses it. A site pinned to an older version keeps the older behaviour until the version in its snippet is changed, and the WordPress plugin and npm package still load older releases.</p>
     <div class="pl-wrap"><table class="pl-table card">
       <thead><tr><th>Question</th><th>Answer</th></tr></thead>
       <tbody>
         <tr><td>Is there a close button?</td><td>Yes, labelled "Close" for screen readers and 30 by 30 CSS pixels.</td></tr>
         <tr><td>Does Escape close it?</td><td>Centred and full-screen popups: yes, when closing by the background is left on. Bars and corner slide-ins: no, use the close button.</td></tr>
-        <tr><td>Does keyboard focus move into the popup?</td><td><strong>No.</strong> Focus stays on the page, and the popup is not announced as a dialog. If your site must meet an accessibility standard, test this before you use a centred or full-screen popup.</td></tr>
+        <tr><td>Does keyboard focus move into the popup?</td><td>Centred and full-screen popups: yes. Focus moves in, Tab stays inside, the popup is announced as a dialog and focus returns when it closes. Bars and corner slide-ins do not take focus. If your site must meet an accessibility standard, test your own popup.</td></tr>
         <tr><td>Does the script set cookies?</td><td>No. It uses <code>localStorage</code> to remember when a popup was shown or closed and to count views.</td></tr>
         <tr><td>Does it contact a server?</td><td>Yes. It loads the saved popup from PopupLoom and reports views and form submissions so the owner can see them.</td></tr>
         <tr><td>Are other companies loaded?</td><td>Only by content you add: a video block loads a YouTube or Vimeo player, and an image loads from wherever you link it.</td></tr>
