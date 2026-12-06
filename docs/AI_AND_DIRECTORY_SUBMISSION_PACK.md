@@ -148,7 +148,7 @@ These are the listings most likely to be quoted by AI assistants and shown in �
 | Directory | Submit URL | Cost | What to prepare |
 | --- | --- | --- | --- |
 | Product Hunt | https://www.producthunt.com/posts/new | Free | Logo 512, gallery screenshots, 60-char tagline, short description, first comment, 3–5 topics |
-| AlternativeTo | https://alternativeto.net/manage/submit/ | Free | Name, URL, short description, license “Free”, platforms “Web”, alternatives list |
+| AlternativeTo | https://alternativeto.net/manage-item/ | Free | Name, URL, short description, license “Free”, platforms “Web”, alternatives list |
 | SaaSHub | https://www.saashub.com/submit | Free | Name, URL, category, pricing “Free”, short description, logo |
 | G2 | https://www.g2.com/products/new | Free listing | Business email, product category, description, logo, screenshots. Reviews need real users |
 | Capterra | https://www.capterra.com/vendors/sign-up | Free listing | Same Gartner vendor account covers GetApp and Software Advice |
