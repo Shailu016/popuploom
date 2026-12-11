@@ -24,8 +24,8 @@
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "express": "^5.3.0",
-    "google-auth-library": "^11.3.4",
-    "jose": "^6.2.19",
+    "google-auth-library": "^11.4.0",
+    "jose": "^6.3.0",
     "jsonwebtoken": "^9.0.2"
   },
   "engines": {
