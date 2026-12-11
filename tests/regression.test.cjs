@@ -605,17 +605,17 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok((await api('/my-popups.js')).data.includes('popuploom-widgets-backup.json'));
  assert.ok(!home.includes('id="dashRows"'),'account data stays off the ad-carrying homepage');
  assert.ok(home.includes('data-popuploom="wan_your_widget_id"'));
- assert.ok(home.includes('https://popuploom.com/embed/1.6.0/popuploom.js'));
+ assert.ok(home.includes('https://popuploom.com/embed/1.7.0/popuploom.js'));
 });
 test('versioned embed is immutable and its checksum matches the served runtime',async()=>{
- const runtime=await api('/embed/1.6.0/popuploom.js');
+ const runtime=await api('/embed/1.7.0/popuploom.js');
  assert.equal(runtime.status,200);
  assert.match(String(runtime.headers.get('cache-control')||''),/immutable/);
- const sums=await api('/embed/1.6.0/SHA256SUMS');
+ const sums=await api('/embed/1.7.0/SHA256SUMS');
  assert.equal(sums.status,200);
  const expected=require('crypto').createHash('sha256').update(String(runtime.data).replace(/\r\n/g,'\n')).digest('hex');
  assert.ok(String(sums.data).startsWith(expected+'  popuploom.js'),'published checksum matches the immutable bytes');
- assert.ok(String(runtime.data).includes('Runtime.version = "1.6.0"'));
+ assert.ok(String(runtime.data).includes('Runtime.version = "1.7.0"'));
 });
 test('a published embed release is frozen: 1.5.0 keeps its original bytes',async()=>{
  const runtime=await api('/embed/1.5.0/popuploom.js');
@@ -1010,7 +1010,7 @@ test('browser: the current runtime mounts widgets queued by a tag manager in POP
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await page.waitForFunction(()=>document.querySelector('[data-popuploom-ready="1"]'),{timeout:10000});
   const state=await page.evaluate(()=>({version:window.PopupLoom.version,nodes:[...document.querySelectorAll('[data-popuploom]')].map(n=>n.getAttribute('data-popuploom'))}));
-  assert.equal(state.version,'1.6.0');
+  assert.equal(state.version,'1.7.0');
   assert.deepEqual(state.nodes,[id],'one mount node per valid queued id; invalid ids are ignored');
   assert.equal(configHits,1);
  }finally{await browser.close();await new Promise(r=>server.close(r));}
@@ -1121,3 +1121,34 @@ test('browser: centred popups behave as keyboard dialogs; bars and previews neve
   assert.deepEqual(errors,[]);
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 });
+
+test('a published embed release is frozen: 1.6.0 keeps its original bytes',async()=>{
+ const runtime=await api('/embed/1.6.0/popuploom.js');
+ assert.equal(runtime.status,200);
+ const hash=require('crypto').createHash('sha256').update(String(runtime.data).replace(/\r\n/g,'\n')).digest('hex');
+ assert.equal(hash,'c5534a7032d20ab3e362d6ce6db0f7e510e43d08bb78846438e680dc3dbdf514','1.6.0 bytes must never change: published packages point at it');
+});
+
+test('popup built-in texts follow the popup or page language, with overrides and right-to-left',()=>{
+ const src=fs.readFileSync(path.join(root,'popuploom.js'),'utf8').replace('  function boot() {','  window.i18n={cardHTML,tx,applyLocale,TEXTS,TEXT_KEYS};\n  function boot() {');
+ const documentElement={lang:''};
+ const box={window:{},document:{readyState:'loading',documentElement,querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}},URL,console};
+ require('vm').runInNewContext(src,box);
+ const {cardHTML,tx,applyLocale,TEXTS,TEXT_KEYS}=box.window.i18n;
+ for(const [code,row] of Object.entries(TEXTS)){assert.equal(row.length,TEXT_KEYS.length,code);assert.ok(row.every(Boolean),code);}
+ const popup=(cfg={},preview=false)=>({preview,cfg:{content:{form:{enabled:true,fields:[]}},...cfg}});
+ const dirOf=self=>{let dir=null;applyLocale(self,{setAttribute:(name,value)=>{dir=value;}});return dir;};
+ assert.equal(tx(popup(),'submit'),'Submit');
+ assert.equal(dirOf(popup()),null);
+ documentElement.lang='es-MX';
+ assert.match(cardHTML(popup()),/aria-label="Cerrar"/);
+ assert.equal(tx(popup(),'submit'),'Enviar');
+ assert.equal(dirOf(popup()),'ltr');
+ assert.equal(tx(popup({lang:'fr'}),'close'),'Fermer');
+ assert.equal(tx(popup({},true),'submit'),'Submit','builder previews stay English');
+ assert.equal(tx(popup({text:{submit:'Join'}}),'submit'),'Join');
+ assert.match(cardHTML(popup({content:{form:{enabled:true,buttonLabel:'Send it',fields:[]}}})),/>Send it</);
+ for(const lang of ['ar','he-IL','iw','fa','ur'])assert.equal(dirOf(popup({lang})),'rtl',lang);
+ for(const lang of ['hi','constructor','__proto__'])assert.equal(tx(popup({lang}),'submit'),'Submit',lang);
+});
+

@@ -43,8 +43,8 @@ if(metaTags){
 // Every published version keeps its own frozen bytes (embed-releases/<v>/);
 // the newest one included. Never overwrite a release: a runtime change needs a
 // new version directory, and popuploom.js must match the current one.
-const EMBED_CURRENT='1.6.0';
-const EMBED_RELEASES=Object.fromEntries(['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0',EMBED_CURRENT].map(v=>[v,'embed-releases/'+v+'/popuploom.js']));
+const EMBED_CURRENT='1.7.0';
+const EMBED_RELEASES=Object.fromEntries(['1.1.0','1.2.0','1.3.0','1.4.0','1.5.0','1.6.0',EMBED_CURRENT].map(v=>[v,'embed-releases/'+v+'/popuploom.js']));
 const embedDirs=[];
 for(const [version,source] of Object.entries(EMBED_RELEASES)){
   const dir=path.join(out,'embed',version);
@@ -82,7 +82,7 @@ for(const dir of embedDirs){
   fs.writeFileSync(path.join(dir,'SHA256SUMS'),embedHash+'  popuploom.js\n');
 }
 // Frozen releases must keep the exact bytes customers already pinned.
-const FROZEN={'1.1.0':'d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5','1.2.0':'8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446','1.3.0':'6027944846007e2265c1094b7e8cf58399daf6a65910b6b8b66c68bc989ef083','1.4.0':'6e2a88dbd7772f327cb9fa1e301d51e7cf0d2adbce0194ca833a42ad2d6e7d03','1.5.0':'35c76ac3e3a5bb28899845e56b9062c8f64a322e7ab6aecfeb6f3f605c346070','1.6.0':'c5534a7032d20ab3e362d6ce6db0f7e510e43d08bb78846438e680dc3dbdf514'};
+const FROZEN={'1.1.0':'d452116065ed9181726309d96306665ae1d6c95dce9bffe5ea22922ab6e50ac5','1.2.0':'8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446','1.3.0':'6027944846007e2265c1094b7e8cf58399daf6a65910b6b8b66c68bc989ef083','1.4.0':'6e2a88dbd7772f327cb9fa1e301d51e7cf0d2adbce0194ca833a42ad2d6e7d03','1.5.0':'35c76ac3e3a5bb28899845e56b9062c8f64a322e7ab6aecfeb6f3f605c346070','1.6.0':'c5534a7032d20ab3e362d6ce6db0f7e510e43d08bb78846438e680dc3dbdf514','1.7.0':'21da94f93bd27f6445b40368fc5502984eccd557f8bf55c0ca07751b8b69de49'};
 for(const [version,expected] of Object.entries(FROZEN)){
   const got=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(out,'embed',version,'popuploom.js'))).digest('hex');
   if(got!==expected)throw new Error('Published embed '+version+' changed: '+got+' != '+expected);

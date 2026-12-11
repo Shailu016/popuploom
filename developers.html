@@ -59,8 +59,8 @@
     <h2 id="html">HTML snippet</h2>
     <p>Paste both lines before the closing <code>&lt;/body&gt;</code> tag:</p>
 <pre class="pl-code"><code>&lt;div data-popuploom="wan_your_widget_id"&gt;&lt;/div&gt;
-&lt;script src="https://popuploom.com/embed/1.6.0/popuploom.js" defer&gt;&lt;/script&gt;</code></pre>
-    <p><code>/embed/1.6.0/</code> is a fixed release: its file does not change, and its checksum is published at <a href="/embed/1.6.0/SHA256SUMS">/embed/1.6.0/SHA256SUMS</a>. See the <a href="/guides/install-popups.html">installation guide</a> for testing.</p>
+&lt;script src="https://popuploom.com/embed/1.7.0/popuploom.js" defer&gt;&lt;/script&gt;</code></pre>
+    <p><code>/embed/1.7.0/</code> is a fixed release: its file does not change, and its checksum is published at <a href="/embed/1.7.0/SHA256SUMS">/embed/1.7.0/SHA256SUMS</a>. See the <a href="/guides/install-popups.html">installation guide</a> for testing.</p>
     <p>If your app adds a <code>data-popuploom</code> element after the script has loaded, for example on a client-side route change, ask for another scan:</p>
 <pre class="pl-code"><code>window.PopupLoom &amp;&amp; window.PopupLoom.scan();</code></pre>
     <p>Before you remove that element again, call <code>window.PopupLoom.unmount(element)</code> so its popup closes too. This needs release 1.5.0 or later.</p>

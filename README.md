@@ -64,14 +64,14 @@ Every saved widget gets its own id (`wan_…`) and its own install code:
 ```html
 <!-- PopupLoom: paste once, before </body> -->
 <div data-popuploom="wan_your_widget_id"></div>
-<script src="https://popuploom.com/embed/1.6.0/popuploom.js"></script>
+<script src="https://popuploom.com/embed/1.7.0/popuploom.js"></script>
 ```
 
 The snippet carries only the id. `popuploom.js` fetches the live config from `GET /api/widgets/:id/config` when the page loads, so saving in the studio updates every installed copy without re-pasting. Old inline base64 snippets still work.
 
 ### Installing and versions
 
-- `/embed/1.6.0/popuploom.js` is the current immutable, checksum-published release. `/embed/1.1.0/` stays frozen with its original bytes for sites that pinned it (source: `embed-releases/1.1.0/`). `/popuploom.js` is a mutable alias of the current release; never put SRI on an alias. None redirects across domains.
+- `/embed/1.7.0/popuploom.js` is the current immutable, checksum-published release. `/embed/1.1.0/` stays frozen with its original bytes for sites that pinned it (source: `embed-releases/1.1.0/`). `/popuploom.js` is a mutable alias of the current release; never put SRI on an alias. None redirects across domains.
 - The runtime mounts nodes carrying `data-popuploom` and marks them with `data-popuploom-ready`, so repeated scans stay idempotent.
 - `window.PopupLoom` exposes `show`, `preview`, `scan`, `encodeCfg`, `version`, `API`, `snippet` and the instance registry.
 - Analytics: `popuploom:*` window events and `popuploom_*` `dataLayer` pushes fire for view, open, close and submit (new in 1.2.0; 1.1.0 keeps its original event names).
@@ -188,7 +188,7 @@ Public endpoints keep their permissive CORS behavior so embeds on external sites
 ```html
 <!-- PopupLoom install. Paste once, before </body> -->
 <div data-popuploom="wan_your_widget_id"></div>
-<script src="https://popuploom.com/embed/1.6.0/popuploom.js"></script>
+<script src="https://popuploom.com/embed/1.7.0/popuploom.js"></script>
 ```
 
 Each account-owned widget has its own id in that `data-popuploom` attribute. The runtime resolves it against `GET /api/widgets/:id/config`, so the site never needs re-editing after a design change. The studio fills in the absolute script URL for you.

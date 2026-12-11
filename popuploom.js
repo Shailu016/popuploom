@@ -1,5 +1,5 @@
 /*!
- * PopupLoom: self-serve popup runtime (v1.4)
+ * PopupLoom: self-serve popup runtime (v1.7)
  * Drop-in widget engine. No dependencies. Everything rendered by this file.
  * Served at /popuploom.js and, as an immutable release, at /embed/<version>/popuploom.js.
  * Usage: <div data-popuploom="<hosted widget id>"></div><script src="popuploom.js"></script>
@@ -12,6 +12,46 @@
   // null. This is what makes the script-derived API origin reliable for both
   // filenames, including when the script is relocated by a bundler.
   var executingScript = document.currentScript || null;
+
+  /* 1.7.0: built-in texts. The language comes from cfg.lang, else the host
+     page's <html lang>, else English. cfg.text.<key> overrides any one of them.
+     Text the owner typed (title, body, labels) is never changed. */
+  var TEXT_KEYS = "close openPopup specialOffer popup submit success thanks saved required saveFailed gone unavailable retry spin won spinLogged ageYes ageNo ageDenied copy copied copyCode days hours minutes seconds someone justNow videoPreview videoPlayer credit".split(" ");
+  var TEXTS = {
+    en: ["Close", "Open popup", "Special offer", "Popup", "Submit", "You're in! Check your inbox.", "Thank you. Your response has been saved.", "We saved your response.", "Please fill the required fields.", "We couldn't save your response. Please try again.", "This popup is no longer available. Please contact the site owner.", "Unavailable", "Retry", "SPIN", "You won!", "We logged your spin. Check the fine print below.", "Yes, I'm 18 or older", "No, I'm under 18", "Sorry, this site is for adults only.", "Copy", "Copied", "Copy code", "Days", "Hrs", "Min", "Sec", "Someone", "just now", "Video preview", "Embedded video player", "Popup by PopupLoom"],
+    es: ["Cerrar", "Abrir ventana emergente", "Oferta especial", "Ventana emergente", "Enviar", "¡Listo! Revisa tu correo.", "Gracias. Hemos guardado tu respuesta.", "Hemos guardado tu respuesta.", "Completa los campos obligatorios.", "No hemos podido guardar tu respuesta. Inténtalo de nuevo.", "Esta ventana ya no está disponible. Contacta con el propietario del sitio.", "No disponible", "Reintentar", "GIRAR", "¡Has ganado!", "Hemos registrado tu giro. Consulta las condiciones abajo.", "Sí, tengo 18 años o más", "No, soy menor de 18", "Lo sentimos, este sitio es solo para adultos.", "Copiar", "Copiado", "Copiar código", "Días", "Horas", "Min", "Seg", "Alguien", "ahora mismo", "Vista previa del vídeo", "Reproductor de vídeo", "Ventana creada con PopupLoom"],
+    pt: ["Fechar", "Abrir pop-up", "Oferta especial", "Pop-up", "Enviar", "Pronto! Confira seu e-mail.", "Obrigado. Sua resposta foi salva.", "Salvamos sua resposta.", "Preencha os campos obrigatórios.", "Não foi possível salvar sua resposta. Tente novamente.", "Este pop-up não está mais disponível. Fale com o dono do site.", "Indisponível", "Tentar de novo", "GIRAR", "Você ganhou!", "Registramos seu giro. Veja as condições abaixo.", "Sim, tenho 18 anos ou mais", "Não, tenho menos de 18", "Desculpe, este site é apenas para adultos.", "Copiar", "Copiado", "Copiar código", "Dias", "Horas", "Min", "Seg", "Alguém", "agora mesmo", "Prévia do vídeo", "Player de vídeo", "Pop-up feito com PopupLoom"],
+    de: ["Schließen", "Popup öffnen", "Sonderangebot", "Popup", "Absenden", "Fast geschafft! Prüfen Sie Ihr Postfach.", "Danke. Ihre Antwort wurde gespeichert.", "Wir haben Ihre Antwort gespeichert.", "Bitte füllen Sie die Pflichtfelder aus.", "Ihre Antwort konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.", "Dieses Popup ist nicht mehr verfügbar. Bitte wenden Sie sich an den Betreiber der Website.", "Nicht verfügbar", "Erneut versuchen", "DREHEN", "Gewonnen!", "Ihre Drehung wurde erfasst. Beachten Sie die Bedingungen unten.", "Ja, ich bin mindestens 18", "Nein, ich bin unter 18", "Diese Website ist leider nur für Erwachsene.", "Kopieren", "Kopiert", "Code kopieren", "Tage", "Std", "Min", "Sek", "Jemand", "gerade eben", "Videovorschau", "Videoplayer", "Popup von PopupLoom"],
+    fr: ["Fermer", "Ouvrir la fenêtre", "Offre spéciale", "Fenêtre contextuelle", "Envoyer", "C’est fait ! Consultez votre boîte mail.", "Merci. Votre réponse a été enregistrée.", "Nous avons enregistré votre réponse.", "Veuillez remplir les champs obligatoires.", "Impossible d’enregistrer votre réponse. Veuillez réessayer.", "Cette fenêtre n’est plus disponible. Contactez le propriétaire du site.", "Indisponible", "Réessayer", "TOURNER", "Vous avez gagné !", "Votre tour a été enregistré. Consultez les conditions ci-dessous.", "Oui, j’ai 18 ans ou plus", "Non, j’ai moins de 18 ans", "Désolé, ce site est réservé aux adultes.", "Copier", "Copié", "Copier le code", "Jours", "H", "Min", "S", "Quelqu’un", "à l’instant", "Aperçu de la vidéo", "Lecteur vidéo", "Fenêtre créée avec PopupLoom"],
+    id: ["Tutup", "Buka popup", "Penawaran spesial", "Popup", "Kirim", "Berhasil! Periksa kotak masuk Anda.", "Terima kasih. Jawaban Anda telah disimpan.", "Jawaban Anda sudah kami simpan.", "Harap isi kolom yang wajib.", "Jawaban Anda gagal disimpan. Silakan coba lagi.", "Popup ini sudah tidak tersedia. Hubungi pemilik situs.", "Tidak tersedia", "Coba lagi", "PUTAR", "Anda menang!", "Putaran Anda sudah tercatat. Lihat ketentuan di bawah.", "Ya, saya 18 tahun ke atas", "Tidak, saya di bawah 18", "Maaf, situs ini hanya untuk orang dewasa.", "Salin", "Tersalin", "Salin kode", "Hari", "Jam", "Mnt", "Dtk", "Seseorang", "baru saja", "Pratinjau video", "Pemutar video", "Popup oleh PopupLoom"],
+    ja: ["閉じる", "ポップアップを開く", "特別オファー", "ポップアップ", "送信", "登録しました。受信トレイをご確認ください。", "ありがとうございます。回答を保存しました。", "回答を保存しました。", "必須項目を入力してください。", "回答を保存できませんでした。もう一度お試しください。", "このポップアップは利用できなくなりました。サイト管理者にお問い合わせください。", "利用不可", "再試行", "回す", "当選しました！", "抽選結果を記録しました。下記の注意事項をご確認ください。", "はい、18歳以上です", "いいえ、18歳未満です", "申し訳ありません。このサイトは成人向けです。", "コピー", "コピーしました", "コードをコピー", "日", "時間", "分", "秒", "匿名の方", "たった今", "動画プレビュー", "動画プレーヤー", "PopupLoom製ポップアップ"],
+    he: ["סגירה", "פתיחת החלון", "הצעה מיוחדת", "חלון קופץ", "שליחה", "נרשמתם! בדקו את תיבת הדואר.", "תודה. התשובה שלכם נשמרה.", "שמרנו את התשובה שלכם.", "נא למלא את שדות החובה.", "לא הצלחנו לשמור את התשובה. נסו שוב.", "החלון הזה כבר לא זמין. פנו לבעלי האתר.", "לא זמין", "נסו שוב", "סובבו", "זכיתם!", "הסיבוב נרשם. בדקו את התנאים למטה.", "כן, אני בן/בת 18 ומעלה", "לא, אני מתחת לגיל 18", "מצטערים, האתר מיועד למבוגרים בלבד.", "העתקה", "הועתק", "העתקת הקוד", "ימים", "שעות", "דק׳", "שנ׳", "מישהו", "ממש עכשיו", "תצוגה מקדימה של הסרטון", "נגן וידאו", "חלון קופץ מבית PopupLoom"],
+    ar: ["إغلاق", "فتح النافذة المنبثقة", "عرض خاص", "نافذة منبثقة", "إرسال", "تم التسجيل! تحقق من بريدك.", "شكرًا لك. تم حفظ ردك.", "لقد حفظنا ردك.", "يرجى ملء الحقول المطلوبة.", "تعذر حفظ ردك. يرجى المحاولة مرة أخرى.", "لم تعد هذه النافذة متاحة. يرجى التواصل مع مالك الموقع.", "غير متاح", "إعادة المحاولة", "أدر العجلة", "لقد فزت!", "سجلنا دورتك. راجع الشروط أدناه.", "نعم، عمري 18 سنة أو أكثر", "لا، عمري أقل من 18", "عذرًا، هذا الموقع للبالغين فقط.", "نسخ", "تم النسخ", "نسخ الرمز", "أيام", "ساعات", "دقائق", "ثوانٍ", "أحدهم", "الآن", "معاينة الفيديو", "مشغل الفيديو", "نافذة منبثقة من PopupLoom"]
+  };
+  var RTL_LANGS = /^(ar|he|fa|ur)$/;
+  function langCode(value) {
+    var code = String(value || "").trim().toLowerCase().split(/[-_]/)[0];
+    return code === "iw" ? "he" : code === "in" ? "id" : code;
+  }
+  // Builder previews keep English unless the popup sets a language itself.
+  function requestedLang(self) {
+    var root = !self.preview && document.documentElement;
+    return langCode((self.cfg && self.cfg.lang) || (root && root.lang));
+  }
+  function tx(self, key) {
+    var own = self.cfg && self.cfg.text;
+    if (own && typeof own[key] === "string" && own[key]) return own[key];
+    var code = requestedLang(self);
+    var row = Object.prototype.hasOwnProperty.call(TEXTS, code) ? TEXTS[code] : TEXTS.en;
+    return row[TEXT_KEYS.indexOf(key)];
+  }
+  // Direction follows the popup's language even when it has no translation
+  // (Persian, Urdu). With no language at all the host page's direction stays.
+  function applyLocale(self, el) {
+    var code = requestedLang(self);
+    if (!code) return;
+    el.setAttribute("dir", RTL_LANGS.test(code) ? "rtl" : "ltr");
+  }
 
   var HOSTED_ID = /^[A-Za-z0-9_-]{3,64}$/;
 
@@ -158,7 +198,7 @@
 .pf-card.pf-hero .pf-close:hover { background: #fff; }
 .pf-card.pf-split-left > .pf-media { order: -1; }
 .pf-close {
-  position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border: none; border-radius: 999px;
+  position: absolute; top: 14px; inset-inline-end: 14px; width: 30px; height: 30px; border: none; border-radius: 999px;
   cursor: pointer; font-size: 12px; line-height: 1; display: grid; place-items: center;
   background: rgba(15,20,26,.06); color: inherit; opacity: .72; z-index: 2;
   transition: background .15s ease, opacity .15s ease;
@@ -180,6 +220,7 @@
   margin-bottom: 16px;
 }
 .pf-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pf-accent, #F99A1F); flex-shrink: 0; }
+.pf-title, .pf-text, .pf-note, .pf-badge, .pf-paction, .pf-pname { unicode-bidi: plaintext; }
 .pf-title { font-size: 26px; line-height: 1.16; font-weight: 700; letter-spacing: -0.022em; margin-bottom: 10px; white-space: pre-line; text-wrap: balance; }
 .pf-text { font-size: 15px; line-height: 1.58; opacity: .74; margin-bottom: 20px; white-space: pre-line; text-wrap: pretty; }
 .pf-media img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; border-radius: max(6px, calc(var(--pf-radius, 20px) - 10px)); margin-bottom: 20px; }
@@ -204,7 +245,7 @@
 .pf-countdown .l { font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; opacity: .55; margin-top: 4px; }
 .pf-coupon {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
-  border: 1px dashed rgba(127,127,127,.45); border-radius: 10px; padding: 8px 8px 8px 16px; margin-bottom: 14px;
+  border: 1px dashed rgba(127,127,127,.45); border-radius: 10px; padding-block: 8px; padding-inline: 16px 8px; margin-bottom: 14px;
   font-weight: 600; background: rgba(127,127,127,.05);
   transition: border-color .15s ease, background .15s ease;
 }
@@ -362,7 +403,7 @@
 .pf-proof .pf-pago { font-size: 11px; opacity: .5; margin-top: 2px; }
 .pf-proof-sample { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .62; margin-bottom: 8px; }
 .pf-proof-empty { font-size: 12.5px; opacity: .72; line-height: 1.4; }
-.pf-proof-card .pf-close { top: 10px; right: 10px; width: 26px; height: 26px; font-size: 11px; }
+.pf-proof-card .pf-close { top: 10px; inset-inline-end: 10px; width: 26px; height: 26px; font-size: 11px; }
 
 /* fullscreen takeover */
 .pf-holder.pf-fullscreen { inset: 0; }
@@ -518,8 +559,9 @@
       if (!this.preview && this.cfg.sticky && this.cfg.sticky.enabled) {
         var btn = document.createElement("button");
         btn.className = "pf-sticky";
-        btn.textContent = this.cfg.sticky.label || "Special offer";
-        btn.setAttribute("aria-label", "Open popup");
+        btn.textContent = this.cfg.sticky.label || tx(this, "specialOffer");
+        btn.setAttribute("aria-label", tx(this, "openPopup"));
+        applyLocale(this, btn);
         btn.onclick = function () { self.show(); };
         document.body.appendChild(btn);
         this.stickyEl = btn;
@@ -555,6 +597,7 @@
         : pc === "proof" ? "pf-corner bl pf-proof-card"
         : "pf-bar " + (c.placement === "topbar" ? "top" : "bottom");
       holder.className = "pf-root pf-holder " + rootCls;
+      applyLocale(this, holder);
 
       holder.innerHTML = (pc === "modal" || pc === "fullscreen")
         ? '<div class="pf-overlay pf-anim' + animCls(th.animation || "pop") + '">' + cardHTML(this) + "</div>"
@@ -591,7 +634,7 @@
 
       var cpn = holder.querySelector(".pf-coupon");
       if (cpn) {
-        cpn.onclick = function () { copyText(this.querySelector(".code").textContent, this.querySelector(".hint")); };
+        cpn.onclick = function () { copyText(this.querySelector(".code").textContent, this.querySelector(".hint"), tx(self, "copied")); };
         cpn.onkeydown = function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); cpn.onclick(); } };
       }
 
@@ -608,7 +651,7 @@
         var ag = mc.ageGate || {};
         if (!self.preview && ag.denyUrl) { location.href = safeUrl(ag.denyUrl, false); return; }
         var cv = self.holderEl.querySelector(".pf-body");
-        if (cv) cv.innerHTML = '<div class="pf-thanks">' + thanksIcon(null, "deny") + '<div class="pf-title" style="font-size:18px">' + esc(ag.denyMessage || "Sorry, this site is for adults only.") + '</div></div>';
+        if (cv) cv.innerHTML = '<div class="pf-thanks">' + thanksIcon(null, "deny") + '<div class="pf-title" style="font-size:18px">' + esc(ag.denyMessage || tx(self, "ageDenied")) + '</div></div>';
         keepFocus(self);
       };
 
@@ -648,7 +691,7 @@
           proofEl.style.opacity = "0";
           setTimeout(function () {
             if (!self.visible || !proofEl) return;
-            proofEl.innerHTML = proofItemHTML(items[pi], th);
+            proofEl.innerHTML = proofItemHTML(items[pi], th, self);
             proofEl.style.opacity = "1";
           }, 240);
         }, Math.max(1000, ((+mc.proof.interval || 5) >= 1000 ? +mc.proof.interval : (+mc.proof.interval || 5) * 1000)));
@@ -656,7 +699,7 @@
 
       if (mc.countdown) startCountdown(holder, mc.countdown, self);
       this.holderEl = holder;
-      if (modal) openDialog(this, holder, mc.title);
+      if (modal) openDialog(this, holder, mc.title || tx(this, "popup"));
       this.notify("view");
       if (!this.preview && !this.test) {
         // local guest counter
@@ -749,17 +792,17 @@
     var cls = ["pf-card", animName(th.animation, c.placement), p === "modal" ? "" : "", th.style === "ink" ? "pf-ink" : "", split ? "pf-split" : "", split && left ? "pf-split-left" : "", hero ? "pf-hero" : ""].join(" ");
     var corner = cornerClass(c.placement);
     var h = '<div class="' + cls + (th.bgImage ? " pf-bgimg" : "") + (corner ? ' pf-corner-' + corner : "") + '"' + cardAttrs(th) + (th.bgImage ? ' data-bg="' + escAttr(th.bgImage) + '"' : "") + ">";
-    h += '<button class="pf-close" aria-label="Close">&#10005;</button>';
+    h += '<button class="pf-close" aria-label="' + escAttr(tx(self, "close")) + '">&#10005;</button>';
     if (hero) h += '<div class="pf-media pf-hero-media"><img loading="lazy" decoding="async" src="' + escAttr(safeUrl(mc.image, true)) + '" alt=""></div>';
     h += '<div class="pf-body">';
     var A = safeColor(th.accent, "#F99A1F");
     if (mc.badge) h += '<div class="pf-badge">' + esc(mc.badge) + "</div>";
     if (mc.image && !split && !hero) h += '<div class="pf-media"><img loading="lazy" decoding="async" src="' + escAttr(safeUrl(mc.image, true)) + '" alt=""></div>';
-    if (mc.videoEmbed) h += '<div class="pf-vid">' + videoFrame(mc.videoEmbed, !!(self.preview && self.stage && self.stage.classList && self.stage.classList.contains("tpl-canvas"))) + "</div>";
+    if (mc.videoEmbed) h += '<div class="pf-vid">' + videoFrame(mc.videoEmbed, !!(self.preview && self.stage && self.stage.classList && self.stage.classList.contains("tpl-canvas")), self) + "</div>";
     if (mc.title) h += '<div class="pf-title">' + esc(mc.title) + "</div>";
     if (mc.body) h += '<div class="pf-text">' + esc(mc.body) + "</div>";
-    if (mc.countdown && mc.countdown.target) h += '<div class="pf-countdown" data-target="' + escAttr(mc.countdown.target) + '"><div class="u"><div class="n d">00</div><div class="l">Days</div></div><div class="u"><div class="n h">00</div><div class="l">Hrs</div></div><div class="u"><div class="n m">00</div><div class="l">Min</div></div><div class="u"><div class="n s">00</div><div class="l">Sec</div></div></div>';
-    if (mc.coupon && mc.coupon.code) h += '<div class="pf-coupon" role="button" tabindex="0" aria-label="' + escAttr("Copy code " + mc.coupon.code) + '"><span class="code">' + esc(mc.coupon.code) + '</span><span class="hint">Copy</span></div>';
+    if (mc.countdown && mc.countdown.target) h += '<div class="pf-countdown" data-target="' + escAttr(mc.countdown.target) + '"><div class="u"><div class="n d">00</div><div class="l">' + esc(tx(self, "days")) + '</div></div><div class="u"><div class="n h">00</div><div class="l">' + esc(tx(self, "hours")) + '</div></div><div class="u"><div class="n m">00</div><div class="l">' + esc(tx(self, "minutes")) + '</div></div><div class="u"><div class="n s">00</div><div class="l">' + esc(tx(self, "seconds")) + '</div></div></div>';
+    if (mc.coupon && mc.coupon.code) h += '<div class="pf-coupon" role="button" tabindex="0" aria-label="' + escAttr(tx(self, "copyCode") + " " + mc.coupon.code) + '"><span class="code">' + esc(mc.coupon.code) + '</span><span class="hint">' + esc(tx(self, "copy")) + '</span></div>';
     if (mc.spin && mc.spin.enabled && (mc.spin.segments || []).length) {
       var segs = mc.spin.segments;
       var segA = 360 / segs.length;
@@ -768,12 +811,12 @@
         var ang = i * segA + segA / 2;
         h += '<span class="pf-spin-seg" style="transform:rotate(' + ang.toFixed(2) + 'deg) translateY(-76px) rotate(' + (-ang).toFixed(2) + 'deg);color:' + escAttr(safeColor(th.accentText, "#FFFFFF")) + '">' + esc(sg.label || "") + "</span>";
       });
-      h += '</div><div class="pf-spin-pointer" style="border-top-color:' + escAttr(A) + '"></div><button class="pf-spin-hub" type="button">' + esc(mc.spin.buttonText || "SPIN") + "</button></div></div>";
+      h += '</div><div class="pf-spin-pointer" style="border-top-color:' + escAttr(A) + '"></div><button class="pf-spin-hub" type="button">' + esc(mc.spin.buttonText || tx(self, "spin")) + "</button></div></div>";
     }
     if (mc.ageGate && mc.ageGate.enabled) {
       h += '<div class="pf-age-row">' +
-        '<button class="pf-btn" type="button" data-age="allow">' + esc(mc.ageGate.allowLabel || "Yes, I'm 18 or older") + "</button>" +
-        '<button class="pf-age-deny" type="button" data-age="deny">' + esc(mc.ageGate.denyLabel || "No, I'm under 18") + "</button></div>";
+        '<button class="pf-btn" type="button" data-age="allow">' + esc(mc.ageGate.allowLabel || tx(self, "ageYes")) + "</button>" +
+        '<button class="pf-age-deny" type="button" data-age="deny">' + esc(mc.ageGate.denyLabel || tx(self, "ageNo")) + "</button></div>";
     }
     if (mc.choices && mc.choices.length) {
       h += '<div class="pf-choice-row">';
@@ -781,23 +824,23 @@
       h += "</div>";
     }
     if (mc.form && mc.form.enabled) {
-      h += '<form class="pf-form"><div class="err">Please fill the required fields.</div>';
+      h += '<form class="pf-form"><div class="err">' + esc(tx(self, "required")) + '</div>';
       (mc.form.fields || []).forEach(function (f) {
         h += '<div class="field"><input class="inp" data-f="' + escAttr(f.name) + '" type="' + (f.type === "phone" ? "tel" : (["text", "email", "tel", "number", "date", "url"].indexOf(f.type) !== -1 ? f.type : "text")) + '" placeholder="' + escAttr(f.label || "") + '" ' + (f.required ? "" : "") + (f.required ? "required" : "") + "></div>";
       });
-      h += '<button class="pf-btn' + (th.buttonStyle === "dark" ? " pf-dark" : "") + '" type="submit">' + esc(mc.form.buttonLabel || "Submit") + "</button></form>";
+      h += '<button class="pf-btn' + (th.buttonStyle === "dark" ? " pf-dark" : "") + '" type="submit">' + esc(mc.form.buttonLabel || tx(self, "submit")) + "</button></form>";
     } else if (mc.buttonText) {
       if (mc.buttonUrl && mc.buttonUrl !== "#") h += '<a class="pf-btn' + (th.buttonStyle === "dark" ? " pf-dark" : "") + '" href="' + escAttr(safeUrl(mc.buttonUrl, false)) + '" target="_blank" rel="noopener">' + esc(mc.buttonText) + "</a>";
       else h += '<span class="pf-btn pf-btn-demo' + (th.buttonStyle === "dark" ? " pf-dark" : "") + '" role="button" aria-disabled="true" title="Demo button - set a real destination">' + esc(mc.buttonText) + "</span>";
     }
-    var thanks = mc.form && (mc.form.success || "You're in! Check your inbox.");
+    var thanks = mc.form && (mc.form.success || tx(self, "success"));
     if (mc.form && mc.form.enabled) h += '<input type="hidden" data-thanks="' + escAttr(thanks) + '">';
     if (mc.links && mc.links.length) h += '<div class="pf-links">' + mc.links.map(function (l) {
       if (l.url && l.url !== "#") return '<a href="' + escAttr(safeUrl(l.url, false)) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
       return '<span class="pf-link-demo" role="link" aria-disabled="true" title="Demo link - set a real destination">' + esc(l.label) + "</span>";
     }).join("") + "</div>";
     if (mc.note) h += '<div class="pf-note">' + esc(mc.note) + "</div>";
-    if (c.credit) h += '<a class="pf-credit" href="https://popuploom.com/?utm_source=popuploom-widget&amp;utm_medium=badge&amp;utm_campaign=embed" target="_blank" rel="noopener">Popup by PopupLoom</a>';
+    if (c.credit) h += '<a class="pf-credit" href="https://popuploom.com/?utm_source=popuploom-widget&amp;utm_medium=badge&amp;utm_campaign=embed" target="_blank" rel="noopener">' + esc(tx(self, "credit")) + '</a>';
     h += "</div>";
     if (split) h += '<div class="pf-media"><img loading="lazy" decoding="async" src="' + escAttr(safeUrl(mc.image, true)) + '" alt=""></div>';
     h += "</div>";
@@ -810,7 +853,7 @@
     return map[a] || "pf-anim-pop";
   }
   function animCls(k) { return ""; } // overlay anim handled on card
-  function videoFrame(url, placeholder) {
+  function videoFrame(url, placeholder, self) {
     var m;
     if ((m = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/)))
       url = "https://www.youtube-nocookie.com/embed/" + m[1];
@@ -821,8 +864,8 @@
     } catch (e) { return ""; }
     // Gallery thumbnails are inert static previews: drawing a poster avoids
     // loading a third-party player (and its cookies) 45 times on the homepage.
-    if (placeholder) return '<div class="pf-vid-ph" aria-hidden="true"><span>&#9654;</span><b>Video preview</b></div>';
-    return '<iframe title="Embedded video player" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" src="' + escAttr(safeUrl(url, false)) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    if (placeholder) return '<div class="pf-vid-ph" aria-hidden="true"><span>&#9654;</span><b>' + esc(tx(self, "videoPreview")) + '</b></div>';
+    return '<iframe title="' + escAttr(tx(self, "videoPlayer")) + '" sandbox="allow-scripts allow-same-origin allow-presentation" referrerpolicy="strict-origin-when-cross-origin" src="' + escAttr(safeUrl(url, false)) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
   }
   function startCountdown(scope, cd, self) {
     var el = scope.querySelector(".pf-countdown");
@@ -878,7 +921,7 @@
     var segA = 360 / segs.length;
     var prizeView = function (prize) {
       var parent = spinEl.parentNode;
-      if (parent) parent.innerHTML = '<div class="pf-thanks">' + thanksIcon(prize.emoji) + '<div class="pf-title" style="font-size:20px">' + esc(prize.label || "You won!") + '</div><div class="pf-note">' + ((self.preview || self.test) ? "(preview, nothing was recorded)" : "We logged your spin. Check the fine print below.") + "</div></div>";
+      if (parent) parent.innerHTML = '<div class="pf-thanks">' + thanksIcon(prize.emoji) + '<div class="pf-title" style="font-size:20px">' + esc(prize.label || tx(self, "won")) + '</div><div class="pf-note">' + ((self.preview || self.test) ? "(preview, nothing was recorded)" : esc(tx(self, "spinLogged"))) + "</div></div>";
     };
     var pendingPrize = null;
     async function savePrize() {
@@ -889,13 +932,13 @@
         prizeView(pendingPrize);
       } catch (e) {
         var terminal = !!(e && e.terminal);
-        submissionError(self, terminal ? "This popup is no longer available. Please contact the site owner." : null, terminal);
+        submissionError(self, terminal ? tx(self, "gone") : null, terminal);
         if (terminal) {
-          hub.textContent = "Unavailable";
+          hub.textContent = tx(self, "unavailable");
           hub.disabled = true;
           return;
         }
-        hub.textContent = "Retry";
+        hub.textContent = tx(self, "retry");
         hub.disabled = false;
       }
     }
@@ -916,12 +959,12 @@
       }, 4350);
     };
   }
-  function proofItemHTML(it, th) {
-    var name = String((it && it.name) || "Someone");
+  function proofItemHTML(it, th, self) {
+    var name = String((it && it.name) || tx(self, "someone"));
     return '<div class="pf-ava">' + esc(name.charAt(0).toUpperCase()) + "</div>" +
       '<div class="pf-pbody"><div class="pf-pname">' + esc(name) + "</div>" +
       '<div class="pf-paction">' + esc((it && it.action) || "") + "</div>" +
-      '<div class="pf-pago">' + esc((it && it.ago) || "just now") + "</div></div>";
+      '<div class="pf-pago">' + esc((it && it.ago) || tx(self, "justNow")) + "</div></div>";
   }
   function proofHTML(self) {
     var th = self.cfg.theme || {}, mc = self.cfg.content || {};
@@ -929,10 +972,10 @@
     var items = proof.items || [];
     var sample = proof.demo ? '<div class="pf-proof-sample">Sample activity - replace with real customer actions</div>' : "";
     var body = items.length
-      ? '<div class="pf-proof">' + proofItemHTML(items[0], th) + "</div>"
+      ? '<div class="pf-proof">' + proofItemHTML(items[0], th, self) + "</div>"
       : '<div class="pf-proof"><div class="pf-proof-empty">No activity configured. Add real, owner-verified customer actions in the studio.</div></div>';
     return '<div class="pf-card pf-anim-slideUp' + (th.style === "ink" ? " pf-ink" : "") + '"' + cardAttrs(th) + ">" +
-      '<button class="pf-close" aria-label="Close">&#10005;</button>' +
+      '<button class="pf-close" aria-label="' + escAttr(tx(self, "close")) + '">&#10005;</button>' +
       '<div class="pf-body">' + sample + body + "</div></div>";
   }
   async function recordSubmission(self, data) {
@@ -969,12 +1012,12 @@
       error.setAttribute("role", "alert");
       body.appendChild(error);
     }
-    error.textContent = message || "We couldn't save your response. Please try again.";
+    error.textContent = message || tx(self, "saveFailed");
   }
   async function submitLike(self, data, form) {
     if (self._submitting) return false;
     if (self._unavailable) {
-      submissionError(self, "This popup is no longer available. Please contact the site owner.", true);
+      submissionError(self, tx(self, "gone"), true);
       return false;
     }
     self._submitting = true;
@@ -994,14 +1037,14 @@
           }, safeUrl(formCfg.webhookUrl, false)).catch(function () {});
         }
       }
-      var thanksMsg = formCfg.success || ((mc.ageGate && mc.ageGate.allowMessage) || mc.thanks || "Thank you. Your response has been saved.");
+      var thanksMsg = formCfg.success || ((mc.ageGate && mc.ageGate.allowMessage) || mc.thanks || tx(self, "thanks"));
       var cv = self.holderEl && self.holderEl.querySelector(".pf-body");
-      if (cv) cv.innerHTML = '<div class="pf-thanks">' + thanksIcon(mc.successEmoji || mc.emoji) + '<div class="pf-title" style="font-size:19px">' + esc(thanksMsg) + '</div><div class="pf-note">' + ((self.preview || self.test) ? "(preview, nothing was recorded)" : "We saved your response.") + "</div></div>";
+      if (cv) cv.innerHTML = '<div class="pf-thanks">' + thanksIcon(mc.successEmoji || mc.emoji) + '<div class="pf-title" style="font-size:19px">' + esc(thanksMsg) + '</div><div class="pf-note">' + ((self.preview || self.test) ? "(preview, nothing was recorded)" : esc(tx(self, "saved"))) + "</div></div>";
       self.notify("submit");
       return true;
     } catch (e) {
       var terminal = !!(e && e.terminal);
-      submissionError(self, terminal ? "This popup is no longer available. Please contact the site owner." : null, terminal);
+      submissionError(self, terminal ? tx(self, "gone") : null, terminal);
       return false;
     } finally {
       self._submitting = false;
@@ -1030,8 +1073,8 @@
     var path = kind === "deny" ? '<path d="M7 7l10 10M17 7L7 17"/>' : '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
     return '<div class="pf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg></div>";
   }
-  function copyText(txt, hintEl) {
-    var done = function () { if (hintEl) { var old = hintEl.textContent; hintEl.textContent = "Copied"; setTimeout(function () { hintEl.textContent = old; }, 1400); } };
+  function copyText(txt, hintEl, copiedText) {
+    var done = function () { if (hintEl) { var old = hintEl.textContent; hintEl.textContent = copiedText; setTimeout(function () { hintEl.textContent = old; }, 1400); } };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { fallback(); done(); });
     else { fallback(); done(); }
     function fallback() {
@@ -1118,7 +1161,7 @@
   PopupInstance.prototype.mount = function (stage) { this.stage = stage; this.preview = true; };
 
   window.PopupLoom = Runtime;
-  Runtime.version = "1.6.0";
+  Runtime.version = "1.7.0";
   Runtime.show = function (cfg, options) {
     if (!Runtime.EncodeDemo) Runtime.encodeCfg = encodeCfg;
     var inst = new PopupInstance(cfg, null);

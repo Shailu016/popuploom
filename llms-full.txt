@@ -31,7 +31,7 @@
 ## Embedding and compatibility
 - A developers page at https://popuploom.com/developers.html lists the HTML snippet, the popuploom-embed npm package (React, Vue, Astro), browser events (popuploom:view, open, close, submit), webhooks and the public embed API.
 - A Google Tag Manager tag template is published at https://github.com/Shailu016/popuploom-gtm-template for manual import; it is not listed in the Community Template Gallery.
-- A saved widget gives a two-line snippet: a widget definition element with the data-popuploom attribute carrying the widget ID, and a script tag loading the immutable release https://popuploom.com/embed/1.6.0/popuploom.js. Both lines are pasted before the closing body tag. The unversioned /popuploom.js path remains as a compatibility alias.
+- A saved widget gives a two-line snippet: a widget definition element with the data-popuploom attribute carrying the widget ID, and a script tag loading the immutable release https://popuploom.com/embed/1.7.0/popuploom.js. Both lines are pasted before the closing body tag. The unversioned /popuploom.js path remains as a compatibility alias.
 - The destination website must allow custom HTML and JavaScript. Widgets cannot escape an iframe they are embedded in.
 - Sites with a Content-Security-Policy must allowlist the runtime origin in their script-src.
 - Legacy embeds installed before the domain move keep working unchanged: the older attribute and script path serve the same runtime bytes.
