@@ -1066,9 +1066,9 @@ main.doc { display: block; }
 .doc-body details.card > summary::after { content: "+"; color: var(--acc); font-weight: 600; font-size: 20px; line-height: 1; flex: none; }
 .doc-body details.card[open] > summary::after { content: "\2212"; }
 .doc-body details.card > :not(summary) { margin: 0 18px 16px; }
-.doc-body table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 0 0 1.4em; display: block; overflow-x: auto; }
-.doc-body th, .doc-body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.doc-body th { color: var(--text); font-weight: 600; }
+.doc-body table, .doc-cat-body table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 0 0 1.4em; display: block; overflow-x: auto; }
+.doc-body th, .doc-body td, .doc-cat-body th, .doc-cat-body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.doc-body th, .doc-cat-body th { color: var(--text); font-weight: 600; }
 .doc-body .btn { text-decoration: none; }
 .doc-body .btn.primary { color: var(--acc-ink); }
 

@@ -41,7 +41,8 @@ const CATEGORY_OF = {
 const CATEGORIES = {
   email: {
     slug: "email-signup",
-    updated: "6 December 2026",
+    updated: "11 December 2026",
+    compare: true,
     label: "Email signup",
     title: "Email Popup Examples: Free Signup Templates | PopupLoom",
     h1: "Email popup examples: free signup templates",
@@ -113,7 +114,7 @@ const CATEGORIES = {
   },
   exit: {
     slug: "exit-intent",
-    updated: "2 December 2026",
+    updated: "6 December 2026",
     label: "Exit intent",
     title: "Free Exit-Intent Popup Templates | PopupLoom",
     h1: "Free exit-intent popup templates",
@@ -562,7 +563,7 @@ function parseTemplates() {
     const category = CATEGORY_OF[t.id];
     if (!category) throw new Error("Template " + t.id + " has no category in CATEGORY_OF; add it before publishing");
     if (!media.hasPreview(t.id)) throw new Error("Missing preview image for " + t.id + "; run node scripts/capture-template-previews.cjs");
-    return { id: t.id, name: t.name, description: t.blurb, tag: t.tag, blurb: t.blurb, journey: t.journey, best: !!t.best, category, format: formatOf(t.cfg.placement) };
+    return { id: t.id, name: t.name, description: t.blurb, tag: t.tag, blurb: t.blurb, journey: t.journey, best: !!t.best, category, format: formatOf(t.cfg.placement), cfg: t.cfg };
   });
   for (const id of Object.keys(CATEGORY_OF)) {
     if (!entries.some((e) => e.id === id)) throw new Error("CATEGORY_OF lists " + id + " but app.js has no such template");
@@ -600,6 +601,38 @@ function cardHTML(t, opts) {
 
 function navHTML() {
   return `<nav class="mut" aria-label="Template categories" style="font-size:13px;line-height:2;margin:18px 0">${NAV.map((c) => `<a href="/templates/${c.slug}.html">${esc(c.label)}</a>`).join(" · ")}</nav>`;
+}
+
+/* Trigger, devices and fields, read from each template's own config. */
+function compareHTML(items) {
+  const when = (t) => {
+    const g = t.cfg.trigger;
+    if (g.type === "load") return "On page load";
+    if (g.type === "delay") return `After ${g.delay} seconds`;
+    if (g.type === "scrollPct") return `At ${g.pct}% scroll`;
+    if (g.type === "exitIntent") return "Exit intent";
+    if (g.type === "click") return "On click";
+    throw new Error(`No label for trigger "${g.type}" (${t.id})`);
+  };
+  const where = (t) => {
+    const d = t.cfg.devices;
+    return d.desktop && d.mobile ? "Desktop and mobile" : d.desktop ? "Desktop only" : "Mobile only";
+  };
+  const asks = (t) => {
+    const f = t.cfg.content.form;
+    return f && f.enabled ? f.fields.map((x) => x.type === "email" ? "Email" : x.type === "tel" ? "Phone" : x.name === "target" ? "Target price" : x.name.charAt(0).toUpperCase() + x.name.slice(1)).join(", ") : "No form";
+  };
+  const rows = items.map((t) => `<tr><th scope="row"><a href="#${t.id}">${esc(t.name)}</a></th><td>${esc(when(t))}</td><td>${where(t)}</td><td>${esc(asks(t))}</td></tr>`).join("\n");
+  return `
+<h2>Compare triggers, devices and fields</h2>
+<p>These are each template's starting settings. You can change all of them in the studio.</p>
+<table>
+<thead><tr><th scope="col">Template</th><th scope="col">Opens</th><th scope="col">Devices</th><th scope="col">Asks for</th></tr></thead>
+<tbody>
+${rows}
+</tbody>
+</table>
+`;
 }
 
 function renderPage(categoryKey, templates) {
@@ -719,7 +752,7 @@ ${mistakes}
   <h2>${items.length} ${esc(c.label.toLowerCase())} template${items.length === 1 ? "" : "s"}</h2>
   <p class="mut">Each card opens the template in the studio. Replace the sample copy, set a real offer or message, then save and copy the install code.</p>
 ${list}
-
+${c.compare ? compareHTML(items) : ""}
 ${SECTIONS[categoryKey] ? `<h2>${esc(SECTIONS[categoryKey].h2)}</h2>\n${SECTIONS[categoryKey].paras.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n` : ""}
   <h2>Related guides</h2>
   <ul>

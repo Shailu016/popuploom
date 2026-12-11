@@ -54,7 +54,7 @@
   "templates/discount-popup.html": "'sha256-PuvivBCpQSnz33Lin3saJArXXAS972b5dPyAlY6KVzM=' 'sha256-AMxwpWRxHfWT4KucAybc1t8TALNR8q3aTGXbwTa0sac='",
   "templates/discount.html": "'sha256-cwQvT/h2doRRw4S2D7bPoauRxTk/toWJ2JNLizgJJGw=' 'sha256-AMxwpWRxHfWT4KucAybc1t8TALNR8q3aTGXbwTa0sac='",
   "templates/email-signup-popup.html": "'sha256-C9YvHJI6eyS2IZrJVTghxutc3K2LzvMvliL8cTuarS0=' 'sha256-AMxwpWRxHfWT4KucAybc1t8TALNR8q3aTGXbwTa0sac='",
-  "templates/email-signup.html": "'sha256-RGKn2IPltoc7lSHOTnebd6Kn/eUtNwebDtaJQaCnZec=' 'sha256-AMxwpWRxHfWT4KucAybc1t8TALNR8q3aTGXbwTa0sac='",
+  "templates/email-signup.html": "'sha256-jRFtz0ef9T+t/xZzIWhoB2c0NgTodQkI7clAFen5SaE=' 'sha256-AMxwpWRxHfWT4KucAybc1t8TALNR8q3aTGXbwTa0sac='",
   "templates/engagement.html": "'sha256-ssvdNW3TG1u4v1D2hsFnlo+jXYOTIZgXkYmV+5I3lvE=' 'sha256-AMxwpWRxHfWT4KucAybc1t8TALNR8q3aTGXbwTa0sac='",
   "templates/exit-intent-popup.html": "'sha256-yiNE6500DgZm21GL+ozc4Yvi1+fVLTnbj+k/dzIb1lA=' 'sha256-AMxwpWRxHfWT4KucAybc1t8TALNR8q3aTGXbwTa0sac='",
   "templates/exit-intent.html": "'sha256-WeQ3emWpBuKi65xF5qRl3ZJey1yaRV8/6fmWvEavVaQ=' 'sha256-AMxwpWRxHfWT4KucAybc1t8TALNR8q3aTGXbwTa0sac='",
