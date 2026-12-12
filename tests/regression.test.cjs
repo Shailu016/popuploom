@@ -538,9 +538,9 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
   '/templates/giveaway-popup.html':['Free Giveaway Popup Template With Entry Form | PopupLoom','https://popuploom.com/templates/giveaway-popup.html'],
   '/templates/shipping-notice-popup.html':['Free Shipping Notice Popup Template (Top Bar) | PopupLoom','https://popuploom.com/templates/shipping-notice-popup.html'],
   '/privacy.html':['Privacy and data handling | PopupLoom','https://popuploom.com/privacy.html'],
- '/guides/popup-html-css-javascript.html':['How to Make a Popup in HTML, CSS and JavaScript | PopupLoom','https://popuploom.com/guides/popup-html-css-javascript.html'],
+ '/guides/popup-html-css-javascript.html':['HTML Popup: Copy-Paste HTML, CSS and JavaScript | PopupLoom','https://popuploom.com/guides/popup-html-css-javascript.html'],
  '/guides/popup-seo-accessibility.html':['Are Popups Bad for SEO? Safe Popup Rules | PopupLoom','https://popuploom.com/guides/popup-seo-accessibility.html'],
- '/guides/popup-size-design.html':['Popup Size Guide: Dimensions That Fit Phones | PopupLoom','https://popuploom.com/guides/popup-size-design.html']
+ '/guides/popup-size-design.html':['Website Popup Size: Desktop and Phone Dimensions | PopupLoom','https://popuploom.com/guides/popup-size-design.html']
  };
  for(const [url,[title,canonical]] of Object.entries(pages)){
   const html=(await api(url)).data;
