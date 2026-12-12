@@ -1,6 +1,6 @@
 # PopupLoom
 
-> PopupLoom is a free website popup builder with 53 templates, a visual editor, hosted widget configuration, optional lead capture, CSV export and signed webhooks. It is built for site owners who can add custom HTML or JavaScript to their own website.
+> PopupLoom is a free website popup builder with 55 templates, a visual editor, hosted widget configuration, optional lead capture, CSV export and signed webhooks. It is built for site owners who can add custom HTML or JavaScript to their own website.
 
 Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 
@@ -8,7 +8,7 @@ Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 - Category: website popup builder / lead-capture widget.
 - Price: free. No credit card, trial countdown or paid upgrade inside the product.
 - Account: optional for designing and previewing; required to save a widget and get its hosted install code.
-- Templates: 53 original starting designs, plus a blank canvas.
+- Templates: 55 original starting designs, plus a blank canvas.
 - Installation: two lines pasted before the closing body tag: a widget element with the saved widget id, and a script tag loading the immutable release https://popuploom.com/embed/1.6.0/popuploom.js. The unversioned /popuploom.js path remains as a compatibility alias.
 - Hosting: saved widget configuration is hosted by PopupLoom and fetched by the runtime on each embedded page, so owner edits go live without replacing the snippet.
 - Platform requirement: the destination site must allow custom HTML and JavaScript. A widget cannot escape an iframe it is embedded in.
@@ -58,7 +58,7 @@ Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 - [FAQ](https://popuploom.com/faq.html): complete answers with key facts, platform support and limits.
 - [Press kit and brand facts](https://popuploom.com/press.html): approved short, medium and long descriptions, key facts, logo and screenshot links, and claim guidance for directories and publications.
 - [Security and responsible disclosure](https://popuploom.com/security.html): security contact, scope, safe testing rules, account/lead protections, incident response and what the project does not claim.
-- [Template catalog](https://popuploom.com/templates.html): all 53 starting designs grouped by purpose.
+- [Template catalog](https://popuploom.com/templates.html): all 55 starting designs grouped by purpose.
 - Template categories: [email signup](https://popuploom.com/templates/email-signup.html), [discounts](https://popuploom.com/templates/discount.html), [exit intent](https://popuploom.com/templates/exit-intent.html), [announcements](https://popuploom.com/templates/announcements.html), [engagement](https://popuploom.com/templates/engagement.html), [trust](https://popuploom.com/templates/social-proof.html), [age gates](https://popuploom.com/templates/age-gates.html), [gamified](https://popuploom.com/templates/gamified.html), [seasonal](https://popuploom.com/templates/seasonal.html) and [video](https://popuploom.com/templates/video.html).
 - [No pageview limits](https://popuploom.com/free-popup-builder-no-limits.html): what a traffic meter is, how pageview, visitor and impression limits differ, and what “no limits” does and does not promise here.
 - [How to choose a free popup builder](https://popuploom.com/best-free-popup-builder.html): nine checks for any shortlist — the metered unit, the reset, feature gates, branding, export and the paid cliff. Vendors are not named.
@@ -70,7 +70,7 @@ Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 - [Announcement bar generator](https://popuploom.com/tools/announcement-bar-generator.html): writes a sticky top or bottom bar with an optional link and dismiss button. No network calls.
 - [Popup copy generator](https://popuploom.com/tools/popup-copy-generator.html): twelve deterministic copy sets from industry, goal and tone, with placeholders and no conversion claims.
 - [WordPress without a plugin](https://popuploom.com/guides/wordpress-popup-without-plugin.html): child-theme/wp_footer placement, cache, CSP and multisite limits.
-- Template guides: [exit intent](https://popuploom.com/templates/exit-intent-popup.html), [discount](https://popuploom.com/templates/discount-popup.html), [email signup](https://popuploom.com/templates/email-signup-popup.html), [spin to win](https://popuploom.com/templates/spin-to-win-popup.html), [cart rescue](https://popuploom.com/templates/cart-rescue-popup.html), [announcement bar](https://popuploom.com/templates/announcement-bar.html), [back in stock](https://popuploom.com/templates/back-in-stock-popup.html), [Black Friday](https://popuploom.com/templates/black-friday-popup.html), [age confirmation](https://popuploom.com/templates/age-verification-popup.html) and [free shipping bar](https://popuploom.com/templates/free-shipping-bar.html).
+- Template guides: [Christmas and New Year](https://popuploom.com/templates/christmas-new-year-popup.html), [exit intent](https://popuploom.com/templates/exit-intent-popup.html), [discount](https://popuploom.com/templates/discount-popup.html), [email signup](https://popuploom.com/templates/email-signup-popup.html), [spin to win](https://popuploom.com/templates/spin-to-win-popup.html), [cart rescue](https://popuploom.com/templates/cart-rescue-popup.html), [announcement bar](https://popuploom.com/templates/announcement-bar.html), [back in stock](https://popuploom.com/templates/back-in-stock-popup.html), [Black Friday](https://popuploom.com/templates/black-friday-popup.html), [age confirmation](https://popuploom.com/templates/age-verification-popup.html) and [free shipping bar](https://popuploom.com/templates/free-shipping-bar.html).
 - More template guides: [video popup](https://popuploom.com/templates/video-popup.html), [one-tap feedback](https://popuploom.com/templates/feedback-popup.html), [referral](https://popuploom.com/templates/referral-popup.html), [checkout trust](https://popuploom.com/templates/trust-badge-popup.html), [giveaway](https://popuploom.com/templates/giveaway-popup.html) and [shipping notice](https://popuploom.com/templates/shipping-notice-popup.html). Each states the settings that matter and what the popup cannot do.
 - [Guides hub](https://popuploom.com/guides/): installation, platform, lead and troubleshooting guides, plus the three use-case playbooks.
 - [Installation guide](https://popuploom.com/guides/install-popups.html): the hosted widget model, exact snippet, testing and updating.

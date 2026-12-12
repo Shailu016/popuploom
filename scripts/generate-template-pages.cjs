@@ -24,7 +24,7 @@ const CATEGORY_OF = {
   leadShelf: "email", smsPass: "email", webinarSeat: "email", firstCode: "email",
   backStock: "email", priceWatch: "email",
   wheelWin: "gamified", giveaway: "gamified",
-  bfdrop: "seasonal", xmasglow: "seasonal", cyberdrop: "seasonal",
+  bfdrop: "seasonal", xmasglow: "seasonal", cyberdrop: "seasonal", xmasCountdown: "seasonal", newYear: "seasonal",
   age18: "age", age21: "age",
   proofPulse: "social", guaranteeSeal: "social", secureCheckout: "social",
   barnews: "announce", freeship: "announce", launchDay: "announce",
@@ -337,9 +337,10 @@ const CATEGORIES = {
     label: "Seasonal",
     title: "Free Black Friday and Holiday Popup Templates | PopupLoom",
     h1: "Free Black Friday and seasonal popup templates",
-    description: "8 free Black Friday, Cyber Monday, holiday and seasonal popup templates. Customize the dates and offers for your campaign.",
+    updated: "12 December 2026",
+    description: "10 free Black Friday, Christmas, New Year and seasonal popup templates. Customize the dates and offers for your campaign.",
     intro: [
-      "Seasonal campaigns have a short window and a clear reason to act. These eight templates cover Black Friday, Cyber Monday, a winter holiday offer, Valentine's Day, Halloween, Thanksgiving, summer and back to school. Change the dates, code and terms before publishing.",
+      "Seasonal campaigns have a short window and a clear reason to act. These ten templates cover Black Friday, Cyber Monday, Christmas, New Year, a winter holiday offer, Valentine's Day, Halloween, Thanksgiving, summer and back to school. Change the dates, code and terms before publishing.",
       "A seasonal template is not a license to fake urgency. If the sale ends on Sunday, say Sunday and honor it. If the code is limited, state the limit."
     ],
     who: [
@@ -363,6 +364,7 @@ const CATEGORIES = {
     ],
     guides: [
       ["/templates/black-friday-popup.html", "Black Friday popup template"],
+      ["/templates/christmas-new-year-popup.html", "Christmas and New Year popup templates"],
       ["/guides/popup-builder-for-ecommerce.html", "Popup builder for ecommerce"],
       ["/guides/shopify-popup.html", "Shopify popup guide"],
       ["/guides/wordpress-popup.html", "WordPress popup guide"]
@@ -409,7 +411,7 @@ const CATEGORIES = {
 const ORDER = ["email", "discount", "exit", "announce", "engage", "social", "age", "gamified", "seasonal", "video"];
 // Page copy states the template count in several places; parseTemplates() fails the
 // build if the catalog size changes without this being updated.
-const TEMPLATE_COUNT = 53;
+const TEMPLATE_COUNT = 55;
 const LAST_UPDATED = "18 November 2026";
 const ICONS = `<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">`;
 
@@ -424,6 +426,9 @@ const TEMPLATE_GUIDES = {
   barnews: "/templates/announcement-bar.html",
   backStock: "/templates/back-in-stock-popup.html",
   bfdrop: "/templates/black-friday-popup.html",
+  xmasCountdown: "/templates/christmas-new-year-popup.html",
+  newYear: "/templates/christmas-new-year-popup.html",
+  xmasglow: "/templates/christmas-new-year-popup.html",
   age21: "/templates/age-verification-popup.html",
   freeship: "/templates/free-shipping-bar.html",
   player: "/templates/video-popup.html",
