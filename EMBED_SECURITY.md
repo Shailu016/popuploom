@@ -1,7 +1,7 @@
 # Embed runtime security
 
 Updated: 2026-12-05
-Runtime: `popuploom.js` 1.6.0 (current, used by install snippets); 1.5.0, 1.4.0, 1.3.0, 1.2.0 and 1.1.0 frozen
+Runtime: `popuploom.js` 1.7.0 (current, used by install snippets); 1.6.0, 1.5.0, 1.4.0, 1.3.0, 1.2.0 and 1.1.0 frozen
 
 ## Install contract
 
@@ -9,7 +9,7 @@ A saved widget produces two lines:
 
 ```html
 <div data-popuploom="wan_<server-generated-id>"></div>
-<script src="https://popuploom.com/embed/1.6.0/popuploom.js"></script>
+<script src="https://popuploom.com/embed/1.7.0/popuploom.js"></script>
 ```
 
 - The widget id is public and is not an authentication token.
@@ -19,7 +19,7 @@ A saved widget produces two lines:
 
 ## Versioning and integrity
 
-- `/embed/1.6.0/popuploom.js` is the current release and is immutable for the life of that version. Centred and full-screen popups behave as modal dialogs. The Tag Manager template, WordPress plugin 1.1.0 and npm package 1.0.2 load it. The build fails if `popuploom.js` or any release directory differs from its published bytes.
+- `/embed/1.7.0/popuploom.js` is the current release and is immutable for the life of that version. Built-in texts follow the popup's `lang` setting or the page's `<html lang>` (en, es, pt, de, fr, id, ja, he, ar; otherwise English), `text.<key>` overrides any of them, and ar, he, fa and ur render right to left. Centred and full-screen popups behave as modal dialogs. The Tag Manager template, WordPress plugin 1.1.0 and npm package 1.0.2 still load 1.6.0. The build fails if `popuploom.js` or any release directory differs from its published bytes.
 - `/embed/1.5.0/popuploom.js` is frozen. It added `window.PopupLoom.unmount(node)`.
 - `/embed/1.4.0/popuploom.js` is frozen. It also mounts queued ids when an older copy of the runtime is already on the page. Tag templates imported before 2026-12-05 load it.
 - `/embed/1.3.0/popuploom.js` is frozen. It added one entry point: hosted widget ids listed in `window.POPUPLOOM_WIDGETS` get a mount node (max 20, invalid ids ignored), so a sandboxed tag manager template can install a popup without adding elements.

@@ -43,10 +43,10 @@ function check(name, condition, detail) {
   check("guide CSP no unsafe-eval", !(guide.headers.get("content-security-policy") || "").includes("unsafe-eval"));
   const account = await get(SITE + "/profile.html");
   check("ads absent on private pages", !/adsbygoogle|data-pl-ad/.test(account.text), "ad code on account page");
-  check("versioned embed in install docs", home.text.includes("/embed/1.6.0/popuploom.js"));
+  check("versioned embed in install docs", home.text.includes("/embed/1.7.0/popuploom.js"));
 
-  const embed = await get(SITE + "/embed/1.6.0/popuploom.js");
-  const sums = await get(SITE + "/embed/1.6.0/SHA256SUMS");
+  const embed = await get(SITE + "/embed/1.7.0/popuploom.js");
+  const sums = await get(SITE + "/embed/1.7.0/SHA256SUMS");
   const hash = crypto.createHash("sha256").update(embed.text).digest("hex");
   check(
     "embed checksum",
@@ -54,9 +54,9 @@ function check(name, condition, detail) {
     "served hash " + hash
   );
   check("embed immutable cache", (embed.headers.get("cache-control") || "").includes("immutable"));
-  check("embed version marker", embed.text.includes('Runtime.version = "1.6.0"'));
+  check("embed version marker", embed.text.includes('Runtime.version = "1.7.0"'));
   const frozen = await get(SITE + "/embed/1.1.0/popuploom.js");
-  for (const [version, expected] of [["1.2.0", "8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446"], ["1.3.0", "6027944846007e2265c1094b7e8cf58399daf6a65910b6b8b66c68bc989ef083"], ["1.4.0", "6e2a88dbd7772f327cb9fa1e301d51e7cf0d2adbce0194ca833a42ad2d6e7d03"], ["1.5.0", "35c76ac3e3a5bb28899845e56b9062c8f64a322e7ab6aecfeb6f3f605c346070"]]) {
+  for (const [version, expected] of [["1.6.0", "c5534a7032d20ab3e362d6ce6db0f7e510e43d08bb78846438e680dc3dbdf514"], ["1.2.0", "8175fdf518edf03fc53281fa10769f55f30e229dde65b300922a577d024c8446"], ["1.3.0", "6027944846007e2265c1094b7e8cf58399daf6a65910b6b8b66c68bc989ef083"], ["1.4.0", "6e2a88dbd7772f327cb9fa1e301d51e7cf0d2adbce0194ca833a42ad2d6e7d03"], ["1.5.0", "35c76ac3e3a5bb28899845e56b9062c8f64a322e7ab6aecfeb6f3f605c346070"]]) {
     const release = await get(SITE + "/embed/" + version + "/popuploom.js");
     check("frozen " + version + " embed unchanged", crypto.createHash("sha256").update(release.text).digest("hex") === expected);
   }

@@ -47,14 +47,14 @@
     <h2 id="option-1-index-html">Option 1: index.html</h2>
     <p>This is the simplest and the least likely to break. Vite uses <code>index.html</code> at the project root; Create React App uses <code>public/index.html</code>. Add both lines before the closing <code>&lt;/body&gt;</code>:</p>
     <pre class="pl-code"><code>&lt;div data-popuploom="YOUR_WIDGET_ID"&gt;&lt;/div&gt;
-&lt;script src="https://popuploom.com/embed/1.6.0/popuploom.js"&gt;&lt;/script&gt;</code></pre>
+&lt;script src="https://popuploom.com/embed/1.7.0/popuploom.js"&gt;&lt;/script&gt;</code></pre>
     <p>The div is a mount point; React does not manage it. Keep it outside the root element, so a re-render cannot remove it.</p>
 
     <h2 id="option-2-a-component">Option 2: a component</h2>
     <p>Use a component when the widget id comes from configuration or the embed depends on a route. The effect loads the script once and the guard keeps React Strict Mode from adding it twice in development.</p>
     <pre class="pl-code"><code>import { useEffect } from "react";
 
-const SRC = "https://popuploom.com/embed/1.6.0/popuploom.js";
+const SRC = "https://popuploom.com/embed/1.7.0/popuploom.js";
 
 export function PopupLoom({ widgetId }) {
   useEffect(() =&gt; {

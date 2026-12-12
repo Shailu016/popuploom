@@ -20,8 +20,13 @@ A new runtime ships as a new version directory built from `popuploom.js`
 - `1.5.0/popuploom.js` - released 2026-12-04, adds `window.PopupLoom.unmount(node)` so an app
   can take a popup down again (sha256
   35c76ac3e3a5bb28899845e56b9062c8f64a322e7ab6aecfeb6f3f605c346070).
-- `1.6.0/popuploom.js` - current, and what install snippets point at. Centred
+- `1.6.0/popuploom.js` - released 2026-12-05. The npm, WordPress and Tag
+  Manager packages load it. Centred
   and full-screen popups behave as modal dialogs (focus moves in, Tab stays
   inside, focus returns on close); form inputs are 16px (sha256
   c5534a7032d20ab3e362d6ce6db0f7e510e43d08bb78846438e680dc3dbdf514).
+- `1.7.0/popuploom.js` - current, and what install snippets point at. Built-in
+  texts in nine languages chosen from the popup or page language, owner
+  overrides, and right-to-left layout (sha256
+  21da94f93bd27f6445b40368fc5502984eccd557f8bf55c0ca07751b8b69de49).
   `popuploom.js` must match it, or the build fails.
