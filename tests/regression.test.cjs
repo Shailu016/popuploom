@@ -521,7 +521,7 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
   '/templates/gamified.html':['Free Spin-to-Win and Giveaway Popup Templates | PopupLoom','https://popuploom.com/templates/gamified.html'],
   '/templates/seasonal.html':['Free Black Friday and Holiday Popup Templates | PopupLoom','https://popuploom.com/templates/seasonal.html'],
   '/templates/video.html':['Free Video Popup Template | PopupLoom','https://popuploom.com/templates/video.html'],
-  '/free-popup-builder-no-limits.html':['No Pageview Limits: What It Means for Popups | PopupLoom','https://popuploom.com/free-popup-builder-no-limits.html'],
+  '/free-popup-builder-no-limits.html':['Free Popup With No Pageview Limits: What It Covers | PopupLoom','https://popuploom.com/free-popup-builder-no-limits.html'],
   '/best-free-popup-builder.html':['How to Choose a Free Popup Builder in 2026: 9 Checks','https://popuploom.com/best-free-popup-builder.html'],
   '/guides/wordpress-popup-without-plugin.html':['Add a Popup to WordPress Without a Plugin | PopupLoom','https://popuploom.com/guides/wordpress-popup-without-plugin.html'],
   '/tools/':['Free Popup Tools: ROI, Copy and Exit-Intent | PopupLoom','https://popuploom.com/tools/'],
