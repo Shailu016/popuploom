@@ -174,5 +174,27 @@
         "impressions": 62
       }
     }
+  },
+  {
+    "date": "2026-12-18",
+    "origin": "https://popuploom.com",
+    "sitemap": 73,
+    "issues": 1,
+    "totalWords": 101785,
+    "averageWords": 1394,
+    "thinPages": 0,
+    "schemaCoverage": 73,
+    "gsc": {
+      "pages": {
+        "rows": 61,
+        "clicks": 103,
+        "impressions": 2191
+      },
+      "queries": {
+        "rows": 230,
+        "clicks": 84,
+        "impressions": 1019
+      }
+    }
   }
 ]
