@@ -1,6 +1,6 @@
 # PopupLoom — full product documentation
 
-> PopupLoom (https://popuploom.com/) is a free website popup builder with 55 templates, a visual editor, hosted widget configuration and lead capture. This file extends /llms.txt for AI readers. Every fact here is checked against the shipped product source. Nothing in this documentation promises conversions, availability or search-engine visibility.
+> PopupLoom (https://popuploom.com/) is a free website popup builder with no pageview, visitor or impression limit and no paid upgrade inside the product. It has 55 templates, a visual editor, hosted widget configuration and lead capture. This file extends /llms.txt for AI readers. Every fact here is checked against the shipped product source. Nothing in this documentation promises conversions, availability or search-engine visibility.
 
 ## Product summary
 - PopupLoom builds website popups for any site that can run custom HTML and JavaScript.

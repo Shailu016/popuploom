@@ -1,12 +1,12 @@
 # PopupLoom
 
-> PopupLoom is a free website popup builder with 55 templates, a visual editor, hosted widget configuration, optional lead capture, CSV export and signed webhooks. It is built for site owners who can add custom HTML or JavaScript to their own website.
+> PopupLoom is a free website popup builder with no pageview limit, with 55 templates, a visual editor, hosted widget configuration, optional lead capture, CSV export and signed webhooks. It is built for site owners who can add custom HTML or JavaScript to their own website.
 
-Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
+Last reviewed: 2026-12-19. Canonical site: https://popuploom.com/
 
 ## Product summary
 - Category: website popup builder / lead-capture widget.
-- Price: free. No credit card, trial countdown or paid upgrade inside the product.
+- Price: free. No pageview, visitor or impression limit on how often popups show, no credit card, no trial countdown and no paid upgrade inside the product. Technical limits still apply (configuration and response size, per-visitor rate limits); see "What are the limits?" below.
 - Account: optional for designing and previewing; required to save a widget and get its hosted install code.
 - Templates: 55 original starting designs, plus a blank canvas.
 - Installation: two lines pasted before the closing body tag: a widget element with the saved widget id, and a script tag loading the immutable release https://popuploom.com/embed/1.7.0/popuploom.js. The unversioned /popuploom.js path remains as a compatibility alias.
@@ -40,7 +40,7 @@ Last reviewed: 2026-12-04. Canonical site: https://popuploom.com/
 - [Lead-generation popups](https://popuploom.com/guides/popup-builder-for-lead-generation.html): lead magnets, webinar seats, waitlists, demo requests and exit-intent forms. The popup captures the response; the owner's email, CRM or automation tool delivers the follow-up.
 
 ## Common questions
-- Is PopupLoom free? Yes. There is no credit card step, trial timer or paid upgrade inside the product. A free account is needed to save a widget and get install code.
+- Is PopupLoom free? Yes. There is no pageview limit, credit card step, trial timer or paid upgrade inside the product. A free account is needed to save a widget and get install code.
 - Do I need an account? No to design and preview; yes to save online, install and collect responses. Guest drafts stay in the browser.
 - How do I install it? Save the popup, open Publish, copy the two-line snippet, and paste it before the closing body tag of the website.
 - Does it work with WordPress, Shopify and Webflow? Yes where custom HTML or theme code is allowed. Shopify theme code does not cover checkout. WordPress caching and security plugins can block the script.
