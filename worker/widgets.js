@@ -401,7 +401,7 @@ async function listWebhookDeliveries(c) {
 async function recordView(c) {
   const widget = await c.env.DB.prepare("SELECT id FROM widgets WHERE id = ?").bind(c.params.id).first();
   if (!widget) return new Response(null, { status: 204 });
-  const isFirst = await dedupeView(c.params.id, c.request);
+  const isFirst = await dedupeView(c.params.id, c.request, c.env);
   if (isFirst) {
     await c.env.DB.prepare("UPDATE widgets SET view_count = view_count + 1, updated_at = updated_at WHERE id = ?").bind(c.params.id).run();
   }

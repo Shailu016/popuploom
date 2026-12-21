@@ -334,3 +334,14 @@ test('view dedupe writes nothing and honours a mark left in the edge cache',asyn
     assert.equal(await dedupeView('wan_other_isolate',request),false);
   }finally{delete globalThis.caches;}
 });
+
+test('a view the previous release already counted is not counted again after deploy', async t=>{
+  const {dedupeView}=require('../worker/http');
+  const request=new Request('https://popuploom.com/',{headers:{'CF-Connecting-IP':'203.0.113.8'}});
+  const env=row=>({DB:{prepare(sql){assert.match(sql,/^SELECT /,'read only');return {bind:()=>({first:async()=>row})};}}});
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-22T00:00:00Z')});
+  assert.equal(await dedupeView('wan_legacy',request,env({1:1})),false);
+  assert.equal(await dedupeView('wan_new',request,env(null)),true);
+  t.mock.timers.setTime(Date.parse('2027-02-01T00:00:00Z'));
+  assert.equal(await dedupeView('wan_after_cutoff',request,env({1:1})),true);
+});

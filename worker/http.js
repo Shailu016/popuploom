@@ -58,7 +58,20 @@ function emailRateLimit(scope, max, windowMs) {
 // address source here.
 const seenViews = new Map();
 const SEEN_VIEWS_MAX = 10000;
-async function dedupeView(widgetId, request, windowMs = 3600000) {
+// The previous release kept these marks in rate_limits. Reading them (never
+// writing) until this date stops visitors it already counted from being counted
+// again right after the deploy. Delete this and the lookup after that date.
+const LEGACY_VIEW_MARKS_UNTIL = Date.parse("2027-01-05T00:00:00Z");
+async function countedByPreviousRelease(env, hash, now) {
+  if (!env || now >= LEGACY_VIEW_MARKS_UNTIL) return false;
+  try {
+    return !!(await env.DB.prepare("SELECT 1 FROM rate_limits WHERE key = ? AND expires_at > ?")
+      .bind("vdedupe:" + hash, now).first());
+  } catch (e) {
+    return false;
+  }
+}
+async function dedupeView(widgetId, request, env, windowMs = 3600000) {
   const address = request.headers.get("CF-Connecting-IP") || "local";
   const hash = await sha256Hex("dedupe:view:" + widgetId + ":" + address);
   const now = Date.now();
@@ -66,7 +79,7 @@ async function dedupeView(widgetId, request, windowMs = 3600000) {
   seenViews.set(hash, now + windowMs);
   if (seenViews.size > SEEN_VIEWS_MAX) seenViews.delete(seenViews.keys().next().value);
   const cache = globalThis.caches && globalThis.caches.default;
-  if (!cache) return true;
+  if (!cache) return !(await countedByPreviousRelease(env, hash, now));
   const mark = "https://popuploom.com/__view-seen/" + hash;
   try {
     if (await cache.match(mark)) return false;
@@ -74,7 +87,7 @@ async function dedupeView(widgetId, request, windowMs = 3600000) {
   } catch (e) {
     console.warn("[popuploom] view dedupe cache unavailable:", e && e.message);
   }
-  return true;
+  return !(await countedByPreviousRelease(env, hash, now));
 }
 
 module.exports = { json, all, rateLimit, emailRateLimit, dedupeView, sha256Hex, enforceLimit };
