@@ -1,0 +1,28 @@
+# Headers for the files served without the Worker (run_worker_first in
+# wrangler.toml). Keep in step with shared/cache-policy.js and
+# worker/security.js; tests/cf-unit.test.cjs checks both.
+# The build appends the year-long rules, only for files that exist, so that a
+# missing file is never cached for a year.
+/assets/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Signal: ai-train=yes, search=yes, ai-input=yes
+  Strict-Transport-Security: max-age=31536000
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+
+/popuploom.js
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Signal: ai-train=yes, search=yes, ai-input=yes
+  Strict-Transport-Security: max-age=31536000
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-store
+
+/assets/fonts/LICENSES.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/fonts/manifest.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate

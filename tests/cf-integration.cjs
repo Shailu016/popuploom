@@ -439,4 +439,16 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
   }
 }
 
+{
+ db.prepare("INSERT OR IGNORE INTO users(id,email,password_hash) VALUES (911,'quota@example.test','x')").run();
+ db.prepare("INSERT INTO widgets(id,user_id,name,config,view_count) VALUES ('wan_quota1',911,'q','{}',0)").run();
+ db.prepare('DELETE FROM rate_limits').run();
+ const call=(path,method)=>worker.fetch(new Request('https://popuploom.com/api/widgets/wan_quota1/'+path,{method,headers:{'CF-Connecting-IP':'203.0.113.9'}}),env,{waitUntil(){}});
+ assert.equal((await call('config','GET')).status,200);
+ assert.equal((await call('view','POST')).status,200);
+ assert.equal((await call('view','POST')).status,200);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM rate_limits').get().n,0);
+ assert.equal(db.prepare("SELECT view_count v FROM widgets WHERE id='wan_quota1'").get().v,1);
+ console.log('PASS a customer pageview writes no rate-limit rows');
+}
 const server=http.createServer(async(req,res)=>{try{const chunks=[];for await(const c of req)chunks.push(c);const body=Buffer.concat(chunks);const request=new Request('http://'+req.headers.host+req.url,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body}:{} )});const response=await worker.fetch(request,env,{waitUntil:p=>p.catch(()=>{})});res.writeHead(response.status,Object.fromEntries(response.headers));res.end(Buffer.from(await response.arrayBuffer()));}catch(e){res.writeHead(500);res.end(String(e));}});await new Promise(r=>server.listen(0,'127.0.0.1',r));try{const child=spawn(process.execPath,['tests/worker-test.js'],{cwd:root,env:{...process.env,BASE:'http://127.0.0.1:'+server.address().port},stdio:'inherit',windowsHide:true});const code=await new Promise(r=>child.once('exit',r));assert.equal(code,0);}finally{await new Promise(r=>server.close(r));db.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

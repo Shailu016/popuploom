@@ -395,7 +395,10 @@ async function handleApi(request, env, ctx, pathname, method, cors) {
 
   if (!matched) return json({ error: "Endpoint not found" }, 404);
   if (matched.limit) await matched.limit(request, env);
-  await apiLimit(request, env);
+  // The two calls every customer pageview makes are not counted: the limiter
+  // is itself a D1 write per request, so on a read-only config fetch or a
+  // deduplicated view it spends more of the daily write allowance than it saves.
+  if (matched.handler !== widgets.getWidgetConfig && matched.handler !== widgets.recordView) await apiLimit(request, env);
   const body = await parseJsonBody(request);
   const query = {};
   for (const key of ["limit", "before"]) {

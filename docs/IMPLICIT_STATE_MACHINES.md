@@ -478,15 +478,17 @@ not named.
 **Transitions**
 - Runtime increments `pfview.<id>` locally and POSTs `/view` fire-and-forget
   (`popuploom.js:580-588`).
-- Worker: rate-limit the IP, drop unknown ids with `204`, then `dedupeView`
-  keyed by `sha256("dedupe:view:" + widgetId + ":" + CF-Connecting-IP)` for 1 h
-  (`worker/http.js:51-71`). Only the first increments `view_count`.
+- Worker: drop unknown ids with `204`, then `dedupeView` keyed by
+  `sha256("dedupe:view:" + widgetId + ":" + CF-Connecting-IP)` for 1 h, held in
+  isolate memory and the edge cache (`worker/http.js`), with no D1 writes and no
+  rate limit. Only the first increments `view_count`. The edge cache is per data
+  centre and not atomic, so a parallel burst can count a few extra views.
 - Express: same shape, but now also keyed by `req.ip` and deliberately ignores
   `x-visitor-id` (`server/routes/widgets.js`).
 - Guest dashboard reads `pfview.<id>` back through `Store.views`, so the local
   counter is no longer write-only (`app.js`).
 
-**Persisted in:** `widgets.view_count`, `rate_limits` (both runtimes).
+**Persisted in:** `widgets.view_count`; `rate_limits` keys in Express only.
 
 **Invariants**
 - A page refresh inside the window does not inflate the counter.

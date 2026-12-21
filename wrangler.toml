@@ -23,9 +23,12 @@ custom_domain = true
 directory = "./.cf-build/public"
 binding = "ASSETS"
 not_found_handling = "none"
-# Every request hits the Worker first so it can apply CSP, no-store headers,
+# Pages and the API hit the Worker first so it can apply CSP, no-store headers,
 # the public-file allowlist, host redirects and real 404s exactly like Express.
-run_worker_first = true
+# Images, fonts and the embed script are the bulk of the traffic and need none
+# of that: they are served as static assets, which do not count against the
+# daily Worker request allowance. Their headers come from the _headers file.
+run_worker_first = ["/*", "!/assets/*", "!/embed/*", "!/popuploom.js"]
 
 # F-08: retry failed lead webhooks from the stored delivery log.
 [triggers]

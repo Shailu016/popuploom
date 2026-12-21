@@ -57,6 +57,19 @@ const lf=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n');
 if(lf('popuploom.js')!==lf(EMBED_RELEASES[EMBED_CURRENT]))throw new Error('popuploom.js differs from the published '+EMBED_CURRENT+' release. Ship runtime changes as a new version directory.');
 fs.cpSync('assets',path.join(out,'assets'),{recursive:true});
 
+// Cloudflare reads _headers from the asset directory; it is not served. The
+// immutable rules are written per published release and per font file, never as
+// a wildcard over a whole folder, so a 404 is never cached for a year.
+{
+  const base=fs.readFileSync('_headers','utf8').replace(/\r\n/g,'\n');
+  const shared=base.slice(base.indexOf('/assets/*\n')).split('\n\n')[0].split('\n').slice(1).filter(l=>!l.includes('Cache-Control:')).join('\n');
+  const immutable='Cache-Control: public, max-age=31536000, immutable';
+  let extra='';
+  for(const version of Object.keys(EMBED_RELEASES))extra+='\n/embed/'+version+'/*\n'+shared+'\n  '+immutable+'\n';
+  for(const font of fs.readdirSync('assets/fonts').filter(n=>n.endsWith('.woff2')).sort())extra+='\n/assets/fonts/'+font+'\n  ! Cache-Control\n  '+immutable+'\n';
+  fs.writeFileSync(path.join(out,'_headers'),base+extra);
+}
+
 // Line endings must not depend on the machine that built the bundle. A Windows
 // checkout writes CRLF, a Linux CI checkout writes LF, and that difference
 // changed both the served bytes and the published embed checksum: a customer

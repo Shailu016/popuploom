@@ -48,26 +48,33 @@ function emailRateLimit(scope, max, windowMs) {
   };
 }
 
-// Windowed view deduplication per (widget, visitor/IP). Uses D1 rate_limits.
-// Returns true on the first view in the window so the counter is incremented,
-// and false on repeats within windowMs.
+// Windowed view deduplication per (widget, visitor/IP), without database writes
+// (D1's free daily write allowance is shared with sign-in and lead capture).
+// The map stops parallel repeats inside one isolate; the edge cache carries the
+// mark across isolates in the same data centre. Only the hash is kept.
 // The client-supplied x-visitor-id header is deliberately ignored: it is
 // attacker-controlled and would let a replay script mint a new bucket per
 // request by rotating the header. Cloudflare's CF-Connecting-IP is the only
 // address source here.
-async function dedupeView(env, widgetId, request, windowMs = 3600000) {
+const seenViews = new Map();
+const SEEN_VIEWS_MAX = 10000;
+async function dedupeView(widgetId, request, windowMs = 3600000) {
   const address = request.headers.get("CF-Connecting-IP") || "local";
   const hash = await sha256Hex("dedupe:view:" + widgetId + ":" + address);
-  const key = "vdedupe:" + hash;
-  const now = Date.now(), until = now + windowMs;
-  const row = await env.DB.prepare(
-    "INSERT INTO rate_limits (key, count, expires_at) VALUES (?, 1, ?) " +
-    "ON CONFLICT(key) DO UPDATE SET " +
-    "count = CASE WHEN rate_limits.expires_at <= ? THEN 1 ELSE rate_limits.count + 1 END, " +
-    "expires_at = CASE WHEN rate_limits.expires_at <= ? THEN excluded.expires_at ELSE rate_limits.expires_at END " +
-    "RETURNING count"
-  ).bind(key, until, now, now).first();
-  return row.count === 1;
+  const now = Date.now();
+  if (seenViews.get(hash) > now) return false;
+  seenViews.set(hash, now + windowMs);
+  if (seenViews.size > SEEN_VIEWS_MAX) seenViews.delete(seenViews.keys().next().value);
+  const cache = globalThis.caches && globalThis.caches.default;
+  if (!cache) return true;
+  const mark = "https://popuploom.com/__view-seen/" + hash;
+  try {
+    if (await cache.match(mark)) return false;
+    await cache.put(mark, new Response("1", { headers: { "Cache-Control": "max-age=" + Math.floor(windowMs / 1000) } }));
+  } catch (e) {
+    console.warn("[popuploom] view dedupe cache unavailable:", e && e.message);
+  }
+  return true;
 }
 
 module.exports = { json, all, rateLimit, emailRateLimit, dedupeView, sha256Hex, enforceLimit };

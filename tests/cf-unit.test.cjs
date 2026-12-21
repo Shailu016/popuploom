@@ -288,3 +288,49 @@ test('production build keeps advertising disabled and gates ads.txt',()=>{
  // Restore the default clean bundle for later tests.
  execFileSync(process.execPath,['scripts/build-cf.cjs'],{cwd:root,env:base});
 });
+
+test('files served without the Worker keep the Worker headers',async()=>{
+  const cachePolicy=require('../shared/cache-policy');
+  // The values worker/security.js sends on every response.
+  const expected={"X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin","Content-Signal":require("../shared/agent-discovery").CONTENT_SIGNAL,"Strict-Transport-Security":"max-age=31536000","Access-Control-Allow-Origin":"*"};
+  const security=fs.readFileSync(path.join(root,"worker/security.js"),"utf8");
+  for(const value of ["nosniff","strict-origin-when-cross-origin","max-age=31536000"])assert.ok(security.includes(value),value);
+  const rules=[];
+  for(const line of fs.readFileSync(path.join(root,'.cf-build/public/_headers'),'utf8').split(/\r?\n/)){
+    if(!line.trim()||line.startsWith('#'))continue;
+    if(line.startsWith('/'))rules.push({pattern:line,set:{},unset:[]});
+    else if(line.trim().startsWith('! '))rules.at(-1).unset.push(line.trim().slice(2));
+    else{const at=line.indexOf(':');rules.at(-1).set[line.slice(0,at).trim()]=line.slice(at+1).trim();}
+  }
+  const matches=(pattern,file)=>new RegExp('^'+pattern.split('*').map(p=>p.replace(/[.+?^$()|[\]\\{}]/g,'\\$&')).join('.*')+'$').test(file);
+  const out=path.join(root,'.cf-build/public');
+  const files=['/popuploom.js'];
+  for(const dir of ['assets','embed'])for(const e of fs.readdirSync(path.join(out,dir),{recursive:true,withFileTypes:true}))
+    if(e.isFile())files.push('/'+path.relative(out,path.join(e.parentPath,e.name)).replace(/\\/g,'/'));
+  for(const missing of ['/embed/9.9.9/popuploom.js','/assets/fonts/missing.woff2'])
+    assert.ok(!rules.filter(r=>matches(r.pattern,missing)).some(r=>/immutable/.test(r.set['Cache-Control']||'')),missing+' must not be immutable');
+  for(const file of files){
+    const headers={};
+    for(const rule of rules.filter(r=>matches(r.pattern,file))){
+      for(const name of rule.unset)delete headers[name];
+      for(const [name,value] of Object.entries(rule.set)){assert.equal(headers[name],undefined,file+' gets '+name+' twice');headers[name]=value;}
+    }
+    assert.deepEqual(headers,{...expected,'Cache-Control':cachePolicy.cacheControlFor(file)},file);
+  }
+});
+
+test('view dedupe writes nothing and honours a mark left in the edge cache',async()=>{
+  const {dedupeView}=require('../worker/http');
+  const request=new Request('https://popuploom.com/',{headers:{'CF-Connecting-IP':'203.0.113.7'}});
+  const marks=new Map();
+  globalThis.caches={default:{match:async k=>marks.get(k),put:async(k,v)=>{marks.set(k,v);}}};
+  try{
+    assert.deepEqual(await Promise.all([dedupeView('wan_parallel',request),dedupeView('wan_parallel',request)]),[true,false]);
+    const [url]=marks.keys();
+    assert.ok(!url.includes('203.0.113.7'),'no raw address in the cache key');
+    assert.equal(marks.get(url).headers.get('Cache-Control'),'max-age=3600');
+    // Another isolate: nothing in memory, the mark is already at the edge.
+    globalThis.caches.default.match=async()=>new Response('1');
+    assert.equal(await dedupeView('wan_other_isolate',request),false);
+  }finally{delete globalThis.caches;}
+});

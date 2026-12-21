@@ -5,7 +5,6 @@ const { json, all, rateLimit, dedupeView, sha256Hex, enforceLimit } = require(".
 const webhook = require("../shared/webhook");
 const email = require("../shared/email");
 
-const viewLimit = rateLimit("view", 600, 60000);
 const submitLimit = rateLimit("submit", 120, 60000);
 // F-05: per-popup quotas on top of the per-IP limit. One visitor rarely sends
 // more than a couple of leads to one popup. The popup-wide ceiling counts only
@@ -396,12 +395,13 @@ async function listWebhookDeliveries(c) {
 // (demo configs, hand-written embeds, deleted widgets) are dropped silently:
 // a 404 here only ever pollutes the embedder's browser console.
 // F-16: Views are deduplicated per (widget, visitor/IP) in a 1-hour window so
-// page refreshes or replay scripts cannot inflate metrics.
+// page refreshes or replay scripts cannot inflate metrics. There is no separate
+// D1 rate limit: a repeat costs no write, so a limiter would cost more writes
+// than the flood it stops.
 async function recordView(c) {
-  await viewLimit(c.request, c.env);
   const widget = await c.env.DB.prepare("SELECT id FROM widgets WHERE id = ?").bind(c.params.id).first();
   if (!widget) return new Response(null, { status: 204 });
-  const isFirst = await dedupeView(c.env, c.params.id, c.request);
+  const isFirst = await dedupeView(c.params.id, c.request);
   if (isFirst) {
     await c.env.DB.prepare("UPDATE widgets SET view_count = view_count + 1, updated_at = updated_at WHERE id = ?").bind(c.params.id).run();
   }
