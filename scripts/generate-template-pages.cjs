@@ -427,7 +427,7 @@ const TEMPLATE_GUIDES = {
   backStock: "/templates/back-in-stock-popup.html",
   bfdrop: "/templates/black-friday-popup.html",
   xmasCountdown: "/templates/christmas-new-year-popup.html",
-  newYear: "/templates/christmas-new-year-popup.html",
+  newYear: "/templates/new-year-sale-popup.html",
   xmasglow: "/templates/christmas-new-year-popup.html",
   age21: "/templates/age-verification-popup.html",
   freeship: "/templates/free-shipping-bar.html",
