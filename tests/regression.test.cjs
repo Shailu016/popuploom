@@ -543,7 +543,8 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
   '/templates/giveaway-popup.html':['Free Giveaway Popup Template With Entry Form | PopupLoom','https://popuploom.com/templates/giveaway-popup.html'],
   '/templates/shipping-notice-popup.html':['Free Shipping Notice Popup Template (Top Bar) | PopupLoom','https://popuploom.com/templates/shipping-notice-popup.html'],
   '/privacy.html':['Privacy and data handling | PopupLoom','https://popuploom.com/privacy.html'],
- '/guides/popup-html-css-javascript.html':['HTML Popup: Copy-Paste HTML, CSS and JavaScript | PopupLoom','https://popuploom.com/guides/popup-html-css-javascript.html'],
+ '/guides/exit-intent-popup.html':['Exit-Intent Popup Examples and Free Setup | PopupLoom','https://popuploom.com/guides/exit-intent-popup.html'],
+ '/guides/popup-html-css-javascript.html':['HTML Popup Code: Box, Form and Window Examples | PopupLoom','https://popuploom.com/guides/popup-html-css-javascript.html'],
  '/guides/popup-seo-accessibility.html':["Do Pop-Ups Hurt SEO? Google's Rules Explained | PopupLoom",'https://popuploom.com/guides/popup-seo-accessibility.html'],
  '/guides/popup-size-design.html':['Website Popup Size: Desktop and Mobile Dimensions | PopupLoom','https://popuploom.com/guides/popup-size-design.html']
  };
@@ -864,6 +865,21 @@ test('popup size checker reports fit, coverage and space',()=>{
  assert.deepEqual(check(440,640,'1920x1080'),['It fits this screen.','14% of the screen','740px on each side']);
  assert.ok(els['ps-css'].textContent.includes('width: min(440px, 92vw)'));
  for(const [w,h] of [['',400],['abc',400],[440,-5],[440,0]])assert.deepEqual(check(w,h,'390x844'),['Enter a width and a height in pixels.','-','-'],w+' x '+h);
+});
+test('popup code guide: every example parses and every demo button has a target',()=>{
+ const html=fs.readFileSync(path.join(root,'guides/popup-html-css-javascript.html'),'utf8').replace(/\r\n/g,'\n');
+ const plain=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+ const blocks=[...html.matchAll(/<pre class="pl-code"><code>([\s\S]*?)<\/code><\/pre>/g)].map(m=>plain(m[1]));
+ assert.ok(blocks.length>=14,'code blocks '+blocks.length);
+ for(const code of blocks){
+  const scripts=/^\s*</.test(code)?[...code.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]):/^(?:const|function|window|document|setTimeout|if)\b/.test(code)?[code]:[];
+  for(const js of scripts)new vm.Script(js);
+  for(const m of code.matchAll(/(?:commandfor|popovertarget|aria-labelledby|for)="([^"]+)"/g))assert.ok(code.includes('id="'+m[1]+'"'),m[1]);
+ }
+ const demos=fs.readFileSync(path.join(root,'tools/popup-code-demos.js'),'utf8');
+ for(const id of ['try-box','try-form','try-corner','try-window','demo-box','demo-form','demo-form-fields','demo-form-status','demo-corner','demo-command','demo-popover'])assert.ok(html.includes('id="'+id+'"'),id);
+ for(const m of html.matchAll(/(?:commandfor|popovertarget)="(demo-[^"]+)"/g))assert.ok(html.includes('id="'+m[1]+'"'),m[1]);
+ assert.ok(html.includes('src="/tools/popup-code-demos.js"')&&!/fetch\(|XMLHttpRequest|localStorage/.test(demos),'the demos send and store nothing');
 });
 test('every guide has a real picture for link previews and Article data',()=>{
  const guides=fs.readdirSync(path.join(root,'guides')).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>'guides/'+f);
