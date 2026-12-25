@@ -307,7 +307,7 @@ const publicFiles = new Set([
   "templates/video-popup.html", "templates/feedback-popup.html", "templates/referral-popup.html",
   "templates/trust-badge-popup.html", "templates/giveaway-popup.html", "templates/shipping-notice-popup.html",
   "tools/index.html", "tools/popup-roi-calculator.html", "tools/popup-copy-swipe-file.html", "tools/exit-intent-code-generator.html", "tools/popup-copy-generator.html", "tools/popup-html-generator.html", "tools/announcement-bar-generator.html",
-  "tools/roi-calculator.js", "tools/copy-swipe.js", "tools/exit-intent-generator.js", "tools/popup-html-generator.js", "tools/announcement-bar-generator.js", "tools/popup-copy-generator.js", "tools/popup-size-checker.js", "tools/popup-copy-swipe-file.txt"
+  "tools/roi-calculator.js", "tools/copy-swipe.js", "tools/exit-intent-generator.js", "tools/popup-html-generator.js", "tools/announcement-bar-generator.js", "tools/popup-copy-generator.js", "tools/popup-size-checker.js", "tools/popup-code-demos.js", "tools/popup-copy-swipe-file.txt"
 ]);
 // Private/app surfaces stay HTML-only for markdown negotiation.
 const noMarkdown = new Set([
