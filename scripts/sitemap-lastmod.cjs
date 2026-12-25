@@ -2,9 +2,12 @@
 //
 // A lastmod should describe the last meaningful content change, not the time a
 // file was copied. For every URL we use the page's own JSON-LD dateModified
-// when it is present and plausible; otherwise we fall back to the date of the
-// last git commit that touched the source file. Missing files are a hard error
-// so the sitemap can never advertise a URL that does not exist in the repo.
+// when it is present and plausible, then the "Last updated" date the reader
+// sees. A page with neither (home, about, contact, terms, privacy) keeps the
+// date it already has, so change that one by hand when its text changes. Git
+// dates are only for a URL that has no date yet: commits also happen when just
+// the footer is rebuilt. Missing files are a hard error so the sitemap can never
+// advertise a URL that does not exist in the repo.
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
@@ -28,6 +31,15 @@ function schemaDate(file) {
   const dates = [...html.matchAll(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
   if (!dates.length) return null;
   return dates.sort().at(-1);
+}
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function visibleDate(file) {
+  const html = fs.readFileSync(path.join(root, file), "utf8");
+  const m = html.match(/Last updated:?\s+(\d{1,2}) ([A-Z][a-z]+) (\d{4})/);
+  if (!m || !MONTHS.includes(m[2])) return null;
+  return m[3] + "-" + String(MONTHS.indexOf(m[2]) + 1).padStart(2, "0") + "-" + m[1].padStart(2, "0");
 }
 
 function gitDate(file) {
@@ -55,6 +67,7 @@ const xml = fs.readFileSync(sitemapPath, "utf8");
 const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 if (!locs.length) throw new Error("sitemap.xml has no <loc> entries");
 
+const current = new Map([...xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)].map((m) => [m[1].trim(), m[2]]));
 const seen = new Set();
 const rows = [];
 const problems = [];
@@ -70,10 +83,10 @@ for (const loc of locs) {
     continue;
   }
 
-  const fromSchema = schemaDate(file);
-  let lastmod = fromSchema && fromSchema <= today ? fromSchema : null;
-  if (fromSchema && fromSchema > today) problems.push("future dateModified in " + file + ": " + fromSchema);
-  if (!lastmod) lastmod = gitDate(file) || fileDate(file);
+  const fromPage = schemaDate(file) || visibleDate(file);
+  let lastmod = fromPage && fromPage <= today ? fromPage : null;
+  if (fromPage && fromPage > today) problems.push("future date in " + file + ": " + fromPage);
+  if (!lastmod) lastmod = current.get(loc) || gitDate(file) || fileDate(file);
   if (lastmod > today) lastmod = today;
   if (!lastmod) problems.push("no date available for " + file);
   rows.push({ loc, lastmod });

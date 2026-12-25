@@ -279,11 +279,13 @@ async function clearOfWindowEnd(windowMs = 600000, marginMs = 30000) {
   r=await req('GET','/guides/shopify-popup.html',{raw:true});check('Shopify guide is served',r.status===200);
   r=await req('GET','/guides/webflow-popup.html',{raw:true});check('Webflow guide is served',r.status===200);
   const squarespace = await (await fetch(BASE + '/guides/squarespace-wix-popup.html')).text();
-  check('Squarespace and Wix guide is served', squarespace.includes('Squarespace or Wix'));
+  check('Squarespace guide is served', squarespace.includes('How to add a popup on Squarespace'));
+  const wix = await (await fetch(BASE + '/guides/wix-popup.html')).text();
+  check('Wix guide is served', wix.includes('How to add a popup on Wix'));
   const exitIntent = await (await fetch(BASE + '/guides/exit-intent-popup.html')).text();
   check('exit-intent guide is served', /exit-intent popup/i.test(exitIntent));
   const emailSignup = await (await fetch(BASE + '/guides/email-signup-popup.html')).text();
-  check('email signup guide is served', /welcome popup/i.test(emailSignup));
+  check('email signup guide is served', /email signup popup/i.test(emailSignup));
   const comparison = await (await fetch(BASE + '/guides/free-popup-builders-without-pageview-limits.html')).text();
   check('free popup builders comparison is served', comparison.includes('14 November 2026'));
   // Content negotiation: markdown for agents, HTML by default, HTML for private pages.

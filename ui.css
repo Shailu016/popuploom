@@ -13,6 +13,9 @@
 @font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400 500; font-display: swap; src: url("/assets/fonts/geist-mono-normal-latin.684ad5b531.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/instrument-serif-italic-latin.5a51946dff.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Instrument Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/instrument-serif-normal-latin.5eb09b5ac0.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Geist Backup"; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Roboto"), local("Roboto-Regular"); size-adjust: 102.8%; ascent-override: 97.7%; descent-override: 28.7%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Backup"; font-weight: 600 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 100%; ascent-override: 100.5%; descent-override: 29.5%; line-gap-override: 0%; }
+@font-face { font-family: "Bricolage Backup"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 100%; ascent-override: 93%; descent-override: 27%; line-gap-override: 0%; }
 /* FONTS:end */
 
 :root {
@@ -59,8 +62,8 @@
   --mid: .28s var(--ease);
 
   /* ---- type ---- */
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-ui: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", "Bricolage Backup", ui-sans-serif, system-ui, sans-serif;
+  --font-ui: "Geist", "Geist Backup", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "Geist Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
 }
@@ -176,8 +179,9 @@ img { max-width: 100%; }
 @media (max-width: 860px) {
   /* Keep the links reachable instead of hiding them: the bar becomes two rows
      (logo + CTA, then one scrollable link row) so a phone still has navigation. */
-  .site-nav .inner { gap: 8px 12px; flex-wrap: wrap; height: auto; padding: 10px 0 8px; row-gap: 8px; }
-  .site-nav.scrolled .inner { height: auto; padding: 8px 0 6px; }
+  .site-nav .inner { gap: 8px 12px; flex-wrap: wrap; row-gap: 8px; }
+  /* Same size before and after scrolling, so the page never jumps. */
+  .site-nav .inner, .site-nav.scrolled .inner { height: auto; padding: 10px 26px 8px; }
   .nav-links {
     order: 3; display: flex; flex: 1 0 100%; margin: 0; gap: 2px;
     overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -188,10 +192,12 @@ img { max-width: 100%; }
 }
 @media (max-width: 560px) {
   .nav-cta .btn.ghost { display: none; }         /* keep only the primary CTA */
-  .site-nav .inner { height: 60px; }
   .logo { font-size: 16px; }
   .frame { transform: none; }                     /* no 3D tilt on small screens */
   .ftab:not(.active), .ftab-add { display: none; } /* mobile browsers show one tab */
+}
+@media (max-width: 340px) {
+  .site-nav .inner, .site-nav.scrolled .inner { padding-left: 16px; padding-right: 16px; }
 }
 
 /* ------------------------------------------------------------- buttons --- */
@@ -754,7 +760,7 @@ section { padding: 92px 0; position: relative; }
 .name-input {
   background: transparent; border: 1px solid transparent; color: var(--text);
   font-family: var(--font-ui); font-weight: 600; font-size: 15.5px; letter-spacing: -.02em;
-  padding: 8px 11px; border-radius: 9px; width: 250px; outline: none;
+  padding: 8px 11px; border-radius: 9px; width: 250px; min-width: 120px; outline: none;
   transition: border-color var(--fast), background var(--fast);
 }
 .name-input::placeholder { color: var(--muted-2); }
@@ -955,13 +961,16 @@ section { padding: 92px 0; position: relative; }
 }
 .tg-jump a:hover { border-color: var(--line-3); background: rgba(255,255,255,.05); color: var(--text); }
 .tg-jump a span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-.tg-section { margin: 52px 0 0; scroll-margin-top: 20px; }
+/* Sections on hub pages (gallery, guides) skip the home page's tall padding.
+   Leave the class off a page's last section: the ad unit can follow it. */
+.tg-section { margin: 52px 0 0; padding: 0; }
+.hub-sec { margin: 46px 0 0; padding: 0; }
 .tg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 6px; }
 .tg-head h2 { margin: 0; }
 .tg-count { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
 .tg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 22px; margin: 20px 0 8px; }
 .tg-card {
-  display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 20px;
+  display: flex; flex-direction: column; min-width: 0;
   border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); overflow: hidden;
   transition: border-color var(--mid), transform var(--mid), box-shadow var(--mid);
 }
@@ -1009,6 +1018,9 @@ section { padding: 92px 0; position: relative; }
 .tg-scratch h2 { margin-top: 0; }
 .tg-steps { padding-left: 20px; line-height: 1.7; }
 .tg-steps li { margin: 8px 0; }
+.tg-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tg-table th, .tg-table td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tg-table th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
 
 /* ======================================================================
    Content-page shell: sticky nav, hero, reading layout, footer.
@@ -1146,8 +1158,18 @@ main#main:not(.doc) { padding-top: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .doc-card, .doc-toc a { transition: none; } .doc-card:hover { transform: none; } }
 
-.doc-hero div.doc-byline { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; margin: 0 0 24px; font-size: 13.5px; color: var(--muted); }
+.doc-hero div.doc-byline { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; margin: 0 0 24px; padding: 0; font-size: 13.5px; color: var(--muted); }
 .doc-hero div.doc-byline a { color: var(--text-2); }
+
+/* template cards inside an article: two across, with the card's own spacing */
+.doc-body .tg-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.doc-body .tg-card h3 { margin: 0; }
+.doc-body .tg-blurb { margin: 8px 18px 0; }
+.doc-body .tg-actions { margin: 16px 18px 18px; }
+
+/* jump links stop below the sticky header, which has two rows on a phone */
+main.wrap h2, .doc-body h2, .doc-body h3, .doc-cat-body .tg-card { scroll-margin-top: 84px; }
+@media (max-width: 860px) { main.wrap h2, .doc-body h2, .doc-body h3, .doc-cat-body .tg-card { scroll-margin-top: 112px; } }
 
 /* template category pages: hero on top, wide card grid, readable text measure */
 .doc-cat-body { max-width: 1180px; padding-top: 44px; padding-bottom: 64px; }

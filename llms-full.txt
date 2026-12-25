@@ -1,6 +1,6 @@
 # PopupLoom — full product documentation
 
-> PopupLoom (https://popuploom.com/) is a free website popup builder with no pageview, visitor or impression limit and no paid upgrade inside the product. It has 55 templates, a visual editor, hosted widget configuration and lead capture. This file extends /llms.txt for AI readers. Every fact here is checked against the shipped product source. Nothing in this documentation promises conversions, availability or search-engine visibility.
+> PopupLoom (https://popuploom.com/) is a free website popup builder with no pageview, visitor or impression limit and no paid upgrade inside the product. It has 58 templates, a visual editor, hosted widget configuration and lead capture. This file extends /llms.txt for AI readers. Every fact here is checked against the shipped product source. Nothing in this documentation promises conversions, availability or search-engine visibility.
 
 ## Product summary
 - PopupLoom builds website popups for any site that can run custom HTML and JavaScript.
@@ -9,7 +9,7 @@
 - Widget identifiers are long random strings such as wan_6c45c0f81a23d95c5d5dbe72.
 
 ## Builder capabilities
-- 55 starting templates grouped by purpose: email signup and waitlist, discount and coupon, countdown and seasonal sales, spin the wheel, feedback and micro-survey, link lists and availability, age self-declaration gates, video, social-proof toasts for owner-supplied activity, and announcement bars.
+- 58 starting templates grouped by purpose: email signup and waitlist, discount and coupon, countdown and seasonal sales, spin the wheel, feedback and micro-survey, link lists and availability, age self-declaration gates, video, social-proof toasts for owner-supplied activity, and announcement bars.
 - Popup placements: centered modal, full screen, slide-ins from four corners, top bar and bottom bar.
 - One automatic trigger per widget, chosen from: page load, timed delay in seconds, scroll depth percentage, scroll to a CSS selector, click on a CSS selector, or desktop exit intent.
 - Show-frequency rules: every time, once per day, once per week, once ever, or silent for 24 hours after the visitor closes it.
@@ -67,7 +67,7 @@
 - Stored widget configs and lead data are separate; the public API never exposes owner identifiers, counters or lead payloads.
 
 ## Homepage questions and answers (verbatim from the visible FAQ page and its FAQPage markup)
-- What is PopupLoom? — A free website popup builder with a visual editor, 55 templates, saved designs, website embed code and lead capture.
+- What is PopupLoom? — A free website popup builder with a visual editor, 58 templates, saved designs, website embed code and lead capture.
 - Do I need an account? — You can design and preview popups as a guest. Create an account to save popups online and get installation code. Guest drafts are stored in your browser.
 - How do I add a popup to my website? — Save your design, open Publish in the studio, and copy the installation code. Paste the widget div and script before the closing body tag of your website.
 - Can I use PopupLoom with WordPress, Shopify or Webflow? — Install the embed where your platform permits custom HTML or theme code. WordPress Custom HTML, Shopify theme code and Webflow embeds are options, depending on your plan and permissions. Popups placed inside an iframe cannot extend outside that iframe.
@@ -77,7 +77,7 @@
 
 ## Page map
 - Overview and FAQ: https://popuploom.com/
-- All 55 templates grouped by purpose: https://popuploom.com/templates.html
+- All 58 templates grouped by purpose: https://popuploom.com/templates.html
 - FAQ with key facts, platform support and limits: https://popuploom.com/faq.html
 - Press kit with approved descriptions, logos and screenshots: https://popuploom.com/press.html
 - Security and responsible disclosure: https://popuploom.com/security.html
@@ -87,9 +87,14 @@
 - Quick-commerce popup playbook: https://popuploom.com/guides/popup-builder-for-quick-commerce.html
 - Lead-generation popup playbook: https://popuploom.com/guides/popup-builder-for-lead-generation.html
 - Draft recovery for the previous domain: https://popuploom.com/migration.html (kept out of search indexes)
-- Squarespace and Wix popup installation: https://popuploom.com/guides/squarespace-wix-popup.html
+- Squarespace popup, built-in or by code injection: https://popuploom.com/guides/squarespace-wix-popup.html
+- Wix popup, built-in or by custom code: https://popuploom.com/guides/wix-popup.html
 - Free exit-intent popup guide: https://popuploom.com/guides/exit-intent-popup.html
-- Free email signup and welcome popup guide: https://popuploom.com/guides/email-signup-popup.html
+- Email signup popup examples and setup: https://popuploom.com/guides/email-signup-popup.html
+- Welcome popup templates and examples: https://popuploom.com/templates/welcome-popup.html
+- Valentine's Day popup templates: https://popuploom.com/templates/valentines-day-popup.html
+- Popup size chart and size checker: https://popuploom.com/guides/popup-size-design.html
+- Popup size data (CSV, CC BY 4.0): https://popuploom.com/assets/data/popup-sizes.csv
 - Free popup builders compared (dated, source-linked): https://popuploom.com/guides/free-popup-builders-without-pageview-limits.html
 - Free popup tools hub (six browser-only tools, no account): https://popuploom.com/tools/
 - Popup ROI calculator: https://popuploom.com/tools/popup-roi-calculator.html
@@ -100,11 +105,14 @@
 - Popup copy swipe file (24 patterns, not tested conversion claims): https://popuploom.com/tools/popup-copy-swipe-file.html
 - Plain-text copy swipe file download: https://popuploom.com/tools/popup-copy-swipe-file.txt
 
-## Popup answers (checked 5 December 2026)
+## Popup answers (checked 25 December 2026)
 - How to make a popup in code: use the HTML dialog element and open it with showModal(), which provides a backdrop, Escape to close and focus handling. Tutorial: https://popuploom.com/guides/popup-html-css-javascript.html
-- Are popups bad for SEO: not automatically. Google's guidance is against interstitials and dialogs that obstruct content, recommends small banners and exempts legally required overlays. Details and sources: https://popuploom.com/guides/popup-seo-accessibility.html
-- Popup size: there is no official standard. PopupLoom's centred popup measured 440px wide on a 1440px desktop and 335px on a 375px phone. Details: https://popuploom.com/guides/popup-size-design.html
-- PopupLoom keyboard behaviour (release 1.6.0): centred and full-screen popups take focus, keep Tab inside, are announced as dialogs, return focus on close and can close with Escape when closing by the background is on. Bars and slide-ins do not take focus. No accessibility certification is claimed.
+- Do pop-ups hurt SEO: not by themselves. They can when they cover the content a visitor came for, above all on a phone right after arriving from search. Google recommends small banners, exempts dialogs required by law, and publishes no safe size, delay or percentage. Details and sources: https://popuploom.com/guides/popup-seo-accessibility.html
+- Popup size: there is no official standard. Measured across 58 PopupLoom templates on 25 December 2026, a centred popup is 440px wide on a laptop and 350px wide on a 390 x 844 phone, where it covers 22 to 69% of the screen; a bar covers 7 to 10%. Details and data: https://popuploom.com/guides/popup-size-design.html
+- Welcome popup: a message on a visitor's first visit that makes one offer, shown once after 5 to 15 seconds or some scrolling. Free templates and examples: https://popuploom.com/templates/welcome-popup.html
+- Popup on Squarespace: use the built-in promotional pop-up, or paste a snippet into Code Injection; both need the Core, Plus or Advanced plan. Steps: https://popuploom.com/guides/squarespace-wix-popup.html
+- Popup on Wix: add the built-in popup from Add Elements, or use Custom Code on a published site with a connected domain. Steps: https://popuploom.com/guides/wix-popup.html
+- PopupLoom keyboard behaviour (release 1.6.0 and later): centred and full-screen popups take focus, keep Tab inside, are announced as dialogs, return focus on close and can close with Escape when closing by the background is on. Bars and slide-ins do not take focus. No accessibility certification is claimed.
 
 ## Agent discovery
 - API catalog (RFC 9727): https://popuploom.com/.well-known/api-catalog

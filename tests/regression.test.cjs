@@ -41,7 +41,7 @@ test('private files stay private including encoded separators and extensions',as
   const r=await api(url);assert.ok(r.status===404||r.headers.get('content-type').includes('text/html'),url);
   assert.ok(!String(r.data).includes('SQLite format 3')&&!String(r.data).includes('JWT_SECRET=')&&!String(r.data).includes('const JWT_SECRET'),url);
  }
- for(const url of ['/','/templates.html','/templates/email-signup.html','/templates/discount.html','/templates/exit-intent.html','/templates/announcements.html','/templates/engagement.html','/templates/social-proof.html','/templates/age-gates.html','/templates/gamified.html','/templates/seasonal.html','/templates/video.html','/templates/exit-intent-popup.html','/templates/discount-popup.html','/templates/email-signup-popup.html','/templates/spin-to-win-popup.html','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/wordpress-popup-without-plugin.html','/faq.html','/press.html','/security.html','/guides/','/guides/index.html','/tools/','/tools/index.html','/guides/install-popups.html','/guides/wordpress-popup.html','/guides/shopify-popup.html','/guides/webflow-popup.html','/guides/squarespace-wix-popup.html','/guides/exit-intent-popup.html','/guides/email-signup-popup.html','/guides/free-popup-builders-without-pageview-limits.html','/guides/collect-and-export-leads.html','/guides/popup-not-showing.html','/guides/popup-builder-for-ecommerce.html','/guides/popup-builder-for-quick-commerce.html','/guides/popup-builder-for-lead-generation.html','/tools/popup-roi-calculator.html','/tools/popup-copy-swipe-file.html','/tools/exit-intent-code-generator.html','/tools/popup-copy-generator.html','/tools/roi-calculator.js','/tools/copy-swipe.js','/tools/popup-copy-swipe-file.txt','/migration.html','/studio.html','/profile.html','/demo.html','/reset-password.html','/verify-email.html','/verify-email.js','/about.html','/contact.html','/terms.html','/.well-known/security.txt','/security.txt','/app.js','/lead-csv.js','/studio.js','/reset-password.js','/popuploom.js','/embed/1.1.0/popuploom.js','/embed/1.1.0/SHA256SUMS','/ui.css','/robots.txt','/sitemap.xml','/llms.txt','/llms-full.txt','/ccf2a9f45165c635253d22748df4a573.txt','/assets/winter-gift.jpg','/assets/favicon.svg','/assets/og-popuploom.png'])assert.equal((await api(url)).status,200,url);
+ for(const url of ['/','/templates.html','/templates/email-signup.html','/templates/discount.html','/templates/exit-intent.html','/templates/announcements.html','/templates/engagement.html','/templates/social-proof.html','/templates/age-gates.html','/templates/gamified.html','/templates/seasonal.html','/templates/video.html','/templates/exit-intent-popup.html','/templates/discount-popup.html','/templates/email-signup-popup.html','/templates/spin-to-win-popup.html','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/wordpress-popup-without-plugin.html','/faq.html','/press.html','/security.html','/guides/','/guides/index.html','/tools/','/tools/index.html','/guides/install-popups.html','/guides/wordpress-popup.html','/guides/shopify-popup.html','/guides/webflow-popup.html','/guides/squarespace-wix-popup.html','/guides/exit-intent-popup.html','/guides/email-signup-popup.html','/guides/free-popup-builders-without-pageview-limits.html','/guides/collect-and-export-leads.html','/guides/popup-not-showing.html','/guides/popup-builder-for-ecommerce.html','/guides/popup-builder-for-quick-commerce.html','/guides/popup-builder-for-lead-generation.html','/tools/popup-roi-calculator.html','/tools/popup-copy-swipe-file.html','/tools/exit-intent-code-generator.html','/tools/popup-copy-generator.html','/tools/roi-calculator.js','/tools/copy-swipe.js','/tools/popup-copy-swipe-file.txt','/migration.html','/studio.html','/profile.html','/demo.html','/reset-password.html','/verify-email.html','/verify-email.js','/about.html','/contact.html','/terms.html','/.well-known/security.txt','/security.txt','/app.js','/lead-csv.js','/studio.js','/reset-password.js','/popuploom.js','/embed/1.1.0/popuploom.js','/embed/1.1.0/SHA256SUMS','/ui.css','/robots.txt','/sitemap.xml','/llms.txt','/llms-full.txt','/ccf2a9f45165c635253d22748df4a573.txt','/assets/winter-gift.jpg','/assets/favicon.svg','/assets/og-popuploom.png','/guides/wix-popup.html','/templates/welcome-popup.html','/templates/valentines-day-popup.html','/tools/popup-size-checker.js','/assets/data/popup-sizes.csv','/assets/guides/popup-size-chart.jpg'])assert.equal((await api(url)).status,200,url);
 });
 test('public pages are crawl-cacheable and the guides hub has one canonical URL',async()=>{
  for(const url of ['/','/privacy.html','/sitemap.xml','/robots.txt','/tools/popup-roi-calculator.html','/tools/popup-copy-swipe-file.html']){
@@ -500,7 +500,12 @@ test('Express redirects match the shared policy and leave API/runtime requests a
 test('identity, metadata and crawler files agree on the apex origin',async()=>{
  const pages={
   '/':['Free Popup Builder With No Pageview Limits | PopupLoom','https://popuploom.com/'],
-  '/templates.html':['Free Website Popup Templates | PopupLoom','https://popuploom.com/templates.html'],
+  '/templates.html':['Popup Templates: 58 Free Website Popup Designs | PopupLoom','https://popuploom.com/templates.html'],
+  '/templates/welcome-popup.html':['Welcome Popup: 8 Free Templates and Examples | PopupLoom','https://popuploom.com/templates/welcome-popup.html'],
+  '/templates/valentines-day-popup.html':["Free Valentine's Day Popup Templates and Copy | PopupLoom",'https://popuploom.com/templates/valentines-day-popup.html'],
+  '/guides/email-signup-popup.html':['Email Signup Popup: Examples, Copy and Free Setup | PopupLoom','https://popuploom.com/guides/email-signup-popup.html'],
+  '/guides/squarespace-wix-popup.html':['Squarespace Popup: How to Add One, Step by Step | PopupLoom','https://popuploom.com/guides/squarespace-wix-popup.html'],
+  '/guides/wix-popup.html':['Wix Popup: How to Add One, Step by Step | PopupLoom','https://popuploom.com/guides/wix-popup.html'],
   '/faq.html':['PopupLoom FAQ: Free Popup Builder Questions | PopupLoom','https://popuploom.com/faq.html'],
   '/press.html':['PopupLoom Press Kit and Brand Facts | PopupLoom','https://popuploom.com/press.html'],
   '/security.html':['Security and Responsible Disclosure | PopupLoom','https://popuploom.com/security.html'],
@@ -539,18 +544,18 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
   '/templates/shipping-notice-popup.html':['Free Shipping Notice Popup Template (Top Bar) | PopupLoom','https://popuploom.com/templates/shipping-notice-popup.html'],
   '/privacy.html':['Privacy and data handling | PopupLoom','https://popuploom.com/privacy.html'],
  '/guides/popup-html-css-javascript.html':['HTML Popup: Copy-Paste HTML, CSS and JavaScript | PopupLoom','https://popuploom.com/guides/popup-html-css-javascript.html'],
- '/guides/popup-seo-accessibility.html':['Are Popups Bad for SEO? Safe Popup Rules | PopupLoom','https://popuploom.com/guides/popup-seo-accessibility.html'],
- '/guides/popup-size-design.html':['Website Popup Size: Desktop and Phone Dimensions | PopupLoom','https://popuploom.com/guides/popup-size-design.html']
+ '/guides/popup-seo-accessibility.html':["Do Pop-Ups Hurt SEO? Google's Rules Explained | PopupLoom",'https://popuploom.com/guides/popup-seo-accessibility.html'],
+ '/guides/popup-size-design.html':['Website Popup Size: Desktop and Mobile Dimensions | PopupLoom','https://popuploom.com/guides/popup-size-design.html']
  };
  for(const [url,[title,canonical]] of Object.entries(pages)){
   const html=(await api(url)).data;
   assert.ok(html.includes('<title>'+title+'</title>'),url);
   assert.ok(html.includes('rel="canonical" href="'+canonical+'"'),url);
   assert.ok(html.includes('property="og:site_name" content="PopupLoom"'),url);
-  // Share images live on the apex: the brand card, or a template page's own preview.
+  // Share images live on the apex: the brand card, a template preview, or a guide's own picture.
   const ogImage=(html.match(/<meta property="og:image" content="([^"]+)"/)||[])[1]||'';
-  assert.ok(ogImage==='https://popuploom.com/assets/og-popuploom.png'||/^https:\/\/popuploom\.com\/assets\/templates\/[A-Za-z0-9_-]+\.jpg$/.test(ogImage),url+' og:image '+ogImage);
-  if(ogImage.includes('/assets/templates/'))assert.ok(fs.existsSync(path.join(root,ogImage.replace('https://popuploom.com/',''))),url+' og:image file missing');
+  assert.ok(/^https:\/\/popuploom\.com\/assets\/(?:og-popuploom\.png|templates\/[A-Za-z0-9_-]+\.jpg|guides\/[a-z-]+\.(?:jpg|png))$/.test(ogImage),url+' og:image '+ogImage);
+  assert.ok(fs.existsSync(path.join(root,ogImage.replace('https://popuploom.com/',''))),url+' og:image file missing');
   assert.ok(!html.includes('content="noindex'),url);
   if(url==='/')assert.ok(html.includes('Popup<span><i>Loom</i></span>'),url);
   for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){const data=JSON.parse(match[1]);assert.ok(JSON.stringify(data).includes('popuploom.com'),url);}
@@ -564,7 +569,7 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok(robots.includes('Sitemap: https://popuploom.com/sitemap.xml'));
  const sitemap=(await api('/sitemap.xml')).data;
  assert.ok(!sitemap.includes('studio.html')&&!sitemap.includes('migration.html'));
- for(const u of ['/faq.html','/press.html','/security.html','/guides/popup-builder-for-ecommerce.html','/guides/popup-builder-for-quick-commerce.html','/guides/popup-builder-for-lead-generation.html','/guides/squarespace-wix-popup.html','/guides/exit-intent-popup.html','/guides/email-signup-popup.html','/guides/free-popup-builders-without-pageview-limits.html'])assert.ok(sitemap.includes('https://popuploom.com'+u),u);
+ for(const u of ['/faq.html','/press.html','/security.html','/guides/popup-builder-for-ecommerce.html','/guides/popup-builder-for-quick-commerce.html','/guides/popup-builder-for-lead-generation.html','/guides/squarespace-wix-popup.html','/guides/exit-intent-popup.html','/guides/email-signup-popup.html','/guides/free-popup-builders-without-pageview-limits.html','/guides/wix-popup.html','/templates/welcome-popup.html','/templates/valentines-day-popup.html'])assert.ok(sitemap.includes('https://popuploom.com'+u),u);
  for(const u of ['/templates/email-signup.html','/templates/discount.html','/templates/exit-intent.html','/templates/announcements.html','/templates/engagement.html','/templates/social-proof.html','/templates/age-gates.html','/templates/gamified.html','/templates/seasonal.html','/templates/video.html'])assert.ok(sitemap.includes('https://popuploom.com'+u),u);
  for(const u of ['/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/wordpress-popup-without-plugin.html','/templates/exit-intent-popup.html','/templates/discount-popup.html','/templates/email-signup-popup.html','/templates/spin-to-win-popup.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html','/tools/','/tools/popup-roi-calculator.html','/tools/popup-copy-swipe-file.html'])assert.ok(sitemap.includes('https://popuploom.com'+u),u);
  const gallery=(await api('/templates.html')).data;
@@ -578,7 +583,7 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok(best.includes('nine checks')&&best.includes('Metered unit'),'checklist page keeps its nine checks');
  // The comparison cluster is deliberately vendor-neutral. Guard the whole set.
  const named=['OptinMonster','OptiMonk','Poptin','Popupsmart','Popup Maker'];
- for(const p of ['/guides/popup-html-css-javascript.html','/guides/popup-seo-accessibility.html','/guides/popup-size-design.html','/','/guides/','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/free-popup-builders-without-pageview-limits.html','/tools/popup-roi-calculator.html','/templates.html','/guides/wordpress-popup-without-plugin.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html']){
+ for(const p of ['/guides/popup-html-css-javascript.html','/guides/popup-seo-accessibility.html','/guides/popup-size-design.html','/guides/email-signup-popup.html','/guides/squarespace-wix-popup.html','/guides/wix-popup.html','/templates/welcome-popup.html','/templates/valentines-day-popup.html','/','/guides/','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/free-popup-builders-without-pageview-limits.html','/tools/popup-roi-calculator.html','/templates.html','/guides/wordpress-popup-without-plugin.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html']){
   const html=String((await api(p)).data);
   for(const n of named) assert.ok(!html.includes(n),p+' must not name '+n);
  }
@@ -592,7 +597,7 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok(llms.includes('/tools/popup-roi-calculator.html')&&llms.includes('/tools/popup-copy-swipe-file.html'),'llms links the tools');
  assert.ok(llms.includes('[Free popup tools](https://popuploom.com/tools/)'),'llms links the tools hub');
  const llmsFull=(await api('/llms-full.txt')).data;
- assert.ok(llmsFull.startsWith('# PopupLoom')&&llmsFull.includes('55 templates')&&llmsFull.includes('data-popuploom')&&!llmsFull.includes('<!doctype'));
+ assert.ok(llmsFull.startsWith('# PopupLoom')&&llmsFull.includes('58 templates')&&llmsFull.includes('data-popuploom')&&!llmsFull.includes('<!doctype'));
  assert.ok(llmsFull.includes('/tools/popup-roi-calculator.html')&&llmsFull.includes('/tools/popup-copy-swipe-file.txt'),'llms-full links the tools and the download');
  assert.ok(llmsFull.includes('https://popuploom.com/tools/'),'llms-full links the tools hub');
  for(const url of ['/tools/popup-roi-calculator.html','/tools/popup-copy-swipe-file.html']){
@@ -823,11 +828,94 @@ test('advertising config fails closed and injects only on public content pages',
  }
 });
 
+test('published popup sizes match the measured data file',async()=>{
+ const sizes=require('../scripts/lib/popup-sizes.cjs');
+ const ids=require('../scripts/lib/catalog.cjs').loadCatalog().templates.map(t=>t.id);
+ const rows=sizes.readRows();
+ assert.equal(rows.length,ids.length*sizes.SCREENS.length,'run scripts/measure-popup-sizes.cjs after changing app.js templates');
+ assert.deepEqual([...new Set(rows.map(r=>r.template_id))].sort(),[...ids].sort());
+ const page=async p=>String((await api(p)).data);
+ const cells=(html,label)=>{const row=(html.match(/<tr>[\s\S]*?<\/tr>/g)||[]).find(r=>r.replace(/<[^>]+>/g,' ').trim().startsWith(label));assert.ok(row,label);return [...row.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(m=>m[1].replace(/<[^>]+>/g,''));};
+ const summary=sizes.summarise(),on=(layout,screen)=>summary.find(s=>s.layout===layout&&s.screen===screen);
+ const guide=await page('/guides/popup-size-design.html'),gallery=await page('/templates.html'),seo=await page('/guides/popup-seo-accessibility.html');
+ for(const layout of sizes.LAYOUTS){
+  const laptop=on(layout,'1366x768'),phone=on(layout,'390x844'),row=cells(guide,layout);
+  for(const [cell,size] of [[row[1],laptop],[row[2],phone]]){assert.ok(cell.includes(size.height+' tall'),layout+': '+cell);if(layout!=='Bar')assert.ok(cell.startsWith(size.width+' wide'),layout+': '+cell);}
+  assert.equal(row[3],laptop.covered,layout);assert.equal(row[4],phone.covered,layout);
+  const listed=cells(gallery,layout);assert.equal(listed[1],String(laptop.count),layout);assert.ok(listed[2].includes(laptop.height+' tall'),layout+': '+listed[2]);
+ }
+ const phoneRows=rows.filter(r=>r.screen_width==='390'),centred=phoneRows.filter(r=>r.layout==='Centred popup'),over=centred.filter(r=>+r.screen_covered_percent>50).length;
+ assert.ok(guide.includes(over+' of the '+centred.length+' centred popups covered more than half'),'more-than-half count');
+ for(const [label,layout] of [['Top or bottom bar','Bar'],['Corner popup','Corner popup'],['Centred popup after','Centred popup'],['Centred popup with an image','Image beside text']])assert.ok(cells(seo,label)[1].startsWith(on(layout,'390x844').covered),label);
+ const welcome=await page('/templates/welcome-popup.html');
+ for(const m of welcome.matchAll(/<tr><td>[^<]*<\/td><td><a href="\/studio\.html\?tpl=(\w+)">[\s\S]*?<td>(\d+)%<\/td><\/tr>/g))assert.equal(+m[2],Math.round(+phoneRows.find(r=>r.template_id===m[1]).screen_covered_percent),m[1]);
+ assert.ok(guide.includes('href="/assets/data/popup-sizes.csv"')&&guide.includes('src="/tools/popup-size-checker.js"'));
+});
+test('popup size checker reports fit, coverage and space',()=>{
+ const el=v=>({value:v,style:{},textContent:'',addEventListener(type,fn){this[type]=fn;}});
+ const els={'ps-form':el(),'ps-w':el('440'),'ps-h':el('520'),'ps-screen':el('390x844'),'ps-stage':el(),'ps-box':el(),'ps-verdict':el(),'ps-cover':el(),'ps-space':el(),'ps-css':el()};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'tools/popup-size-checker.js'),'utf8'),{document:{getElementById:id=>els[id]||null}});
+ const check=(w,h,screen)=>{Object.assign(els['ps-w'],{value:String(w)});els['ps-h'].value=String(h);els['ps-screen'].value=screen;els['ps-form'].input();return [els['ps-verdict'].textContent,els['ps-cover'].textContent,els['ps-space'].textContent];};
+ assert.match(els['ps-verdict'].textContent,/^Too wide\. The popup is 50px wider/);
+ assert.deepEqual(check(350,400,'390x844'),['It fits this screen.','43% of the screen','20px on each side']);
+ assert.match(check(320,700,'360x640')[0],/^Too tall\. The popup is 60px taller/);
+ assert.deepEqual(check(390,58,'390x844').slice(0,2),['It fits this screen.','6.9% of the screen']);
+ assert.match(check(5000,400,'390x844')[0],/^Too wide\. The popup is 4610px wider/);
+ assert.deepEqual(check(440,640,'1920x1080'),['It fits this screen.','14% of the screen','740px on each side']);
+ assert.ok(els['ps-css'].textContent.includes('width: min(440px, 92vw)'));
+ for(const [w,h] of [['',400],['abc',400],[440,-5],[440,0]])assert.deepEqual(check(w,h,'390x844'),['Enter a width and a height in pixels.','-','-'],w+' x '+h);
+});
+test('every guide has a real picture for link previews and Article data',()=>{
+ const guides=fs.readdirSync(path.join(root,'guides')).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>'guides/'+f);
+ for(const file of [...guides,'developers.html']){
+  const html=fs.readFileSync(path.join(root,file),'utf8');
+  const og=(html.match(/<meta property="og:image" content="https:\/\/popuploom\.com\/([^"]+)"/)||[])[1];
+  assert.ok(og&&og!=='assets/og-popuploom.png'&&fs.existsSync(path.join(root,og)),file+' '+og);
+  const data=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const d=JSON.parse(m[1]);return d['@graph']||[d];});
+  const article=data.find(n=>/Article$/.test(n['@type']));
+  assert.equal(article.image.url,'https://popuploom.com/'+og,file);
+ }
+});
+
+test('structured data matches what the page shows',()=>{
+ const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+ const named={amp:'&',lt:'<',gt:'>',quot:'"',nbsp:' ',times:'\u00d7',rsquo:"'",lsquo:"'",ldquo:'"',rdquo:'"',hellip:'\u2026',ndash:'\u2013',mdash:'\u2014',middot:'\u00b7',rarr:'\u2192',euro:'\u20ac',copy:'\u00a9'};
+ const decode=x=>x.replace(/&(?:#x([0-9a-f]+)|#(\d+)|(\w+));/gi,(m,hex,code,name)=>hex||code?String.fromCodePoint(parseInt(hex||code,hex?16:10)):named[name]===undefined?m:named[name]);
+ const inline=/<\/?(?:a|strong|em|b|i|code|span|abbr|kbd|mark|small|sup|sub|wbr)\b[^>]*>/g;
+ const plain=h=>decode(h.replace(/<(script|style)[\s\S]*?<\/\1>/g,' ').replace(inline,'').replace(/<[^>]+>/g,' ')).replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').trim();
+ let answers=0,dated=0;
+ for(const [,url,lastmod] of sitemap.matchAll(/<loc>https:\/\/popuploom\.com(\/[^<]*)<\/loc><lastmod>([^<]+)</g)){
+  const file=url.endsWith('/')?url.slice(1)+'index.html':url.slice(1);
+  const html=fs.readFileSync(path.join(root,file),'utf8'),text=plain(html);
+  const nodes=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const d=JSON.parse(m[1]);return d['@graph']||[d];});
+  for(const n of nodes){
+   if(n['@type']==='FAQPage')for(const q of n.mainEntity){answers++;assert.ok(text.includes(plain(q.name)),url+' question is not on the page: '+q.name);assert.ok(text.includes(plain(q.acceptedAnswer.text)),url+' answer is not on the page: '+q.name);}
+   if(/Article$/.test(n['@type'])){
+    for(const key of ['headline','datePublished','dateModified','author','image'])assert.ok(n[key],url+' '+n['@type']+' has no '+key);
+    assert.equal(n.dateModified.slice(0,10),lastmod,url+' sitemap date');
+   }
+  }
+  const shown=text.match(/Last updated (\d+) (\w+) (20\d\d)/);
+  if(shown){dated++;assert.equal(new Date(shown[1]+' '+shown[2]+' '+shown[3]+' UTC').toISOString().slice(0,10),lastmod,url+' visible date');}
+ }
+ assert.ok(answers>250&&dated>50,'checked '+answers+' answers and '+dated+' dates');
+});
+test('template counts in the copy match the catalog',()=>{
+ const count=require('../scripts/lib/catalog.cjs').loadCatalog().templates.length;
+ const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'],ones=['','one','two','three','four','five','six','seven','eight','nine'];
+ const words=tens[Math.floor(count/10)]+(count%10?'-'+ones[count%10]:'');
+ assert.ok(fs.readFileSync(path.join(root,'index.html'),'utf8').includes(words+' original builds'),'home page says '+words);
+ for(const dir of ['','guides','templates','tools'])for(const f of fs.readdirSync(path.join(root,dir)).filter(f=>f.endsWith('.html'))){
+  const html=fs.readFileSync(path.join(root,dir,f),'utf8');
+  for(const m of html.matchAll(/(?:Browse|All|builder with) (\d+) (?:editable |free )?templates/g))assert.equal(+m[1],count,dir+'/'+f+': '+m[0]);
+ }
+});
+
 test('advertising allowlist covers public content and excludes private surfaces',async()=>{
  const {isAdPage,AD_PAGES}=require('../shared/ad-pages');
  assert.ok(AD_PAGES.size>=15);
  for(const p of ['/','/index.html','/templates.html','/faq.html','/press.html','/security.html','/about.html','/guides/index.html','/guides/install-popups.html','/guides/wordpress-popup.html','/guides/shopify-popup.html','/guides/webflow-popup.html','/guides/squarespace-wix-popup.html','/guides/exit-intent-popup.html','/guides/email-signup-popup.html','/guides/free-popup-builders-without-pageview-limits.html','/guides/collect-and-export-leads.html','/guides/popup-not-showing.html','/guides/popup-builder-for-ecommerce.html','/guides/popup-builder-for-quick-commerce.html','/guides/popup-builder-for-lead-generation.html','/guides/wordpress-popup-without-plugin.html','/guides/nextjs-popup.html','/guides/react-popup.html','/guides/astro-popup.html','/guides/google-tag-manager-popup.html','/guides/static-html-popup.html','/guides/bigcommerce-popup.html','/guides/framer-popup.html','/guides/carrd-popup.html','/best-free-popup-builder.html','/free-popup-builder-no-limits.html'])assert.ok(isAdPage(p),p);
- for(const p of ['/studio.html','/profile.html','/leads.html','/my-popups.html','/reset-password.html','/migration.html','/popuploom.js','/api/widgets/x/submit','/demo.html','/contact.html','/terms.html','/privacy.html','/templates/email-signup.html','/templates/discount.html','/templates/exit-intent.html','/templates/exit-intent-popup.html','/templates/discount-popup.html','/templates/email-signup-popup.html','/templates/spin-to-win-popup.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html','/tools/','/tools/popup-roi-calculator.html','/tools/popup-copy-swipe-file.html'])assert.ok(!isAdPage(p),p);
+ for(const p of ['/studio.html','/profile.html','/leads.html','/my-popups.html','/reset-password.html','/migration.html','/popuploom.js','/api/widgets/x/submit','/demo.html','/contact.html','/terms.html','/privacy.html','/templates/email-signup.html','/templates/discount.html','/templates/exit-intent.html','/templates/exit-intent-popup.html','/templates/discount-popup.html','/templates/email-signup-popup.html','/templates/spin-to-win-popup.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html','/tools/','/tools/popup-roi-calculator.html','/tools/popup-copy-swipe-file.html','/guides/wix-popup.html','/templates/welcome-popup.html','/templates/valentines-day-popup.html','/guides/popup-size-design.html','/guides/popup-seo-accessibility.html'])assert.ok(!isAdPage(p),p);
  const runtime=require('node:fs').readFileSync(require('node:path').join(root,'popuploom.js'),'utf8');
  assert.ok(!/adsbygoogle|googlesyndication|doubleclick|fundingchoicesmessages/i.test(runtime),'customer runtime has no ad code');
  const adsTxt=await api('/ads.txt');assert.equal(adsTxt.status,404,'ads.txt is absent until a real publisher id is configured');

@@ -14,12 +14,13 @@ const fs = require("fs");
 const path = require("path");
 const { loadCatalog } = require("./lib/catalog.cjs");
 const media = require("./lib/template-media.cjs");
+const sizes = require("./lib/popup-sizes.cjs");
 const root = path.join(__dirname, "..");
 
 const CATEGORY_OF = {
   drop48: "discount", chalkhat: "discount", sneakerDrop: "discount",
   nightTune: "discount", lowStock: "discount", bundleBuild: "discount",
-  comebackCode: "discount",
+  comebackCode: "discount", welcomeBar: "discount",
   exitOnly: "email", waitlist: "email", glowRitual: "email", cafeClub: "email",
   leadShelf: "email", smsPass: "email", webinarSeat: "email", firstCode: "email",
   backStock: "email", priceWatch: "email",
@@ -32,7 +33,7 @@ const CATEGORY_OF = {
   tapMeter: "engage", microYes: "engage", cornerPeek: "engage", transit: "engage",
   loyaltyCard: "engage", referFriend: "engage", reviewAsk: "engage",
   birthdayClub: "engage",
-  valentine: "seasonal", halloween: "seasonal", thanksgiving: "seasonal", summerSale: "seasonal", backToSchool: "seasonal",
+  valentine: "seasonal", valentineCountdown: "seasonal", valentineGuide: "seasonal", halloween: "seasonal", thanksgiving: "seasonal", summerSale: "seasonal", backToSchool: "seasonal",
   welcomeHero: "email", guideSplit: "email", eventSplit: "email",
   player: "video",
   fullscreenExit: "exit", cartRescue: "exit", cancelSave: "exit"
@@ -44,6 +45,7 @@ const CATEGORIES = {
     updated: "11 December 2026",
     compare: true,
     label: "Email signup",
+    listName: "email signup popup",
     title: "Email Popup Examples: Free Signup Templates | PopupLoom",
     h1: "Email popup examples: free signup templates",
     description: "13 free email signup, lead magnet and waitlist popup templates. Collect emails, offer a lead magnet or open a waitlist, then install with two lines of code.",
@@ -79,12 +81,14 @@ const CATEGORIES = {
   },
   discount: {
     slug: "discount",
+    updated: "25 December 2026",
     label: "Discounts",
+    listName: "discount popup",
     title: "Free Discount and Offer Popup Templates | PopupLoom",
     h1: "Free discount and offer popup templates",
-    description: "7 free discount, countdown and bundle popup templates for product drops and first-order offers. Customize the copy and install on any site.",
+    description: "8 free discount, countdown, welcome bar and bundle popup templates for product drops and first-order offers. Customize the copy and install on any site.",
     intro: [
-      "A discount popup is only as good as the offer behind it. These seven templates cover first-order codes, time-boxed drops, bundle builders and low-stock notices. They are layouts: the code, deadline, stock level and terms must be real and honored by the site owner.",
+      "A discount popup is only as good as the offer behind it. These eight templates cover first-order codes, a slim welcome bar, time-boxed drops, bundle builders and low-stock notices. They are layouts: the code, deadline, stock level and terms must be real and honored by the site owner.",
       "Several templates include countdown layouts. A countdown is a display element, not an automatic deadline. Set a real end date and do not reset it to manufacture urgency."
     ],
     who: [
@@ -107,6 +111,7 @@ const CATEGORIES = {
       ["Can I show a low-stock message?", "Only if the stock number is accurate. The template includes a message you must verify and update; it does not read inventory."]
     ],
     guides: [
+      ["/templates/welcome-popup.html", "Welcome popup templates"],
       ["/guides/popup-builder-for-ecommerce.html", "Popup builder for ecommerce"],
       ["/guides/popup-builder-for-quick-commerce.html", "Popup builder for quick commerce"],
       ["/guides/shopify-popup.html", "Shopify popup guide"]
@@ -116,6 +121,7 @@ const CATEGORIES = {
     slug: "exit-intent",
     updated: "6 December 2026",
     label: "Exit intent",
+    listName: "exit-intent popup",
     title: "Free Exit-Intent Popup Templates | PopupLoom",
     h1: "Free exit-intent popup templates",
     description: "3 free exit-intent popup templates for cart rescue, last-chance offers and cancellation saves. Desktop only, with honest setup notes.",
@@ -152,6 +158,7 @@ const CATEGORIES = {
   announce: {
     slug: "announcements",
     label: "Announcements",
+    listName: "announcement bar and popup",
     title: "Free Announcement Bar and Popup Templates | PopupLoom",
     h1: "Free announcement bar and popup templates",
     description: "6 free announcement bar, shipping notice, launch and event popup templates. Share news without a plugin.",
@@ -190,6 +197,7 @@ const CATEGORIES = {
   engage: {
     slug: "engagement",
     label: "Engagement",
+    listName: "feedback and loyalty popup",
     title: "Free Feedback and Loyalty Popup Templates | PopupLoom",
     h1: "Free feedback and loyalty popup templates",
     description: "8 free feedback, referral, review and loyalty popup templates. Ask one small question and give visitors a reason to return.",
@@ -227,6 +235,7 @@ const CATEGORIES = {
   social: {
     slug: "social-proof",
     label: "Trust",
+    listName: "trust and social-proof popup",
     title: "Free Trust and Social-Proof Popup Templates | PopupLoom",
     h1: "Free trust and social-proof popup templates",
     description: "3 free trust, guarantee and secure-checkout popup templates. Only publish claims you can prove and honor.",
@@ -263,6 +272,7 @@ const CATEGORIES = {
   age: {
     slug: "age-gates",
     label: "Age gates",
+    listName: "age gate popup",
     title: "Free Age Gate Popup Templates | PopupLoom",
     h1: "Free age gate popup templates",
     description: "2 free age declaration and confirmation popup templates. Self-declaration only; not legal age verification.",
@@ -299,6 +309,7 @@ const CATEGORIES = {
   gamified: {
     slug: "gamified",
     label: "Gamified",
+    listName: "spin-to-win and giveaway popup",
     title: "Free Spin-to-Win and Giveaway Popup Templates | PopupLoom",
     h1: "Free spin-to-win and giveaway popup templates",
     description: "2 free gamified popup templates for spin-to-win wheels and giveaways. Set real prizes, terms and eligibility.",
@@ -335,12 +346,13 @@ const CATEGORIES = {
   seasonal: {
     slug: "seasonal",
     label: "Seasonal",
+    listName: "seasonal popup",
     title: "Free Black Friday and Holiday Popup Templates | PopupLoom",
     h1: "Free Black Friday and seasonal popup templates",
-    updated: "12 December 2026",
-    description: "10 free Black Friday, Christmas, New Year and seasonal popup templates. Customize the dates and offers for your campaign.",
+    updated: "25 December 2026",
+    description: "12 free Black Friday, Christmas, New Year, Valentine's Day and seasonal popup templates. Customize the dates and offers for your campaign.",
     intro: [
-      "Seasonal campaigns have a short window and a clear reason to act. These ten templates cover Black Friday, Cyber Monday, Christmas, New Year, a winter holiday offer, Valentine's Day, Halloween, Thanksgiving, summer and back to school. Change the dates, code and terms before publishing.",
+      "Seasonal campaigns have a short window and a clear reason to act. These twelve templates cover Black Friday, Cyber Monday, Christmas, New Year, a winter holiday offer, Valentine's Day, Halloween, Thanksgiving, summer and back to school. Change the dates, code and terms before publishing.",
       "A seasonal template is not a license to fake urgency. If the sale ends on Sunday, say Sunday and honor it. If the code is limited, state the limit."
     ],
     who: [
@@ -365,6 +377,8 @@ const CATEGORIES = {
     guides: [
       ["/templates/black-friday-popup.html", "Black Friday popup template"],
       ["/templates/christmas-new-year-popup.html", "Christmas and New Year popup templates"],
+      ["/templates/new-year-sale-popup.html", "New Year sale and Boxing Day popup templates"],
+      ["/templates/valentines-day-popup.html", "Valentine's Day popup templates"],
       ["/guides/popup-builder-for-ecommerce.html", "Popup builder for ecommerce"],
       ["/guides/shopify-popup.html", "Shopify popup guide"],
       ["/guides/wordpress-popup.html", "WordPress popup guide"]
@@ -373,6 +387,7 @@ const CATEGORIES = {
   video: {
     slug: "video",
     label: "Video",
+    listName: "video popup",
     title: "Free Video Popup Template | PopupLoom",
     h1: "Free video popup template",
     description: "A free video popup template for product demos, launches and tutorials. Embed YouTube or Vimeo and open it from a CTA.",
@@ -411,8 +426,9 @@ const CATEGORIES = {
 const ORDER = ["email", "discount", "exit", "announce", "engage", "social", "age", "gamified", "seasonal", "video"];
 // Page copy states the template count in several places; parseTemplates() fails the
 // build if the catalog size changes without this being updated.
-const TEMPLATE_COUNT = 55;
+const TEMPLATE_COUNT = 58;
 const LAST_UPDATED = "18 November 2026";
+const GALLERY_UPDATED = "25 December 2026";
 const ICONS = `<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">`;
 
 // Individual template pages published in the first wave. The category cards
@@ -429,6 +445,11 @@ const TEMPLATE_GUIDES = {
   xmasCountdown: "/templates/christmas-new-year-popup.html",
   newYear: "/templates/new-year-sale-popup.html",
   xmasglow: "/templates/christmas-new-year-popup.html",
+  valentine: "/templates/valentines-day-popup.html",
+  valentineCountdown: "/templates/valentines-day-popup.html",
+  valentineGuide: "/templates/valentines-day-popup.html",
+  welcomeHero: "/templates/welcome-popup.html",
+  welcomeBar: "/templates/welcome-popup.html",
   age21: "/templates/age-verification-popup.html",
   freeship: "/templates/free-shipping-bar.html",
   player: "/templates/video-popup.html",
@@ -754,7 +775,7 @@ ${measure}
 ${mistakes}
   </ul>
 
-  <h2>${items.length} ${esc(c.label.toLowerCase())} template${items.length === 1 ? "" : "s"}</h2>
+  <h2>${items.length} free ${esc(c.listName)} template${items.length === 1 ? "" : "s"}</h2>
   <p class="mut">Each card opens the template in the studio. Replace the sample copy, set a real offer or message, then save and copy the install code.</p>
 ${list}
 ${c.compare ? compareHTML(items) : ""}
@@ -800,6 +821,10 @@ const DEEP_DIVES = [
   ["/templates/spin-to-win-popup.html", "Spin-to-win popup template", "a gamified entry layout with the rules you have to supply."],
   ["/templates/announcement-bar.html", "Announcement bar template", "one message, one link and a dismiss control that fits a phone."],
   ["/templates/free-shipping-bar.html", "Free shipping bar template", "a static delivery threshold with the cart-reading limit stated."],
+  ["/templates/welcome-popup.html", "Welcome popup templates", "a first-visit greeting, with examples, copy and first-visit settings."],
+  ["/templates/valentines-day-popup.html", "Valentine's Day popup templates", "a countdown, a gift offer and a gift-guide signup for 14 February."],
+  ["/templates/new-year-sale-popup.html", "New Year sale popup templates", "Boxing Day and January sale layouts with dates and copy."],
+  ["/templates/christmas-new-year-popup.html", "Christmas popup templates", "a countdown and a gift offer with delivery cut-off wording."],
   ["/templates/black-friday-popup.html", "Black Friday popup template", "a countdown tied to a real end date, not a resetting timer."],
   ["/templates/age-verification-popup.html", "Age confirmation popup template", "a self-declaration gate with the compliance limits made clear."],
   ["/templates/video-popup.html", "Video popup template", "a click-opened player with autoplay, consent and caption notes."],
@@ -826,11 +851,30 @@ const HOW_TO = [
   ["Install and measure", "Save the popup, paste the two-line install code before the closing body tag, then read views and leads in your inbox."]
 ];
 
+/* One row per popup shape, with sizes from scripts/measure-popup-sizes.cjs. */
+const FORMAT_USES = {
+  "Centred popup": "One clear offer or a short signup form",
+  "Image beside text": "Guides, events and offers that need a picture",
+  "Corner popup": "Signups and prompts that leave the page readable",
+  "Bar": "One line of news, a code or a shipping notice",
+  "Full screen": "A last message to desktop visitors who are leaving"
+};
+function formatRows() {
+  const range = (r) => (r[0] === r[1] ? String(r[0]) : r[0] + " to " + r[1]);
+  return Object.keys(FORMAT_USES).map((layout) => {
+    const rows = sizes.readRows().filter((r) => r.layout === layout && +r.screen_width === 1366);
+    if (!rows.length) throw new Error("No measured sizes for " + layout + "; run scripts/measure-popup-sizes.cjs");
+    const span = (key) => { const v = rows.map((r) => +r[key]); return [Math.min(...v), Math.max(...v)]; };
+    const w = span("popup_width"), h = span("popup_height");
+    const size = layout === "Bar" ? `Full width, ${range(h)}px tall` : `${range(w)}px wide, ${range(h)}px tall`;
+    return `<tr><td>${esc(layout)}</td><td>${rows.length}</td><td>${size}</td><td>${esc(FORMAT_USES[layout])}</td></tr>`;
+  }).join("");
+}
+
 function writeGallery(entries) {
   const url = "https://popuploom.com/templates.html";
-  const title = "Free Website Popup Templates | PopupLoom";
-  const socialTitle = `${TEMPLATE_COUNT} Free Website Popup Templates | PopupLoom`;
-  const description = `Browse ${TEMPLATE_COUNT} popup templates for email signup, discounts, announcements, feedback and age verification. Customize a template in the free PopupLoom studio.`;
+  const title = `Popup Templates: ${TEMPLATE_COUNT} Free Website Popup Designs | PopupLoom`;
+  const description = `${TEMPLATE_COUNT} free popup templates for websites: email signup, welcome, discount, exit-intent and holiday designs. Edit one in your browser and install it free.`;
   const lead = entries.find((t) => t.id === "drop48") || entries[0];
   const byJourney = CATALOG.journeys.map((j) => ({ j, items: entries.filter((t) => t.journey === j.id) })).filter((g) => g.items.length);
   let position = 0;
@@ -895,7 +939,7 @@ ${items.map((t) => cardHTML(t, { heading: "h3", lazy: eager-- <= 0, publicHref: 
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PopupLoom">
-<meta property="og:title" content="${esc(socialTitle)}">
+<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="https://popuploom.com/assets/templates/${lead.id}.jpg">
@@ -903,7 +947,7 @@ ${items.map((t) => cardHTML(t, { heading: "h3", lazy: eager-- <= 0, publicHref: 
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="750">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(socialTitle)}">
+<meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="https://popuploom.com/assets/templates/${lead.id}.jpg">
 <link rel="stylesheet" href="/ui.css">${ICONS}
@@ -917,10 +961,10 @@ ${items.map((t) => cardHTML(t, { heading: "h3", lazy: eager-- <= 0, publicHref: 
 </header>
 <main class="wrap tg-page" style="padding:30px 26px 80px">
   <div class="tg-intro">
-  <h1>${TEMPLATE_COUNT} free website popup templates</h1>
-  <p class="mut" style="font-size:13px;margin:6px 0 18px">By <a href="/about.html">Shailu016</a>, founder of PopupLoom · Last updated ${LAST_UPDATED}</p>
-  <p>Choose a starting design and customize its content, appearance and trigger. Preview as a guest; sign in to save and get your installation code. Template names describe designs, not guaranteed results.</p>
-  <p>Not sure where to start? Read the free playbooks for <a href="/guides/popup-builder-for-ecommerce.html">ecommerce stores</a>, <a href="/guides/popup-builder-for-quick-commerce.html">quick-commerce and grocery delivery</a>, or <a href="/guides/popup-builder-for-lead-generation.html">lead generation</a>.</p>
+  <h1>${TEMPLATE_COUNT} free popup templates for websites</h1>
+  <p class="mut" style="font-size:13px;margin:6px 0 18px">By <a href="/about.html">Shailu016</a>, founder of PopupLoom · Last updated ${GALLERY_UPDATED}</p>
+  <p>These popup templates are ready-made designs for website popups. Pick one, change the words, colours, image and timing in the studio, and install it with two lines of code. Preview as a guest; sign in to save and get your installation code. Template names describe designs, not guaranteed results.</p>
+  <p>Greeting new visitors? See the <a href="/templates/welcome-popup.html">welcome popup templates</a>. Planning ahead? The <a href="/templates/valentines-day-popup.html">Valentine's Day popups</a> are ready. Otherwise start with the free playbooks for <a href="/guides/popup-builder-for-ecommerce.html">ecommerce stores</a>, <a href="/guides/popup-builder-for-quick-commerce.html">quick-commerce and grocery delivery</a>, or <a href="/guides/popup-builder-for-lead-generation.html">lead generation</a>.</p>
   <div class="card" style="margin:18px 0;padding:16px 18px;border-color:rgba(255,106,31,.3)"><b>These are editable design examples, not live offers.</b> Any discount, stock level, prize, points balance, email/SMS/PDF delivery, guarantee or security claim must be true, and is supplied and honored by the website owner — not by PopupLoom. Demo social-proof names and times are labeled sample data.</div>
   </div>
   <nav class="tg-jump" aria-label="Template journeys">${byJourney.map(({ j, items }) => `<a href="#${j.id}">${esc(j.label)} <span>${items.length}</span></a>`).join("")}</nav>
@@ -931,20 +975,28 @@ ${items.map((t) => cardHTML(t, { heading: "h3", lazy: eager-- <= 0, publicHref: 
     <span class="tg-filter-status" id="tgStatus" role="status" aria-live="polite"></span>
   </div>
 ${sections}
+  <section class="hub-sec" aria-labelledby="formats" style="margin:52px 0 0">
+    <h2 id="formats">Popup window designs by format</h2>
+    <p>Every design uses one of these shapes. The sizes are measured on a 1366 × 768 laptop with the sample text, so yours will change with your copy. The <a href="/guides/popup-size-design.html">popup size chart</a> has phone sizes too.</p>
+    <div style="overflow-x:auto"><table class="tg-table card">
+      <thead><tr><th>Popup window</th><th>Templates</th><th>Size on a laptop</th><th>Good for</th></tr></thead>
+      <tbody>${formatRows()}</tbody>
+    </table></div>
+  </section>
   <section class="tg-scratch" aria-labelledby="scratch">
     <h2 id="scratch">Nothing quite right? Start from a blank popup</h2>
     <p>Every template here is a starting point. If none matches your page, open the studio with an empty popup and build your own layout, copy and trigger.</p>
     <p><a class="btn primary" href="/studio.html?tpl=blank">Start from a blank popup</a></p>
   </section>
-  <section aria-labelledby="how" style="margin:52px 0 0">
+  <section class="hub-sec" aria-labelledby="how" style="margin:52px 0 0">
     <h2 id="how">How to add a popup template to your website</h2>
     <ol class="tg-steps">${HOW_TO.map(([h, p]) => `<li><strong>${esc(h)}.</strong> ${esc(p)}</li>`).join("")}</ol>
   </section>
-  <section aria-labelledby="faq" style="margin:44px 0 0">
+  <section class="hub-sec" aria-labelledby="faq" style="margin:44px 0 0">
     <h2 id="faq">Popup template questions</h2>
     ${GALLERY_FAQ.map(([q, a]) => `<details class="card" style="margin:10px 0;padding:16px"><summary><strong>${esc(q)}</strong></summary><p style="margin:10px 0 0">${esc(a)}</p></details>`).join("")}
   </section>
-  <section aria-labelledby="browse" style="margin:56px 0 0">
+  <section class="hub-sec" aria-labelledby="browse" style="margin:56px 0 0">
     <h2 id="browse">Browse popup templates by category</h2>
     <p>Start with the job you need the popup to do. Each category page explains when to use it, how to set it up and which template fits.</p>
     <ul style="line-height:2">${NAV.map((c) => `<li><a href="/templates/${c.slug}.html"><strong>${esc(c.label)}</strong></a> — ${esc(c.description.split(". ")[0])}.</li>`).join("")}</ul>

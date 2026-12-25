@@ -26,6 +26,7 @@ const fs = require("fs");
 const path = require("path");
 const { loadCatalog, root } = require("./lib/catalog.cjs");
 const media = require("./lib/template-media.cjs");
+const sizes = require("./lib/popup-sizes.cjs");
 
 const catalog = loadCatalog();
 const byId = Object.fromEntries(catalog.templates.map((t) => [t.id, t]));
@@ -47,21 +48,31 @@ const CHROME_ONLY = [
 /* What each guide shows in its hero: a template id, or a product screenshot. */
 const SHOTS = {
   studio: { src: "/assets/guides/studio-editor-desktop.webp", w: 1366, h: 900, alt: "The PopupLoom studio editing a popup with the live preview beside the controls", cap: "The PopupLoom studio: edit the popup, watch the preview." },
-  inbox: { src: "/assets/guides/lead-inbox-demo.webp", w: 1366, h: 900, alt: "The PopupLoom lead inbox showing sample rows", cap: "The lead inbox, shown with sample rows." }
+  inbox: { src: "/assets/guides/lead-inbox-demo.webp", w: 1366, h: 900, alt: "The PopupLoom lead inbox showing sample rows", cap: "The lead inbox, shown with sample rows.", share: "/assets/guides/lead-inbox-demo.png" }
 };
 /* In-context scenes (scripts/capture-guide-heroes.cjs): a popup over a sample page. */
-const scene = (name, tplId, alt, cap) => ({ src: `/assets/guides/scene-${name}.webp`, small: `/assets/guides/scene-${name}-600.webp`, w: 1200, h: 750, alt, cap, tplId });
+const scene = (name, tplId, alt, cap) => ({ src: `/assets/guides/scene-${name}.webp`, small: `/assets/guides/scene-${name}-600.webp`, share: `/assets/guides/scene-${name}.jpg`, w: 1200, h: 750, alt, cap, tplId });
+/* Share of a 390 x 844 phone screen a template covers, from the measured data. */
+const phoneCover = (id) => {
+  const row = sizes.readRows().find((r) => r.template_id === id && r.screen_width === "390");
+  if (!row) throw new Error("No measured size for " + id + "; run scripts/measure-popup-sizes.cjs");
+  return Math.round(+row.screen_covered_percent);
+};
 Object.assign(SHOTS, {
   "scene-store": scene("store", "drop48", "A sample online store page with a discount popup showing a countdown and a code field over it (illustration)", "A discount popup over a sample store page."),
   "scene-grocery": scene("grocery", "barnews", "A sample grocery delivery page with a notice bar across the top asking visitors to check their area (illustration)", "A notice bar over a sample grocery page."),
   "scene-blog": scene("blog", "leadShelf", "A sample blog article with a corner slide-in offering a free guide for an email address (illustration)", "A corner signup over a sample article."),
   "scene-cart": scene("cart", "cartRescue", "A sample shopping cart page with an exit-intent popup holding a shipping and discount offer (illustration)", "A cart-rescue popup over a sample cart page."),
-  "scene-welcome": scene("welcome", "firstCode", "A sample online store page with a first-order signup popup asking for an email address (illustration)", "A welcome signup over a sample store page.")
+  "scene-welcome": scene("welcome", "firstCode", "A sample online store page with a first-order signup popup asking for an email address (illustration)", "A welcome signup over a sample store page."),
+  "scene-portfolio": scene("portfolio", "eventInvite", "A sample ceramics portfolio site with a corner popup inviting visitors to an open evening (illustration)", "A corner popup over a sample portfolio page."),
+  "scene-cafe": scene("cafe", "cafeClub", "A sample cafe website with a signup popup asking for an email address (illustration)", "A signup popup over a sample cafe page."),
+  "scene-phones": scene("phones", "welcomeBar", `Two phones showing the same article: a top bar covers ${phoneCover("welcomeBar")}% of the screen, a popup with an image covers ${phoneCover("welcomeHero")}% (illustration)`, "The same page with a bar and with an image popup.")
 });
 const GUIDE_VISUAL = {
   "popup-builder-for-quick-commerce": "scene-grocery", "popup-builder-for-ecommerce": "scene-store", "popup-builder-for-lead-generation": "scene-blog",
   "exit-intent-popup": "scene-cart", "email-signup-popup": "scene-welcome", "collect-and-export-leads": "inbox", "popup-lead-webhooks": "inbox", "developers": "scene-store",
-  "popup-html-css-javascript": "scene-blog", "popup-size-design": "scene-welcome"
+  "popup-html-css-javascript": "scene-blog", "popup-size-design": "scene-welcome", "popup-seo-accessibility": "scene-phones",
+  "squarespace-wix-popup": "scene-portfolio", "wix-popup": "scene-cafe", "shopify-popup": "scene-store", "bigcommerce-popup": "scene-cart", "wordpress-popup": "scene-blog"
 };
 const GUIDE_TEMPLATES = {
   "popup-builder-for-quick-commerce": ["launchDay", "barnews", "firstCode"],
@@ -72,14 +83,16 @@ const GUIDE_TEMPLATES = {
   "collect-and-export-leads": ["leadShelf", "waitlist", "smsPass"],
   "popup-lead-webhooks": ["leadShelf", "webinarSeat", "waitlist"],
   "popup-html-css-javascript": ["blank", "leadShelf", "freeship"],
-  "popup-seo-accessibility": ["freeship", "leadShelf", "firstCode"],
-  "popup-size-design": ["firstCode", "leadShelf", "freeship"]
+  "popup-seo-accessibility": ["welcomeBar", "leadShelf", "firstCode"],
+  "popup-size-design": ["firstCode", "leadShelf", "freeship"],
+  "squarespace-wix-popup": ["eventInvite", "welcomeHero", "welcomeBar"],
+  "wix-popup": ["cafeClub", "firstCode", "welcomeBar"]
 };
 const FALLBACK_TEMPLATES = ["drop48", "firstCode", "tapMeter"];
 
 const CLUSTERS = [
   ["guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/popup-size-design.html", "guides/popup-seo-accessibility.html", "guides/popup-html-css-javascript.html", "guides/collect-and-export-leads.html", "guides/popup-lead-webhooks.html", "guides/popup-not-showing.html", "guides/free-popup-builders-without-pageview-limits.html"],
-  ["guides/install-popups.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/wordpress-popup-without-plugin.html", "developers.html"],
+  ["guides/install-popups.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/wix-popup.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/wordpress-popup-without-plugin.html", "developers.html"],
   docTemplates
 ];
 
@@ -101,8 +114,8 @@ const FONTS = `<!--pl:fonts-->${fontsLinks.preloadLinks()}<!--/pl:fonts-->`;
 
 const FOOTER = `<!--pl:footer--><footer class="site-foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-brand">${LOGO_HTML}<p>A free website popup builder with ${COUNT} editable templates, a visual studio and a lead inbox. No pageview cap, no credit card.</p><p><a class="btn primary small" href="/studio.html?tpl=blank">Open the studio</a></p></div>
-<div><p class="foot-h">Product</p><ul><li><a href="/studio.html?tpl=blank">Popup studio</a></li><li><a href="/templates.html">All ${COUNT} templates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/developers.html">Developers</a></li><li><a href="/free-popup-builder-no-limits.html">No pageview limits</a></li><li><a href="/best-free-popup-builder.html">Nine-point checklist</a></li></ul></div>
-<div><p class="foot-h">Guides</p><ul><li><a href="/guides/install-popups.html">Add a popup to your site</a></li><li><a href="/guides/wordpress-popup.html">WordPress</a></li><li><a href="/guides/shopify-popup.html">Shopify</a></li><li><a href="/guides/webflow-popup.html">Webflow</a></li><li><a href="/guides/popup-builder-for-ecommerce.html">Ecommerce</a></li><li><a href="/guides/popup-html-css-javascript.html">Popup code tutorial</a></li><li><a href="/guides/popup-size-design.html">Popup sizes</a></li><li><a href="/guides/popup-seo-accessibility.html">Popups and SEO</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+<div><p class="foot-h">Product</p><ul><li><a href="/studio.html?tpl=blank">Popup studio</a></li><li><a href="/templates.html">All ${COUNT} templates</a></li><li><a href="/templates/welcome-popup.html">Welcome popups</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/developers.html">Developers</a></li><li><a href="/free-popup-builder-no-limits.html">No pageview limits</a></li><li><a href="/best-free-popup-builder.html">Nine-point checklist</a></li></ul></div>
+<div><p class="foot-h">Guides</p><ul><li><a href="/guides/install-popups.html">Add a popup to your site</a></li><li><a href="/guides/wordpress-popup.html">WordPress</a></li><li><a href="/guides/shopify-popup.html">Shopify</a></li><li><a href="/guides/webflow-popup.html">Webflow</a></li><li><a href="/guides/squarespace-wix-popup.html">Squarespace</a></li><li><a href="/guides/wix-popup.html">Wix</a></li><li><a href="/guides/popup-builder-for-ecommerce.html">Ecommerce</a></li><li><a href="/guides/popup-html-css-javascript.html">Popup code tutorial</a></li><li><a href="/guides/popup-size-design.html">Popup sizes</a></li><li><a href="/guides/popup-seo-accessibility.html">Popups and SEO</a></li><li><a href="/guides/">All guides</a></li></ul></div>
 <div><p class="foot-h">Project</p><ul><li><a href="/about.html">About</a></li><li><a href="https://www.linkedin.com/in/shailendra-yadav-3234a11b5" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/Shailu016" rel="me noopener" target="_blank">GitHub</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/security.html">Security</a></li><li><a href="/press.html">Press kit</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
 </div><p class="foot-legal">PopupLoom is an independent product. Template offers, codes and countdowns are sample copy; every claim a site publishes must be true and is the site owner's responsibility.</p></div></footer><!--/pl:footer-->`;
 
@@ -189,11 +202,37 @@ function pickTemplates(file, featured) {
   return ids.slice(0, 3).map((i) => byId[i]).filter(Boolean);
 }
 
+/* "Keep reading" by topic. Pages not listed here take the next ones in their cluster. */
+const RELATED = {
+  "templates/welcome-popup.html": ["templates/email-signup-popup.html", "templates/discount-popup.html", "guides/email-signup-popup.html", "guides/popup-size-design.html"],
+  "templates/email-signup-popup.html": ["templates/welcome-popup.html", "guides/email-signup-popup.html", "templates/discount-popup.html", "guides/collect-and-export-leads.html"],
+  "templates/discount-popup.html": ["templates/welcome-popup.html", "templates/spin-to-win-popup.html", "templates/cart-rescue-popup.html", "templates/new-year-sale-popup.html"],
+  "templates/spin-to-win-popup.html": ["templates/giveaway-popup.html", "templates/discount-popup.html", "templates/welcome-popup.html", "templates/referral-popup.html"],
+  "templates/exit-intent-popup.html": ["guides/exit-intent-popup.html", "templates/cart-rescue-popup.html", "templates/discount-popup.html", "templates/feedback-popup.html"],
+  "templates/cart-rescue-popup.html": ["templates/exit-intent-popup.html", "templates/free-shipping-bar.html", "templates/discount-popup.html", "guides/popup-builder-for-ecommerce.html"],
+  "templates/announcement-bar.html": ["tools/announcement-bar-generator.html", "templates/free-shipping-bar.html", "templates/shipping-notice-popup.html", "templates/welcome-popup.html"],
+  "templates/free-shipping-bar.html": ["templates/announcement-bar.html", "tools/announcement-bar-generator.html", "templates/shipping-notice-popup.html", "guides/popup-builder-for-ecommerce.html"],
+  "templates/valentines-day-popup.html": ["templates/new-year-sale-popup.html", "templates/christmas-new-year-popup.html", "templates/black-friday-popup.html", "templates/shipping-notice-popup.html"],
+  "templates/new-year-sale-popup.html": ["templates/valentines-day-popup.html", "templates/christmas-new-year-popup.html", "templates/black-friday-popup.html", "templates/discount-popup.html"],
+  "templates/christmas-new-year-popup.html": ["templates/new-year-sale-popup.html", "templates/valentines-day-popup.html", "templates/shipping-notice-popup.html", "templates/black-friday-popup.html"],
+  "templates/black-friday-popup.html": ["templates/christmas-new-year-popup.html", "templates/new-year-sale-popup.html", "templates/valentines-day-popup.html", "templates/discount-popup.html"],
+  "guides/email-signup-popup.html": ["templates/welcome-popup.html", "templates/email-signup-popup.html", "guides/popup-size-design.html", "guides/collect-and-export-leads.html"],
+  "guides/popup-size-design.html": ["guides/popup-seo-accessibility.html", "guides/popup-html-css-javascript.html", "templates/welcome-popup.html", "guides/email-signup-popup.html"],
+  "guides/popup-seo-accessibility.html": ["guides/popup-size-design.html", "guides/exit-intent-popup.html", "templates/announcement-bar.html", "guides/popup-not-showing.html"],
+  "guides/popup-html-css-javascript.html": ["tools/popup-html-generator.html", "guides/popup-size-design.html", "guides/static-html-popup.html", "guides/react-popup.html"],
+  "guides/static-html-popup.html": ["guides/popup-html-css-javascript.html", "tools/popup-html-generator.html", "guides/google-tag-manager-popup.html", "guides/popup-not-showing.html"],
+  "guides/exit-intent-popup.html": ["templates/exit-intent-popup.html", "templates/cart-rescue-popup.html", "guides/email-signup-popup.html", "guides/popup-seo-accessibility.html"],
+  "guides/squarespace-wix-popup.html": ["guides/wix-popup.html", "templates/welcome-popup.html", "guides/email-signup-popup.html", "guides/popup-not-showing.html"],
+  "guides/wix-popup.html": ["guides/squarespace-wix-popup.html", "templates/welcome-popup.html", "guides/email-signup-popup.html", "guides/popup-not-showing.html"]
+};
+
 function relatedPages(file) {
   const cl = CLUSTERS.find((c) => c.includes(file)) || CLUSTERS[0];
   const i = cl.indexOf(file);
-  const rotated = cl.slice(i + 1).concat(cl.slice(0, Math.max(0, i)));
-  return rotated.filter((f) => f !== file && fs.existsSync(path.join(root, f))).slice(0, 4).map((f) => {
+  const rotated = RELATED[file] || cl.slice(i + 1).concat(cl.slice(0, Math.max(0, i)));
+  const missing = rotated.find((f) => !fs.existsSync(path.join(root, f)));
+  if (missing) throw new Error("Keep reading: no such page " + missing);
+  return rotated.filter((f) => f !== file).slice(0, 4).map((f) => {
     const h1 = (read(path.join(root, f)).match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || path.basename(f, ".html");
     return { href: "/" + f, label: stripTags(h1) };
   });
@@ -206,11 +245,32 @@ function shotFor(file, featured) {
   if (SHOTS[v]) {
     const S = SHOTS[v];
     const srcset = S.small ? ` srcset="${S.small} 600w, ${S.src} 1200w" sizes="(max-width: 1000px) 100vw, 520px"` : "";
-    return { html: `<img class="doc-shot-img" src="${S.src}"${srcset} width="${S.w}" height="${S.h}" alt="${esc(S.alt)}" fetchpriority="high" decoding="async">`, cap: S.cap, tpl: S.tplId ? byId[S.tplId] || null : null };
+    return { html: `<img class="doc-shot-img" src="${S.src}"${srcset} width="${S.w}" height="${S.h}" alt="${esc(S.alt)}" fetchpriority="high" decoding="async">`, cap: S.cap, tpl: S.tplId ? byId[S.tplId] || null : null, share: S.share ? { url: media.SITE + S.share, w: S.w, h: S.h, alt: S.alt } : null };
   }
   const t = byId[v];
   if (!t || !media.hasPreview(t.id)) return { html: "", cap: "", tpl: null };
-  return { html: media.pictureHTML(t, { lazy: false, sizes: "(max-width: 1000px) 100vw, 520px" }).replace('class="tpl-shot-img"', 'class="doc-shot-img"'), cap: `Preview: ${t.name}`, tpl: t };
+  return { html: media.pictureHTML(t, { lazy: false, sizes: "(max-width: 1000px) 100vw, 520px" }).replace('class="tpl-shot-img"', 'class="doc-shot-img"'), cap: `Preview: ${t.name}`, tpl: t, share: { url: `${media.SITE}/assets/templates/${t.id}.jpg`, w: 1200, h: 750, alt: media.altFor(t) } };
+}
+
+/* Link previews and Article data use the picture the reader sees at the top of
+   the guide. A page that names its own image (the size chart) keeps it; the
+   template pages get theirs from lib/template-media.cjs. */
+const MANAGED_IMAGE = /\/assets\/(?:og-popuploom\.png|guides\/(?:scene-[a-z]+\.jpg|lead-inbox-demo\.png)|templates\/[A-Za-z0-9_-]+\.jpg)$/;
+function socialImage(html, share) {
+  const current = (html.match(/<meta property="og:image" content="([^"]*)">/) || [])[1];
+  if (!share || !current || !MANAGED_IMAGE.test(current)) return html;
+  if (!fs.existsSync(path.join(root, share.url.replace(media.SITE + "/", "")))) throw new Error("Missing share image " + share.url);
+  html = html.replace(/\n<meta property="og:image:(?:width|height)" content="\d+">/g, "");
+  html = html.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${share.url}">`);
+  html = html.replace(/<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(share.alt)}">\n<meta property="og:image:width" content="${share.w}">\n<meta property="og:image:height" content="${share.h}">`);
+  html = html.replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${share.url}">`);
+  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (whole, json) => {
+    const data = JSON.parse(json);
+    const article = (Array.isArray(data["@graph"]) ? data["@graph"] : [data]).find((n) => /^(?:Tech)?Article$/.test(n["@type"]));
+    if (!article) return whole;
+    article.image = { "@type": "ImageObject", url: share.url, width: share.w, height: share.h, caption: share.alt };
+    return `<script type="application/ld+json">${JSON.stringify(data).replace(/<\//g, "<\\/")}</script>`;
+  });
 }
 
 function tplCard(t) {
@@ -291,7 +351,8 @@ function doc(html, file) {
 
   const grid = `<div class="wrap doc-wrap"><div class="doc-grid"><!--pl:grid-->\n${tocM}<article class="doc-body">\n${body.trim()}\n  </article>\n${aside}\n<!--/pl:grid--></div>${after}</div>`;
   const mainTag = `<main id="main" class="doc">`;
-  return html.replace(m[0], `${mainTag}\n${hero}\n${grid}\n</main>`);
+  html = html.replace(m[0], () => `${mainTag}\n${hero}\n${grid}\n</main>`);
+  return isTemplatePage ? html : socialImage(html, shot.share);
 }
 
 /* -------------------------------------------------------------------- run */
