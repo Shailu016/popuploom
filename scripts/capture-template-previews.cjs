@@ -9,7 +9,8 @@
    search engines something to index for each design.
 
    Run after changing app.js templates or popuploom.js styles:
-     node scripts/capture-template-previews.cjs
+     node scripts/capture-template-previews.cjs            every template
+     node scripts/capture-template-previews.cjs id1 id2    only these ids
    Needs a local Chrome or Edge (set POPUPLOOM_BROWSER to override). */
 const fs = require("fs");
 const path = require("path");
@@ -77,7 +78,10 @@ function listen(app) {
     await page.setViewport({ width: 1280, height: 800, deviceScaleFactor: 1.5 });
     // The studio page already loads the catalog (app.js) and the runtime.
     await page.goto(origin + "/studio.html?tpl=blank", { waitUntil: "networkidle0", timeout: 60000 });
-    const ids = await page.evaluate(() => PF.templates.map((t) => t.id));
+    const only = process.argv.slice(2);
+    const ids = (await page.evaluate(() => PF.templates.map((t) => t.id))).filter((id) => !only.length || only.includes(id));
+    const unknown = only.filter((id) => !ids.includes(id));
+    if (unknown.length) throw new Error("Unknown template id: " + unknown.join(", "));
     await page.evaluate((css) => {
       const style = document.createElement("style");
       style.textContent = css;

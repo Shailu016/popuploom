@@ -5,13 +5,21 @@
    template over it. Nothing here is a photograph, a stock image or someone
    else's product; the pages are plainly sample pages.
 
-   Output: assets/guides/scene-<name>.webp (1200x750) and -600.webp.
-   Run: node scripts/capture-guide-heroes.cjs   (needs local Chrome or Edge) */
+   The "phones" scene is different: two phone-sized pages side by side, one
+   with a bar and one with an image popup, labelled with the share of the
+   screen each covers (read from assets/data/popup-sizes.csv).
+
+   Output: assets/guides/scene-<name>.webp (1200x750), -600.webp, and a .jpg
+   for link previews and structured data.
+   Run: node scripts/capture-guide-heroes.cjs [scene ...]   (needs local Chrome
+   or Edge; no arguments = every scene) */
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
 const sharp = require("sharp");
 const puppeteer = require("puppeteer-core");
+
+const { readRows } = require("./lib/popup-sizes.cjs");
 
 const root = path.resolve(__dirname, "..");
 const out = path.join(root, "assets", "guides");
@@ -108,8 +116,88 @@ const SCENES = {
     html: `<div class="nav"><span class="brand">Northfield</span><i>Shop</i><i>New in</i><i>Journal</i><div class="sp"><span class="pill">Cart (0)</span></div></div>
       <div class="hero"><div><h2>Quiet, well-made essentials</h2><p>A sample storefront page used to show a signup popup in context.</p><span class="btn">Browse the shop</span></div><div class="img" style="height:320px;background-image:url(${A("sage-paper")})"></div></div>
       <div class="grid g4">${cards([["Linen shirt", "$78", "linen-arch"], ["Stoneware bowl", "$34", "harvest-horizon"], ["Candle", "$28", "amber-arch"], ["Throw pillow", "$42", "rose-waves"]])}</div>`
+  },
+  portfolio: {
+    tpl: "eventInvite",
+    bg: "#f7f6f3",
+    html: `<div class="nav"><span class="brand" style="font-family:Georgia,serif;font-weight:500">Alder Studio</span><div class="sp"><i>Work</i><i>Classes</i><i>About</i><i>Contact</i></div></div>
+      <div class="hero" style="grid-template-columns:1fr 1.3fr;padding-bottom:26px"><div><h2 style="font-family:Georgia,serif;font-weight:500">Ceramics made by hand</h2><p>A sample portfolio page used to show a corner popup in context.</p><span class="btn">See the work</span></div><div class="img" style="height:310px;border-radius:4px;background-image:url(${A("sage-paper")})"></div></div>
+      <div class="grid g4">${["linen-arch", "harvest-horizon", "amber-arch", "ink-arch"].map((a) => `<div class="img" style="height:230px;border-radius:4px;background-image:url(${A(a)})"></div>`).join("")}</div>`
+  },
+  cafe: {
+    tpl: "cafeClub",
+    bg: "#fbf6ee",
+    html: `<div class="nav"><span class="brand" style="color:#7a3f1d">Harbour Cafe</span><i>Menu</i><i>Visit</i><i>Events</i><div class="sp"><span class="pill" style="background:#7a3f1d">Book a table</span></div></div>
+      <div class="hero"><div><h2>Coffee and cake by the water</h2><p>A sample cafe page used to show a signup popup in context.</p><span class="btn" style="background:#7a3f1d">See the menu</span></div><div class="img" style="height:320px;background-image:url(${A("morning-horizon")})"></div></div>
+      <div class="grid g4">${cards([["Flat white", "$4", "amber-arch"], ["Almond cake", "$6", "harvest-horizon"], ["Breakfast bowl", "$11", "gold-orb"], ["Iced tea", "$4", "lagoon-waves"]])}</div>`
   }
 };
+
+/* Two phones: the same page with a bar and with an image popup. */
+const PHONE = { w: 390, h: 844 };
+const PHONES = [
+  { tpl: "welcomeBar", label: "Bar" },
+  { tpl: "welcomeHero", label: "Popup with an image" }
+];
+const PHONE_PAGE = (origin) => `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+  body{margin:0;background:#fff;color:#1c2026;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .phone-nav{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #e6e8ec;font-weight:800;font-size:18px}
+  .phone-menu{width:22px;height:14px;border-top:2px solid #1c2026;border-bottom:2px solid #1c2026}
+  .phone-pic{height:210px;background:url(${origin}${A("harvest-horizon")}) center/cover}
+  main{padding:22px 20px} h1{font-size:29px;line-height:1.12;letter-spacing:-.03em;margin:0 0 12px} p{font-size:17px;line-height:1.55;color:#3c4452;margin:0 0 14px}
+  .pf-root,.pf-root *{animation:none!important;transition:none!important}
+</style></head><body><div class="phone-nav">The Field Guide<span class="phone-menu"></span></div><div class="phone-pic"></div><main><h1>How to choose a tent for wet weather</h1><p>Look for a sewn-in groundsheet, taped seams and a porch deep enough for boots.</p><p>Pitch it once at home first. You will find the missing peg before the rain does.</p><p>Then check the weight. A tent you leave behind keeps nobody dry.</p></main></body></html>`;
+
+async function capturePhones(browser, origin) {
+  const runtime = fs.readFileSync(path.join(root, "popuploom.js"), "utf8");
+  const { loadCatalog } = require("./lib/catalog.cjs");
+  const byId = Object.fromEntries(loadCatalog().templates.map((t) => [t.id, t]));
+  const rows = readRows();
+  const shots = [];
+  for (const phone of PHONES) {
+    const page = await browser.newPage();
+    await page.setBypassCSP(true);
+    await page.setViewport({ width: PHONE.w, height: PHONE.h, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+    await page.goto(origin + "/robots.txt", { waitUntil: "domcontentloaded" });
+    await page.setContent(PHONE_PAGE(origin), { waitUntil: "load" });
+    await page.addScriptTag({ content: runtime });
+    await page.evaluate(async (cfg, o) => {
+      const local = (n) => { for (const k of Object.keys(n)) { if (typeof n[k] === "string" && n[k].startsWith("@assets/")) n[k] = o + "/assets/" + n[k].slice(8); else if (n[k] && typeof n[k] === "object") local(n[k]); } };
+      local(cfg);
+      cfg.sticky = { enabled: false };
+      window.PopupLoom.show(cfg);
+      await Promise.all(Array.from(document.images).map((img) => img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; })));
+      if (document.activeElement) document.activeElement.blur();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    }, JSON.parse(JSON.stringify(byId[phone.tpl].cfg)), origin);
+    const png = await page.screenshot({ type: "png" });
+    await page.close();
+    const row = rows.find((r) => r.template_id === phone.tpl && +r.screen_width === PHONE.w && +r.screen_height === PHONE.h);
+    if (!row) throw new Error("no measured size for " + phone.tpl + "; run scripts/measure-popup-sizes.cjs");
+    shots.push({ label: phone.label, covered: Math.round(+row.screen_covered_percent), src: "data:image/png;base64," + Buffer.from(png).toString("base64") });
+  }
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1200, height: 750, deviceScaleFactor: 2 });
+  await page.setContent(`<style>
+    body{margin:0;width:1200px;height:750px;background:#f3efe6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2026;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+    .side{display:flex;align-items:center;gap:34px;justify-content:center}
+    .phone{width:300px;height:649px;border-radius:40px;border:9px solid #14171c;overflow:hidden;box-shadow:0 24px 60px rgba(28,32,38,.22);background:#fff;flex:none}
+    .phone img{width:300px;height:649px;display:block}
+    .note{width:178px}.note b{display:block;font-size:66px;line-height:1;letter-spacing:-.05em}.note span{display:block;font-size:20px;line-height:1.35;margin-top:10px;color:#3c4452}.note i{font-style:normal;display:block;font-size:22px;font-weight:700;margin-bottom:14px}
+  </style>${shots.map((s) => `<div class="side"><div class="phone"><img src="${s.src}"></div><div class="note"><i>${s.label}</i><b>${s.covered}%</b><span>of the phone screen covered</span></div></div>`).join("")}`, { waitUntil: "load" });
+  return page.screenshot({ type: "png" });
+}
+
+async function save(png, name) {
+  await sharp(png).resize(1200, 750).webp({ quality: 84 }).toFile(path.join(out, "scene-" + name + ".webp"));
+  await sharp(png).resize(600, 375).webp({ quality: 80 }).toFile(path.join(out, "scene-" + name + "-600.webp"));
+  await sharp(png).resize(1200, 750).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(out, "scene-" + name + ".jpg"));
+}
+
+const only = process.argv.slice(2);
+const unknown = only.filter((n) => n !== "phones" && !SCENES[n]);
+if (unknown.length) throw new Error("Unknown scene: " + unknown.join(", "));
+const wanted = (name) => !only.length || only.includes(name);
 
 (async () => {
   process.env.NODE_ENV = process.env.NODE_ENV || "development";
@@ -124,6 +212,7 @@ const SCENES = {
     await page.goto(origin + "/studio.html?tpl=blank", { waitUntil: "networkidle0", timeout: 60000 });
     await page.evaluate((css) => { const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); }, CSS);
     for (const [name, sc] of Object.entries(SCENES)) {
+      if (!wanted(name)) continue;
       await page.evaluate((scene) => {
         document.body.innerHTML = "";
         document.body.style.cssText = "margin:0;overflow:hidden";
@@ -140,10 +229,10 @@ const SCENES = {
       await page.evaluate(() => Promise.all(Array.from(document.images).concat([]).map((img) => img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
       await new Promise((r) => setTimeout(r, 700));
       const png = await (await page.$("#cap")).screenshot({ type: "png" });
-      await sharp(png).resize(1200, 750).webp({ quality: 84 }).toFile(path.join(out, "scene-" + name + ".webp"));
-      await sharp(png).resize(600, 375).webp({ quality: 80 }).toFile(path.join(out, "scene-" + name + "-600.webp"));
+      await save(png, name);
       n++;
     }
+    if (wanted("phones")) { await save(await capturePhones(browser, origin), "phones"); n++; }
   } finally {
     await browser.close();
     server.close();

@@ -56,7 +56,9 @@ Fonts are self-hosted (`assets/fonts/`, licences in `LICENSES.txt`, all SIL OFL 
 - "Last updated" and JSON-LD `dateModified` change only when a page's own text
   changes. A redesign, a shell rebuild or a new template count is not a content
   update; bumping the date for it is a false freshness claim. The sitemap follows
-  `dateModified` (`npm run sitemap:lastmod`).
+  `dateModified`, or the visible date (`npm run sitemap:lastmod`). Pages with
+  neither (home, about, contact, terms, privacy) keep their sitemap date: change
+  it by hand when their text changes.
 - Embed releases are frozen. `/embed/1.1.0/` serves `embed-releases/1.1.0/` byte
   for byte; a runtime change ships as a new version directory. The build fails if
   a published release changes.
@@ -76,6 +78,10 @@ Fonts are self-hosted (`assets/fonts/`, licences in `LICENSES.txt`, all SIL OFL 
 ## Before you ship
 
 ```bash
+node scripts/capture-template-previews.cjs ID   # preview images, for each new or changed template in app.js
+node scripts/measure-popup-sizes.cjs       # popup size data, after any template or runtime change
+node scripts/generate-size-chart.cjs       # the size chart image, after the data changed
+node scripts/capture-guide-heroes.cjs NAME # guide pictures, only when a scene changed
 node scripts/generate-template-pages.cjs   # only if app.js templates changed (needs previews)
 node scripts/enhance-content-pages.cjs     # nav, hero, TOC, CTAs and footer on every public page
 node scripts/csp-hashes.js      # after any HTML edit
@@ -84,5 +90,11 @@ npm test                        # regression
 npm run test:cf                 # worker unit
 npm run test:cf:integration     # full worker integration
 ```
+
+Run the two `test:cf` suites one after the other: both rebuild `.cf-build`. `npm test` can run beside either.
+
+The sizes on `guides/popup-size-design.html` and the phone shares on the welcome popup
+and SEO pages are written by hand from `assets/data/popup-sizes.csv` (the gallery's
+format table is generated from it). `npm test` fails when any of them no longer match.
 
 Deploy with `npm run deploy:cf`, then submit with `npm run indexnow`.

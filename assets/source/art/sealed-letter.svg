@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Sealed letter">
+<title>Sealed letter</title>
+<desc>Original PopupLoom artwork authored for this project on 2026-12-25. A cream envelope with a heart-shaped wax seal between two green sprigs on blush paper.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE4E1"/><stop offset="1" stop-color="#F2BFC4"/></linearGradient>
+  <linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#F7EADC"/></linearGradient>
+  <linearGradient id="flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF9EF"/><stop offset="1" stop-color="#F1DECB"/></linearGradient>
+  <radialGradient id="wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#D8405E"/><stop offset="1" stop-color="#8E1834"/></radialGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="20"/></filter>
+  <filter id="sh2" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="1200" height="750" fill="url(#bg)"/>
+<circle cx="600" cy="375" r="330" fill="#fff" opacity=".28"/>
+<g transform="translate(318 690) rotate(-14)"><path d="M0 0 C40 -90 40 -200 0 -300" fill="none" stroke="#5F7D60" stroke-width="5" stroke-linecap="round"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(18 -60) rotate(-28) scale(1)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(24 -110) rotate(-150) scale(1)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(30 -150) rotate(-30) scale(0.95)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(26 -200) rotate(-148) scale(0.9)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(18 -240) rotate(-36) scale(0.8)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(2 -298) rotate(-92) scale(0.8)" fill="#7E9A7C"/></g>
+<g transform="translate(884 690) rotate(16)"><path d="M0 0 C40 -90 40 -200 0 -300" fill="none" stroke="#5F7D60" stroke-width="5" stroke-linecap="round"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(18 -60) rotate(-28) scale(1)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(24 -110) rotate(-150) scale(1)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(30 -150) rotate(-30) scale(0.95)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(26 -200) rotate(-148) scale(0.9)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(18 -240) rotate(-36) scale(0.8)" fill="#7E9A7C"/><path d="M0 0 C16 -14 44 -14 58 0 C44 14 16 14 0 0 Z" transform="translate(2 -298) rotate(-92) scale(0.8)" fill="#7E9A7C"/></g>
+<g transform="rotate(-4 600 390)">
+<rect x="322" y="232" width="556" height="358" rx="16" fill="#7A2036" opacity=".28" filter="url(#sh)"/>
+<rect x="322" y="212" width="556" height="358" rx="16" fill="url(#env)"/>
+<path d="M326 560 L560 380 M874 560 L640 380" stroke="#DCC3AC" stroke-width="3" fill="none"/>
+<path d="M330 216 H870 L622 420 Q600 438 578 420 Z" fill="#7A2036" opacity=".16" filter="url(#sh2)" transform="translate(0 8)"/>
+<path d="M330 214 H870 L622 416 Q600 434 578 416 Z" fill="url(#flap)" stroke="#E4CDB6" stroke-width="2"/>
+<circle cx="600" cy="414" r="60" fill="#5A0E22" opacity=".3" filter="url(#sh2)" transform="translate(3 8)"/>
+<path d="M600 352 C628 350 654 366 660 392 C668 418 658 450 634 464 C612 480 580 478 560 462 C538 446 534 416 544 392 C552 368 574 353 600 352 Z" fill="url(#wax)"/>
+<path d="M0 38 C-10 28 -52 2 -52 -26 C-52 -46 -36 -56 -21 -56 C-10 -56 -3 -49 0 -41 C3 -49 10 -56 21 -56 C36 -56 52 -46 52 -26 C52 2 10 28 0 38 Z" transform="translate(601 424) scale(.62)" fill="#FFD9DF" opacity=".92"/>
+</g>
+</svg>

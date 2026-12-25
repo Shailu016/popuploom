@@ -1,0 +1,465 @@
+template_id,template_name,layout,device,screen_width,screen_height,popup_width,popup_height,screen_covered_percent,close_button_size
+drop48,48-Hour Drop,Centred popup,desktop,1920,1080,440,640,13.6,30
+chalkhat,Sticky Note Deal,Centred popup,desktop,1920,1080,440,640,13.6,30
+sneakerDrop,Fresh Kicks Drop,Centred popup,desktop,1920,1080,440,640,13.6,30
+nightTune,Midnight Audio Sale,Centred popup,desktop,1920,1080,440,640,13.6,30
+exitOnly,Last Exit Note,Centred popup,desktop,1920,1080,440,655,13.9,30
+waitlist,Queue Ticket,Centred popup,desktop,1920,1080,440,608,12.9,30
+glowRitual,Glow Ritual,Centred popup,desktop,1920,1080,440,638,13.5,30
+cafeClub,Morning Club,Centred popup,desktop,1920,1080,440,638,13.5,30
+wheelWin,Spin to Win,Centred popup,desktop,1920,1080,440,491,10.4,30
+giveaway,Bundle Giveaway,Centred popup,desktop,1920,1080,440,655,13.9,30
+bfdrop,Black Friday Fortress,Centred popup,desktop,1920,1080,440,640,13.6,30
+xmasglow,Winter Unwrap,Centred popup,desktop,1920,1080,440,640,13.6,30
+xmasCountdown,Christmas Countdown,Centred popup,desktop,1920,1080,440,641,13.6,30
+newYear,New Year Sale,Image beside text,desktop,1920,1080,1040,430,21.6,30
+cyberdrop,Cyber Monday Reload,Centred popup,desktop,1920,1080,440,616,13.1,30
+age18,Age Declaration,Image beside text,desktop,1920,1080,1040,430,21.6,30
+proofPulse,Proof Pulse,Corner popup,desktop,1920,1080,400,110,2.1,26
+barnews,Marquee Masthead,Bar,desktop,1920,1080,1920,58,5.4,30
+freeship,Free Shipping Rail,Bar,desktop,1920,1080,1920,58,5.4,30
+tapMeter,Tap Meter,Corner popup,desktop,1920,1080,400,270,5.2,30
+microYes,One Small Yes,Centred popup,desktop,1920,1080,440,324,6.9,30
+cornerPeek,Corner Peek,Corner popup,desktop,1920,1080,400,349,6.7,30
+transit,Transit Card,Centred popup,desktop,1920,1080,440,187,4.0,30
+player,Screen Room,Corner popup,desktop,1920,1080,400,476,9.2,30
+fullscreenExit,Don't Leave Empty,Full screen,desktop,1920,1080,1080,384,20.0,30
+leadShelf,Lead Magnet Shelf,Corner popup,desktop,1920,1080,400,399,7.7,30
+smsPass,SMS Speed Pass,Corner popup,desktop,1920,1080,400,399,7.7,30
+webinarSeat,Webinar Seat,Centred popup,desktop,1920,1080,440,441,9.4,30
+firstCode,First-Order Code,Centred popup,desktop,1920,1080,440,382,8.1,30
+backStock,Back in Stock,Corner popup,desktop,1920,1080,400,399,7.7,30
+lowStock,Low-Stock Batch,Centred popup,desktop,1920,1080,440,323,6.9,30
+bundleBuild,Bundle Builder,Centred popup,desktop,1920,1080,440,333,7.1,30
+priceWatch,Price Watch,Corner popup,desktop,1920,1080,400,428,8.3,30
+loyaltyCard,Loyalty Card,Centred popup,desktop,1920,1080,440,382,8.1,30
+referFriend,Refer a Friend,Corner popup,desktop,1920,1080,400,384,7.4,30
+reviewAsk,Review Request,Centred popup,desktop,1920,1080,440,300,6.4,30
+birthdayClub,Birthday Club,Centred popup,desktop,1920,1080,440,382,8.1,30
+cartRescue,Cart Rescue,Centred popup,desktop,1920,1080,440,384,8.1,30
+comebackCode,Comeback Code,Centred popup,desktop,1920,1080,440,384,8.1,30
+cancelSave,Cancel Saver,Centred popup,desktop,1920,1080,440,342,7.3,30
+launchDay,Launch Day,Centred popup,desktop,1920,1080,440,323,6.9,30
+eventInvite,Event Invite,Corner popup,desktop,1920,1080,400,316,6.1,30
+shippingDelay,Shipping Delay,Bar,desktop,1920,1080,1920,58,5.4,30
+holidayHours,Holiday Hours,Bar,desktop,1920,1080,1920,58,5.4,30
+age21,Age Confirmation,Centred popup,desktop,1920,1080,440,381,8.1,30
+guaranteeSeal,Guarantee Seal,Corner popup,desktop,1920,1080,400,346,6.7,30
+secureCheckout,Secure Checkout,Corner popup,desktop,1920,1080,400,356,6.9,30
+valentine,Valentine's Gift Offer,Centred popup,desktop,1920,1080,440,624,13.2,30
+valentineCountdown,Valentine's Countdown,Centred popup,desktop,1920,1080,440,641,13.6,30
+valentineGuide,Valentine's Gift Guide,Image beside text,desktop,1920,1080,1040,430,21.6,30
+welcomeBar,Welcome Bar,Bar,desktop,1920,1080,1920,58,5.4,30
+halloween,Halloween Sale,Centred popup,desktop,1920,1080,440,624,13.2,30
+thanksgiving,Thanksgiving Weekend Offer,Image beside text,desktop,1920,1080,1040,430,21.6,30
+summerSale,Summer Sale,Centred popup,desktop,1920,1080,440,600,12.7,30
+backToSchool,Back-to-School Offer,Image beside text,desktop,1920,1080,1040,430,21.6,30
+welcomeHero,"Welcome Offer, Image Header",Centred popup,desktop,1920,1080,440,622,13.2,30
+guideSplit,"Free Guide, Split Layout",Image beside text,desktop,1920,1080,1040,430,21.6,30
+eventSplit,"Event Registration, Split Layout",Image beside text,desktop,1920,1080,1040,477,23.9,30
+drop48,48-Hour Drop,Centred popup,desktop,1440,900,440,640,21.7,30
+chalkhat,Sticky Note Deal,Centred popup,desktop,1440,900,440,640,21.7,30
+sneakerDrop,Fresh Kicks Drop,Centred popup,desktop,1440,900,440,640,21.7,30
+nightTune,Midnight Audio Sale,Centred popup,desktop,1440,900,440,640,21.7,30
+exitOnly,Last Exit Note,Centred popup,desktop,1440,900,440,655,22.2,30
+waitlist,Queue Ticket,Centred popup,desktop,1440,900,440,608,20.6,30
+glowRitual,Glow Ritual,Centred popup,desktop,1440,900,440,638,21.7,30
+cafeClub,Morning Club,Centred popup,desktop,1440,900,440,638,21.7,30
+wheelWin,Spin to Win,Centred popup,desktop,1440,900,440,491,16.7,30
+giveaway,Bundle Giveaway,Centred popup,desktop,1440,900,440,655,22.2,30
+bfdrop,Black Friday Fortress,Centred popup,desktop,1440,900,440,640,21.7,30
+xmasglow,Winter Unwrap,Centred popup,desktop,1440,900,440,640,21.7,30
+xmasCountdown,Christmas Countdown,Centred popup,desktop,1440,900,440,641,21.8,30
+newYear,New Year Sale,Image beside text,desktop,1440,900,1040,430,34.5,30
+cyberdrop,Cyber Monday Reload,Centred popup,desktop,1440,900,440,616,20.9,30
+age18,Age Declaration,Image beside text,desktop,1440,900,1040,430,34.5,30
+proofPulse,Proof Pulse,Corner popup,desktop,1440,900,400,110,3.4,26
+barnews,Marquee Masthead,Bar,desktop,1440,900,1440,58,6.4,30
+freeship,Free Shipping Rail,Bar,desktop,1440,900,1440,58,6.4,30
+tapMeter,Tap Meter,Corner popup,desktop,1440,900,400,270,8.3,30
+microYes,One Small Yes,Centred popup,desktop,1440,900,440,324,11.0,30
+cornerPeek,Corner Peek,Corner popup,desktop,1440,900,400,349,10.8,30
+transit,Transit Card,Centred popup,desktop,1440,900,440,187,6.3,30
+player,Screen Room,Corner popup,desktop,1440,900,400,476,14.7,30
+fullscreenExit,Don't Leave Empty,Full screen,desktop,1440,900,1080,384,32.0,30
+leadShelf,Lead Magnet Shelf,Corner popup,desktop,1440,900,400,399,12.3,30
+smsPass,SMS Speed Pass,Corner popup,desktop,1440,900,400,399,12.3,30
+webinarSeat,Webinar Seat,Centred popup,desktop,1440,900,440,441,15.0,30
+firstCode,First-Order Code,Centred popup,desktop,1440,900,440,382,13.0,30
+backStock,Back in Stock,Corner popup,desktop,1440,900,400,399,12.3,30
+lowStock,Low-Stock Batch,Centred popup,desktop,1440,900,440,323,11.0,30
+bundleBuild,Bundle Builder,Centred popup,desktop,1440,900,440,333,11.3,30
+priceWatch,Price Watch,Corner popup,desktop,1440,900,400,428,13.2,30
+loyaltyCard,Loyalty Card,Centred popup,desktop,1440,900,440,382,13.0,30
+referFriend,Refer a Friend,Corner popup,desktop,1440,900,400,384,11.9,30
+reviewAsk,Review Request,Centred popup,desktop,1440,900,440,300,10.2,30
+birthdayClub,Birthday Club,Centred popup,desktop,1440,900,440,382,13.0,30
+cartRescue,Cart Rescue,Centred popup,desktop,1440,900,440,384,13.0,30
+comebackCode,Comeback Code,Centred popup,desktop,1440,900,440,384,13.0,30
+cancelSave,Cancel Saver,Centred popup,desktop,1440,900,440,342,11.6,30
+launchDay,Launch Day,Centred popup,desktop,1440,900,440,323,11.0,30
+eventInvite,Event Invite,Corner popup,desktop,1440,900,400,316,9.8,30
+shippingDelay,Shipping Delay,Bar,desktop,1440,900,1440,58,6.4,30
+holidayHours,Holiday Hours,Bar,desktop,1440,900,1440,58,6.4,30
+age21,Age Confirmation,Centred popup,desktop,1440,900,440,381,12.9,30
+guaranteeSeal,Guarantee Seal,Corner popup,desktop,1440,900,400,346,10.7,30
+secureCheckout,Secure Checkout,Corner popup,desktop,1440,900,400,356,11.0,30
+valentine,Valentine's Gift Offer,Centred popup,desktop,1440,900,440,624,21.2,30
+valentineCountdown,Valentine's Countdown,Centred popup,desktop,1440,900,440,641,21.8,30
+valentineGuide,Valentine's Gift Guide,Image beside text,desktop,1440,900,1040,430,34.5,30
+welcomeBar,Welcome Bar,Bar,desktop,1440,900,1440,58,6.4,30
+halloween,Halloween Sale,Centred popup,desktop,1440,900,440,624,21.2,30
+thanksgiving,Thanksgiving Weekend Offer,Image beside text,desktop,1440,900,1040,430,34.5,30
+summerSale,Summer Sale,Centred popup,desktop,1440,900,440,600,20.4,30
+backToSchool,Back-to-School Offer,Image beside text,desktop,1440,900,1040,430,34.5,30
+welcomeHero,"Welcome Offer, Image Header",Centred popup,desktop,1440,900,440,622,21.1,30
+guideSplit,"Free Guide, Split Layout",Image beside text,desktop,1440,900,1040,430,34.5,30
+eventSplit,"Event Registration, Split Layout",Image beside text,desktop,1440,900,1040,477,38.3,30
+drop48,48-Hour Drop,Centred popup,desktop,1366,768,440,640,26.8,30
+chalkhat,Sticky Note Deal,Centred popup,desktop,1366,768,440,640,26.8,30
+sneakerDrop,Fresh Kicks Drop,Centred popup,desktop,1366,768,440,640,26.8,30
+nightTune,Midnight Audio Sale,Centred popup,desktop,1366,768,440,640,26.8,30
+exitOnly,Last Exit Note,Centred popup,desktop,1366,768,440,655,27.5,30
+waitlist,Queue Ticket,Centred popup,desktop,1366,768,440,608,25.5,30
+glowRitual,Glow Ritual,Centred popup,desktop,1366,768,440,638,26.8,30
+cafeClub,Morning Club,Centred popup,desktop,1366,768,440,638,26.8,30
+wheelWin,Spin to Win,Centred popup,desktop,1366,768,440,491,20.6,30
+giveaway,Bundle Giveaway,Centred popup,desktop,1366,768,440,655,27.5,30
+bfdrop,Black Friday Fortress,Centred popup,desktop,1366,768,440,640,26.8,30
+xmasglow,Winter Unwrap,Centred popup,desktop,1366,768,440,640,26.8,30
+xmasCountdown,Christmas Countdown,Centred popup,desktop,1366,768,440,641,26.9,30
+newYear,New Year Sale,Image beside text,desktop,1366,768,1040,430,42.6,30
+cyberdrop,Cyber Monday Reload,Centred popup,desktop,1366,768,440,616,25.8,30
+age18,Age Declaration,Image beside text,desktop,1366,768,1040,430,42.6,30
+proofPulse,Proof Pulse,Corner popup,desktop,1366,768,400,110,4.2,26
+barnews,Marquee Masthead,Bar,desktop,1366,768,1366,58,7.6,30
+freeship,Free Shipping Rail,Bar,desktop,1366,768,1366,58,7.6,30
+tapMeter,Tap Meter,Corner popup,desktop,1366,768,400,270,10.3,30
+microYes,One Small Yes,Centred popup,desktop,1366,768,440,324,13.6,30
+cornerPeek,Corner Peek,Corner popup,desktop,1366,768,400,349,13.3,30
+transit,Transit Card,Centred popup,desktop,1366,768,440,187,7.8,30
+player,Screen Room,Corner popup,desktop,1366,768,400,476,18.1,30
+fullscreenExit,Don't Leave Empty,Full screen,desktop,1366,768,1080,384,39.5,30
+leadShelf,Lead Magnet Shelf,Corner popup,desktop,1366,768,400,399,15.2,30
+smsPass,SMS Speed Pass,Corner popup,desktop,1366,768,400,399,15.2,30
+webinarSeat,Webinar Seat,Centred popup,desktop,1366,768,440,441,18.5,30
+firstCode,First-Order Code,Centred popup,desktop,1366,768,440,382,16.0,30
+backStock,Back in Stock,Corner popup,desktop,1366,768,400,399,15.2,30
+lowStock,Low-Stock Batch,Centred popup,desktop,1366,768,440,323,13.5,30
+bundleBuild,Bundle Builder,Centred popup,desktop,1366,768,440,333,14.0,30
+priceWatch,Price Watch,Corner popup,desktop,1366,768,400,428,16.3,30
+loyaltyCard,Loyalty Card,Centred popup,desktop,1366,768,440,382,16.0,30
+referFriend,Refer a Friend,Corner popup,desktop,1366,768,400,384,14.6,30
+reviewAsk,Review Request,Centred popup,desktop,1366,768,440,300,12.6,30
+birthdayClub,Birthday Club,Centred popup,desktop,1366,768,440,382,16.0,30
+cartRescue,Cart Rescue,Centred popup,desktop,1366,768,440,384,16.1,30
+comebackCode,Comeback Code,Centred popup,desktop,1366,768,440,384,16.1,30
+cancelSave,Cancel Saver,Centred popup,desktop,1366,768,440,342,14.3,30
+launchDay,Launch Day,Centred popup,desktop,1366,768,440,323,13.5,30
+eventInvite,Event Invite,Corner popup,desktop,1366,768,400,316,12.0,30
+shippingDelay,Shipping Delay,Bar,desktop,1366,768,1366,58,7.6,30
+holidayHours,Holiday Hours,Bar,desktop,1366,768,1366,58,7.6,30
+age21,Age Confirmation,Centred popup,desktop,1366,768,440,381,16.0,30
+guaranteeSeal,Guarantee Seal,Corner popup,desktop,1366,768,400,346,13.2,30
+secureCheckout,Secure Checkout,Corner popup,desktop,1366,768,400,356,13.6,30
+valentine,Valentine's Gift Offer,Centred popup,desktop,1366,768,440,624,26.2,30
+valentineCountdown,Valentine's Countdown,Centred popup,desktop,1366,768,440,641,26.9,30
+valentineGuide,Valentine's Gift Guide,Image beside text,desktop,1366,768,1040,430,42.6,30
+welcomeBar,Welcome Bar,Bar,desktop,1366,768,1366,58,7.6,30
+halloween,Halloween Sale,Centred popup,desktop,1366,768,440,624,26.2,30
+thanksgiving,Thanksgiving Weekend Offer,Image beside text,desktop,1366,768,1040,430,42.6,30
+summerSale,Summer Sale,Centred popup,desktop,1366,768,440,600,25.2,30
+backToSchool,Back-to-School Offer,Image beside text,desktop,1366,768,1040,430,42.6,30
+welcomeHero,"Welcome Offer, Image Header",Centred popup,desktop,1366,768,440,622,26.1,30
+guideSplit,"Free Guide, Split Layout",Image beside text,desktop,1366,768,1040,430,42.6,30
+eventSplit,"Event Registration, Split Layout",Image beside text,desktop,1366,768,1040,477,47.3,30
+drop48,48-Hour Drop,Centred popup,tablet,768,1024,440,640,35.8,30
+chalkhat,Sticky Note Deal,Centred popup,tablet,768,1024,440,640,35.8,30
+sneakerDrop,Fresh Kicks Drop,Centred popup,tablet,768,1024,440,640,35.8,30
+nightTune,Midnight Audio Sale,Centred popup,tablet,768,1024,440,640,35.8,30
+exitOnly,Last Exit Note,Centred popup,tablet,768,1024,440,655,36.6,30
+waitlist,Queue Ticket,Centred popup,tablet,768,1024,440,608,34.0,30
+glowRitual,Glow Ritual,Centred popup,tablet,768,1024,440,638,35.7,30
+cafeClub,Morning Club,Centred popup,tablet,768,1024,440,638,35.7,30
+wheelWin,Spin to Win,Centred popup,tablet,768,1024,440,491,27.5,30
+giveaway,Bundle Giveaway,Centred popup,tablet,768,1024,440,655,36.6,30
+bfdrop,Black Friday Fortress,Centred popup,tablet,768,1024,440,640,35.8,30
+xmasglow,Winter Unwrap,Centred popup,tablet,768,1024,440,640,35.8,30
+xmasCountdown,Christmas Countdown,Centred popup,tablet,768,1024,440,641,35.9,30
+newYear,New Year Sale,Image beside text,tablet,768,1024,722,430,39.5,30
+cyberdrop,Cyber Monday Reload,Centred popup,tablet,768,1024,440,616,34.5,30
+age18,Age Declaration,Image beside text,tablet,768,1024,722,430,39.5,30
+proofPulse,Proof Pulse,Corner popup,tablet,768,1024,400,110,5.6,26
+barnews,Marquee Masthead,Bar,tablet,768,1024,768,95,9.3,30
+freeship,Free Shipping Rail,Bar,tablet,768,1024,768,95,9.3,30
+tapMeter,Tap Meter,Corner popup,tablet,768,1024,400,270,13.7,30
+microYes,One Small Yes,Centred popup,tablet,768,1024,440,324,18.1,30
+cornerPeek,Corner Peek,Corner popup,tablet,768,1024,400,349,17.8,30
+transit,Transit Card,Centred popup,tablet,768,1024,440,187,10.5,30
+player,Screen Room,Corner popup,tablet,768,1024,400,476,24.2,30
+fullscreenExit,Don't Leave Empty,Full screen,tablet,768,1024,722,384,35.3,30
+leadShelf,Lead Magnet Shelf,Corner popup,tablet,768,1024,400,399,20.3,30
+smsPass,SMS Speed Pass,Corner popup,tablet,768,1024,400,399,20.3,30
+webinarSeat,Webinar Seat,Centred popup,tablet,768,1024,440,441,24.7,30
+firstCode,First-Order Code,Centred popup,tablet,768,1024,440,382,21.4,30
+backStock,Back in Stock,Corner popup,tablet,768,1024,400,399,20.3,30
+lowStock,Low-Stock Batch,Centred popup,tablet,768,1024,440,323,18.1,30
+bundleBuild,Bundle Builder,Centred popup,tablet,768,1024,440,333,18.6,30
+priceWatch,Price Watch,Corner popup,tablet,768,1024,400,428,21.8,30
+loyaltyCard,Loyalty Card,Centred popup,tablet,768,1024,440,382,21.4,30
+referFriend,Refer a Friend,Corner popup,tablet,768,1024,400,384,19.5,30
+reviewAsk,Review Request,Centred popup,tablet,768,1024,440,300,16.8,30
+birthdayClub,Birthday Club,Centred popup,tablet,768,1024,440,382,21.4,30
+cartRescue,Cart Rescue,Centred popup,tablet,768,1024,440,384,21.5,30
+comebackCode,Comeback Code,Centred popup,tablet,768,1024,440,384,21.5,30
+cancelSave,Cancel Saver,Centred popup,tablet,768,1024,440,342,19.1,30
+launchDay,Launch Day,Centred popup,tablet,768,1024,440,323,18.1,30
+eventInvite,Event Invite,Corner popup,tablet,768,1024,400,316,16.1,30
+shippingDelay,Shipping Delay,Bar,tablet,768,1024,768,91,8.9,30
+holidayHours,Holiday Hours,Bar,tablet,768,1024,768,58,5.7,30
+age21,Age Confirmation,Centred popup,tablet,768,1024,440,381,21.3,30
+guaranteeSeal,Guarantee Seal,Corner popup,tablet,768,1024,400,346,17.6,30
+secureCheckout,Secure Checkout,Corner popup,tablet,768,1024,400,356,18.1,30
+valentine,Valentine's Gift Offer,Centred popup,tablet,768,1024,440,624,34.9,30
+valentineCountdown,Valentine's Countdown,Centred popup,tablet,768,1024,440,641,35.9,30
+valentineGuide,Valentine's Gift Guide,Image beside text,tablet,768,1024,722,459,42.1,30
+welcomeBar,Welcome Bar,Bar,tablet,768,1024,768,95,9.3,30
+halloween,Halloween Sale,Centred popup,tablet,768,1024,440,624,34.9,30
+thanksgiving,Thanksgiving Weekend Offer,Image beside text,tablet,768,1024,722,472,43.3,30
+summerSale,Summer Sale,Centred popup,tablet,768,1024,440,600,33.6,30
+backToSchool,Back-to-School Offer,Image beside text,tablet,768,1024,722,448,41.1,30
+welcomeHero,"Welcome Offer, Image Header",Centred popup,tablet,768,1024,440,622,34.8,30
+guideSplit,"Free Guide, Split Layout",Image beside text,tablet,768,1024,722,459,42.1,30
+eventSplit,"Event Registration, Split Layout",Image beside text,tablet,768,1024,722,500,45.9,30
+drop48,48-Hour Drop,Centred popup,phone,414,896,374,599,60.4,30
+chalkhat,Sticky Note Deal,Centred popup,phone,414,896,374,599,60.4,30
+sneakerDrop,Fresh Kicks Drop,Centred popup,phone,414,896,374,599,60.4,30
+nightTune,Midnight Audio Sale,Centred popup,phone,414,896,374,599,60.4,30
+exitOnly,Last Exit Note,Centred popup,phone,414,896,374,614,61.9,30
+waitlist,Queue Ticket,Centred popup,phone,414,896,374,597,60.2,30
+glowRitual,Glow Ritual,Centred popup,phone,414,896,374,638,64.3,30
+cafeClub,Morning Club,Centred popup,phone,414,896,374,620,62.5,30
+wheelWin,Spin to Win,Centred popup,phone,414,896,374,491,49.5,30
+giveaway,Bundle Giveaway,Centred popup,phone,414,896,374,638,64.3,30
+bfdrop,Black Friday Fortress,Centred popup,phone,414,896,374,599,60.4,30
+xmasglow,Winter Unwrap,Centred popup,phone,414,896,374,599,60.4,30
+xmasCountdown,Christmas Countdown,Centred popup,phone,414,896,374,604,60.9,30
+newYear,New Year Sale,Image beside text,phone,414,896,374,562,56.7,30
+cyberdrop,Cyber Monday Reload,Centred popup,phone,414,896,374,599,60.4,30
+age18,Age Declaration,Image beside text,phone,414,896,374,625,63.0,30
+proofPulse,Proof Pulse,Corner popup,phone,414,896,389,110,11.5,26
+barnews,Marquee Masthead,Bar,phone,414,896,414,58,6.5,30
+freeship,Free Shipping Rail,Bar,phone,414,896,414,58,6.5,30
+tapMeter,Tap Meter,Corner popup,phone,414,896,389,270,28.3,30
+microYes,One Small Yes,Centred popup,phone,414,896,374,324,32.7,30
+cornerPeek,Corner Peek,Corner popup,phone,414,896,389,349,36.6,30
+transit,Transit Card,Centred popup,phone,414,896,374,211,21.3,30
+player,Screen Room,Corner popup,phone,414,896,389,470,49.3,30
+fullscreenExit,Don't Leave Empty,Full screen,phone,414,896,374,425,42.9,30
+leadShelf,Lead Magnet Shelf,Corner popup,phone,414,896,389,423,44.4,30
+smsPass,SMS Speed Pass,Corner popup,phone,414,896,389,399,41.8,30
+webinarSeat,Webinar Seat,Centred popup,phone,414,896,374,458,46.2,30
+firstCode,First-Order Code,Centred popup,phone,414,896,374,423,42.6,30
+backStock,Back in Stock,Corner popup,phone,414,896,389,399,41.8,30
+lowStock,Low-Stock Batch,Centred popup,phone,414,896,374,340,34.3,30
+bundleBuild,Bundle Builder,Centred popup,phone,414,896,374,350,35.3,30
+priceWatch,Price Watch,Corner popup,phone,414,896,389,428,44.9,30
+loyaltyCard,Loyalty Card,Centred popup,phone,414,896,374,423,42.6,30
+referFriend,Refer a Friend,Corner popup,phone,414,896,389,384,40.3,30
+reviewAsk,Review Request,Centred popup,phone,414,896,374,324,32.7,30
+birthdayClub,Birthday Club,Centred popup,phone,414,896,374,399,40.2,30
+cartRescue,Cart Rescue,Centred popup,phone,414,896,374,401,40.4,30
+comebackCode,Comeback Code,Centred popup,phone,414,896,374,384,38.7,30
+cancelSave,Cancel Saver,Centred popup,phone,414,896,374,342,34.5,30
+launchDay,Launch Day,Centred popup,phone,414,896,374,323,32.6,30
+eventInvite,Event Invite,Corner popup,phone,414,896,389,316,33.1,30
+shippingDelay,Shipping Delay,Bar,phone,414,896,414,81,9.0,30
+holidayHours,Holiday Hours,Bar,phone,414,896,414,58,6.5,30
+age21,Age Confirmation,Centred popup,phone,414,896,374,422,42.5,30
+guaranteeSeal,Guarantee Seal,Corner popup,phone,414,896,389,346,36.3,30
+secureCheckout,Secure Checkout,Corner popup,phone,414,896,389,356,37.3,30
+valentine,Valentine's Gift Offer,Centred popup,phone,414,896,374,587,59.2,30
+valentineCountdown,Valentine's Countdown,Centred popup,phone,414,896,374,604,60.9,30
+valentineGuide,Valentine's Gift Guide,Image beside text,phone,414,896,374,601,60.6,30
+welcomeBar,Welcome Bar,Bar,phone,414,896,414,81,9.0,30
+halloween,Halloween Sale,Centred popup,phone,414,896,374,587,59.2,30
+thanksgiving,Thanksgiving Weekend Offer,Image beside text,phone,414,896,374,586,59.1,30
+summerSale,Summer Sale,Centred popup,phone,414,896,374,587,59.2,30
+backToSchool,Back-to-School Offer,Image beside text,phone,414,896,374,562,56.7,30
+welcomeHero,"Welcome Offer, Image Header",Centred popup,phone,414,896,374,602,60.7,30
+guideSplit,"Free Guide, Split Layout",Image beside text,phone,414,896,374,625,63.0,30
+eventSplit,"Event Registration, Split Layout",Image beside text,phone,414,896,374,643,64.8,30
+drop48,48-Hour Drop,Centred popup,phone,390,844,350,601,63.9,30
+chalkhat,Sticky Note Deal,Centred popup,phone,390,844,350,584,62.1,30
+sneakerDrop,Fresh Kicks Drop,Centred popup,phone,390,844,350,584,62.1,30
+nightTune,Midnight Audio Sale,Centred popup,phone,390,844,350,584,62.1,30
+exitOnly,Last Exit Note,Centred popup,phone,390,844,350,599,63.7,30
+waitlist,Queue Ticket,Centred popup,phone,390,844,350,605,64.3,30
+glowRitual,Glow Ritual,Centred popup,phone,390,844,350,623,66.2,30
+cafeClub,Morning Club,Centred popup,phone,390,844,350,623,66.2,30
+wheelWin,Spin to Win,Centred popup,phone,390,844,350,508,54.0,30
+giveaway,Bundle Giveaway,Centred popup,phone,390,844,350,653,69.4,30
+bfdrop,Black Friday Fortress,Centred popup,phone,390,844,350,584,62.1,30
+xmasglow,Winter Unwrap,Centred popup,phone,390,844,350,584,62.1,30
+xmasCountdown,Christmas Countdown,Centred popup,phone,390,844,350,591,62.8,30
+newYear,New Year Sale,Image beside text,phone,390,844,350,562,59.8,30
+cyberdrop,Cyber Monday Reload,Centred popup,phone,390,844,350,584,62.1,30
+age18,Age Declaration,Image beside text,phone,390,844,350,642,68.3,30
+proofPulse,Proof Pulse,Corner popup,phone,390,844,367,110,12.3,26
+barnews,Marquee Masthead,Bar,phone,390,844,390,58,6.9,30
+freeship,Free Shipping Rail,Bar,phone,390,844,390,81,9.6,30
+tapMeter,Tap Meter,Corner popup,phone,390,844,367,270,30.1,30
+microYes,One Small Yes,Centred popup,phone,390,844,350,348,37.0,30
+cornerPeek,Corner Peek,Corner popup,phone,390,844,367,349,38.9,30
+transit,Transit Card,Centred popup,phone,390,844,350,211,22.4,30
+player,Screen Room,Corner popup,phone,390,844,367,458,51.1,30
+fullscreenExit,Don't Leave Empty,Full screen,phone,390,844,350,449,47.7,30
+leadShelf,Lead Magnet Shelf,Corner popup,phone,390,844,367,423,47.2,30
+smsPass,SMS Speed Pass,Corner popup,phone,390,844,367,399,44.5,30
+webinarSeat,Webinar Seat,Centred popup,phone,390,844,350,482,51.3,30
+firstCode,First-Order Code,Centred popup,phone,390,844,350,423,45.0,30
+backStock,Back in Stock,Corner popup,phone,390,844,367,423,47.2,30
+lowStock,Low-Stock Batch,Centred popup,phone,390,844,350,340,36.2,30
+bundleBuild,Bundle Builder,Centred popup,phone,390,844,350,373,39.7,30
+priceWatch,Price Watch,Corner popup,phone,390,844,367,452,50.4,30
+loyaltyCard,Loyalty Card,Centred popup,phone,390,844,350,423,45.0,30
+referFriend,Refer a Friend,Corner popup,phone,390,844,367,384,42.8,30
+reviewAsk,Review Request,Centred popup,phone,390,844,350,324,34.5,30
+birthdayClub,Birthday Club,Centred popup,phone,390,844,350,399,42.4,30
+cartRescue,Cart Rescue,Centred popup,phone,390,844,350,401,42.6,30
+comebackCode,Comeback Code,Centred popup,phone,390,844,350,384,40.8,30
+cancelSave,Cancel Saver,Centred popup,phone,390,844,350,383,40.7,30
+launchDay,Launch Day,Centred popup,phone,390,844,350,323,34.3,30
+eventInvite,Event Invite,Corner popup,phone,390,844,367,316,35.2,30
+shippingDelay,Shipping Delay,Bar,phone,390,844,390,81,9.6,30
+holidayHours,Holiday Hours,Bar,phone,390,844,390,81,9.6,30
+age21,Age Confirmation,Centred popup,phone,390,844,350,422,44.9,30
+guaranteeSeal,Guarantee Seal,Corner popup,phone,390,844,367,346,38.6,30
+secureCheckout,Secure Checkout,Corner popup,phone,390,844,367,356,39.7,30
+valentine,Valentine's Gift Offer,Centred popup,phone,390,844,350,573,60.9,30
+valentineCountdown,Valentine's Countdown,Centred popup,phone,390,844,350,591,62.8,30
+valentineGuide,Valentine's Gift Guide,Image beside text,phone,390,844,350,625,66.5,30
+welcomeBar,Welcome Bar,Bar,phone,390,844,390,81,9.6,30
+halloween,Halloween Sale,Centred popup,phone,390,844,350,573,60.9,30
+thanksgiving,Thanksgiving Weekend Offer,Image beside text,phone,390,844,350,586,62.3,30
+summerSale,Summer Sale,Centred popup,phone,390,844,350,573,60.9,30
+backToSchool,Back-to-School Offer,Image beside text,phone,390,844,350,562,59.8,30
+welcomeHero,"Welcome Offer, Image Header",Centred popup,phone,390,844,350,589,62.6,30
+guideSplit,"Free Guide, Split Layout",Image beside text,phone,390,844,350,625,66.5,30
+eventSplit,"Event Registration, Split Layout",Image beside text,phone,390,844,350,643,68.4,30
+drop48,48-Hour Drop,Centred popup,phone,360,800,320,582,64.7,30
+chalkhat,Sticky Note Deal,Centred popup,phone,360,800,320,565,62.8,30
+sneakerDrop,Fresh Kicks Drop,Centred popup,phone,360,800,320,589,65.4,30
+nightTune,Midnight Audio Sale,Centred popup,phone,360,800,320,565,62.8,30
+exitOnly,Last Exit Note,Centred popup,phone,360,800,320,604,67.1,30
+waitlist,Queue Ticket,Centred popup,phone,360,800,320,587,65.2,30
+glowRitual,Glow Ritual,Centred popup,phone,360,800,320,604,67.1,30
+cafeClub,Morning Club,Centred popup,phone,360,800,320,604,67.1,30
+wheelWin,Spin to Win,Centred popup,phone,360,800,320,508,56.4,30
+giveaway,Bundle Giveaway,Centred popup,phone,360,800,320,634,70.4,30
+bfdrop,Black Friday Fortress,Centred popup,phone,360,800,320,565,62.8,30
+xmasglow,Winter Unwrap,Centred popup,phone,360,800,320,582,64.7,30
+xmasCountdown,Christmas Countdown,Centred popup,phone,360,800,320,574,63.8,30
+newYear,New Year Sale,Image beside text,phone,360,800,320,603,67.0,30
+cyberdrop,Cyber Monday Reload,Centred popup,phone,360,800,320,565,62.8,30
+age18,Age Declaration,Image beside text,phone,360,800,320,642,71.3,30
+proofPulse,Proof Pulse,Corner popup,phone,360,800,338,124,14.6,26
+barnews,Marquee Masthead,Bar,phone,360,800,360,81,10.1,30
+freeship,Free Shipping Rail,Bar,phone,360,800,360,81,10.1,30
+tapMeter,Tap Meter,Corner popup,phone,360,800,338,300,35.2,30
+microYes,One Small Yes,Centred popup,phone,360,800,320,348,38.7,30
+cornerPeek,Corner Peek,Corner popup,phone,360,800,338,398,46.7,30
+transit,Transit Card,Centred popup,phone,360,800,320,260,28.9,30
+player,Screen Room,Corner popup,phone,360,800,338,442,51.9,30
+fullscreenExit,Don't Leave Empty,Full screen,phone,360,800,320,449,49.9,30
+leadShelf,Lead Magnet Shelf,Corner popup,phone,360,800,338,423,49.6,30
+smsPass,SMS Speed Pass,Corner popup,phone,360,800,338,423,49.6,30
+webinarSeat,Webinar Seat,Centred popup,phone,360,800,320,482,53.6,30
+firstCode,First-Order Code,Centred popup,phone,360,800,320,423,47.0,30
+backStock,Back in Stock,Corner popup,phone,360,800,338,423,49.6,30
+lowStock,Low-Stock Batch,Centred popup,phone,360,800,320,340,37.8,30
+bundleBuild,Bundle Builder,Centred popup,phone,360,800,320,405,45.0,30
+priceWatch,Price Watch,Corner popup,phone,360,800,338,452,53.0,30
+loyaltyCard,Loyalty Card,Centred popup,phone,360,800,320,423,47.0,30
+referFriend,Refer a Friend,Corner popup,phone,360,800,338,384,45.1,30
+reviewAsk,Review Request,Centred popup,phone,360,800,320,342,38.0,30
+birthdayClub,Birthday Club,Centred popup,phone,360,800,320,423,47.0,30
+cartRescue,Cart Rescue,Centred popup,phone,360,800,320,401,44.6,30
+comebackCode,Comeback Code,Centred popup,phone,360,800,320,401,44.6,30
+cancelSave,Cancel Saver,Centred popup,phone,360,800,320,413,45.9,30
+launchDay,Launch Day,Centred popup,phone,360,800,320,323,35.9,30
+eventInvite,Event Invite,Corner popup,phone,360,800,338,316,37.1,30
+shippingDelay,Shipping Delay,Bar,phone,360,800,360,81,10.1,30
+holidayHours,Holiday Hours,Bar,phone,360,800,360,81,10.1,30
+age21,Age Confirmation,Centred popup,phone,360,800,320,422,46.9,30
+guaranteeSeal,Guarantee Seal,Corner popup,phone,360,800,338,346,40.6,30
+secureCheckout,Secure Checkout,Corner popup,phone,360,800,338,412,48.4,30
+valentine,Valentine's Gift Offer,Centred popup,phone,360,800,320,574,63.8,30
+valentineCountdown,Valentine's Countdown,Centred popup,phone,360,800,320,574,63.8,30
+valentineGuide,Valentine's Gift Guide,Image beside text,phone,360,800,320,625,69.4,30
+welcomeBar,Welcome Bar,Bar,phone,360,800,360,81,10.1,30
+halloween,Halloween Sale,Centred popup,phone,360,800,320,556,61.8,30
+thanksgiving,Thanksgiving Weekend Offer,Image beside text,phone,360,800,320,631,70.1,30
+summerSale,Summer Sale,Centred popup,phone,360,800,320,574,63.8,30
+backToSchool,Back-to-School Offer,Image beside text,phone,360,800,320,603,67.0,30
+welcomeHero,"Welcome Offer, Image Header",Centred popup,phone,360,800,320,596,66.2,30
+guideSplit,"Free Guide, Split Layout",Image beside text,phone,360,800,320,625,69.4,30
+eventSplit,"Event Registration, Split Layout",Image beside text,phone,360,800,320,684,76.0,30
+drop48,48-Hour Drop,Centred popup,phone,360,640,320,582,80.8,30
+chalkhat,Sticky Note Deal,Centred popup,phone,360,640,320,565,78.5,30
+sneakerDrop,Fresh Kicks Drop,Centred popup,phone,360,640,320,589,81.8,30
+nightTune,Midnight Audio Sale,Centred popup,phone,360,640,320,565,78.5,30
+exitOnly,Last Exit Note,Centred popup,phone,360,640,320,604,83.9,30
+waitlist,Queue Ticket,Centred popup,phone,360,640,320,587,81.5,30
+glowRitual,Glow Ritual,Centred popup,phone,360,640,320,604,83.9,30
+cafeClub,Morning Club,Centred popup,phone,360,640,320,604,83.9,30
+wheelWin,Spin to Win,Centred popup,phone,360,640,320,508,70.6,30
+giveaway,Bundle Giveaway,Centred popup,phone,360,640,320,634,88.1,30
+bfdrop,Black Friday Fortress,Centred popup,phone,360,640,320,565,78.5,30
+xmasglow,Winter Unwrap,Centred popup,phone,360,640,320,582,80.8,30
+xmasCountdown,Christmas Countdown,Centred popup,phone,360,640,320,574,79.7,30
+newYear,New Year Sale,Image beside text,phone,360,640,320,603,83.8,30
+cyberdrop,Cyber Monday Reload,Centred popup,phone,360,640,320,565,78.5,30
+age18,Age Declaration,Image beside text,phone,360,640,320,642,88.9,30
+proofPulse,Proof Pulse,Corner popup,phone,360,640,338,124,18.2,26
+barnews,Marquee Masthead,Bar,phone,360,640,360,81,12.7,30
+freeship,Free Shipping Rail,Bar,phone,360,640,360,81,12.7,30
+tapMeter,Tap Meter,Corner popup,phone,360,640,338,300,44.0,30
+microYes,One Small Yes,Centred popup,phone,360,640,320,348,48.3,30
+cornerPeek,Corner Peek,Corner popup,phone,360,640,338,398,58.4,30
+transit,Transit Card,Centred popup,phone,360,640,320,260,36.1,30
+player,Screen Room,Corner popup,phone,360,640,338,442,64.8,30
+fullscreenExit,Don't Leave Empty,Full screen,phone,360,640,320,449,62.4,30
+leadShelf,Lead Magnet Shelf,Corner popup,phone,360,640,338,423,62.1,30
+smsPass,SMS Speed Pass,Corner popup,phone,360,640,338,423,62.1,30
+webinarSeat,Webinar Seat,Centred popup,phone,360,640,320,482,66.9,30
+firstCode,First-Order Code,Centred popup,phone,360,640,320,423,58.8,30
+backStock,Back in Stock,Corner popup,phone,360,640,338,423,62.1,30
+lowStock,Low-Stock Batch,Centred popup,phone,360,640,320,340,47.2,30
+bundleBuild,Bundle Builder,Centred popup,phone,360,640,320,405,56.3,30
+priceWatch,Price Watch,Corner popup,phone,360,640,338,452,66.3,30
+loyaltyCard,Loyalty Card,Centred popup,phone,360,640,320,423,58.8,30
+referFriend,Refer a Friend,Corner popup,phone,360,640,338,384,56.3,30
+reviewAsk,Review Request,Centred popup,phone,360,640,320,342,47.5,30
+birthdayClub,Birthday Club,Centred popup,phone,360,640,320,423,58.8,30
+cartRescue,Cart Rescue,Centred popup,phone,360,640,320,401,55.7,30
+comebackCode,Comeback Code,Centred popup,phone,360,640,320,401,55.7,30
+cancelSave,Cancel Saver,Centred popup,phone,360,640,320,413,57.4,30
+launchDay,Launch Day,Centred popup,phone,360,640,320,323,44.9,30
+eventInvite,Event Invite,Corner popup,phone,360,640,338,316,46.4,30
+shippingDelay,Shipping Delay,Bar,phone,360,640,360,81,12.7,30
+holidayHours,Holiday Hours,Bar,phone,360,640,360,81,12.7,30
+age21,Age Confirmation,Centred popup,phone,360,640,320,422,58.6,30
+guaranteeSeal,Guarantee Seal,Corner popup,phone,360,640,338,346,50.8,30
+secureCheckout,Secure Checkout,Corner popup,phone,360,640,338,412,60.4,30
+valentine,Valentine's Gift Offer,Centred popup,phone,360,640,320,574,79.7,30
+valentineCountdown,Valentine's Countdown,Centred popup,phone,360,640,320,574,79.7,30
+valentineGuide,Valentine's Gift Guide,Image beside text,phone,360,640,320,625,86.8,30
+welcomeBar,Welcome Bar,Bar,phone,360,640,360,81,12.7,30
+halloween,Halloween Sale,Centred popup,phone,360,640,320,556,77.2,30
+thanksgiving,Thanksgiving Weekend Offer,Image beside text,phone,360,640,320,631,87.6,30
+summerSale,Summer Sale,Centred popup,phone,360,640,320,574,79.7,30
+backToSchool,Back-to-School Offer,Image beside text,phone,360,640,320,603,83.8,30
+welcomeHero,"Welcome Offer, Image Header",Centred popup,phone,360,640,320,596,82.8,30
+guideSplit,"Free Guide, Split Layout",Image beside text,phone,360,640,320,625,86.8,30
+eventSplit,"Event Registration, Split Layout",Image beside text,phone,360,640,320,684,88.9,30
