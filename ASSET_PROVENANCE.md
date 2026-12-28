@@ -164,3 +164,7 @@ Two further original pieces, `paper-hearts` and `sealed-letter`, were authored f
 `assets/guides/popup-size-chart.*` is drawn by `scripts/generate-size-chart.cjs` from this project's own measurements in `assets/data/popup-sizes.csv` (made by `scripts/measure-popup-sizes.cjs`). The chart and the data are published under CC BY 4.0.
 
 Three more scenes, `scene-portfolio`, `scene-cafe` and `scene-phones`, were captured with `scripts/capture-guide-heroes.cjs`: catalog templates over small original sample pages, with project artwork and sample text. Every scene now also has a `.jpg` copy for link previews. No photographs, stock images or third-party products.
+
+## WordPress guide screenshots (2026-12-28)
+
+`assets/guides/wp-*.webp` are screenshots taken for this project of WordPress 7.2 running in WordPress Playground, with the published PopupLoom plugin or the PopupLoom install code and a sample popup from this project's template catalog. The widget ID shown is a made-up example. No third-party media.

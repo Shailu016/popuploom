@@ -3,161 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free WordPress Popup Builder: Plugin or Code | PopupLoom</title>
-<meta name="description" content="Build a WordPress popup free in PopupLoom, then add it with the plugin from WordPress.org or two lines of code. Setup, testing and common fixes.">
+<title>WordPress Popup: Free Builder, Plugin or Code | PopupLoom</title>
+<meta name="description" content="Free WordPress popup builder: add a popup with the plugin, a Custom HTML block or your theme footer. Tested on WordPress 7.2, with screenshots.">
 <link rel="canonical" href="https://popuploom.com/guides/wordpress-popup.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="stylesheet" href="/ui.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="PopupLoom">
-<meta property="og:title" content="Free WordPress Popup Builder: Plugin or Code | PopupLoom">
-<meta property="og:description" content="Build a WordPress popup free in PopupLoom, then add it with the plugin from WordPress.org or two lines of code. Setup, testing and common fixes.">
+<meta property="og:title" content="WordPress Popup: Free Builder, Plugin or Code | PopupLoom">
+<meta property="og:description" content="Free WordPress popup builder: add a popup with the plugin, a Custom HTML block or your theme footer. Tested on WordPress 7.2, with screenshots.">
 <meta property="og:url" content="https://popuploom.com/guides/wordpress-popup.html">
 <meta property="og:image" content="https://popuploom.com/assets/guides/scene-blog.jpg">
 <meta property="og:image:alt" content="A sample blog article with a corner slide-in offering a free guide for an email address (illustration)">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="750">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free WordPress Popup Builder: Plugin or Code | PopupLoom">
-<meta name="twitter:description" content="Build a WordPress popup free in PopupLoom, then add it with the plugin from WordPress.org or two lines of code. Setup, testing and common fixes.">
+<meta name="twitter:title" content="WordPress Popup: Free Builder, Plugin or Code | PopupLoom">
+<meta name="twitter:description" content="Free WordPress popup builder: add a popup with the plugin, a Custom HTML block or your theme footer. Tested on WordPress 7.2, with screenshots.">
 <meta name="twitter:image" content="https://popuploom.com/assets/guides/scene-blog.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://popuploom.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://popuploom.com/guides/"},{"@type":"ListItem","position":3,"name":"Popup in WordPress","item":"https://popuploom.com/guides/wordpress-popup.html"}]},{"@type":"Article","@id":"https://popuploom.com/guides/wordpress-popup.html#article","headline":"Free WordPress popup builder: plugin or code","description":"Build a WordPress popup free in PopupLoom, then add it with the plugin from WordPress.org or two lines of code. Setup, testing and common fixes.","datePublished":"2026-11-05","dateModified":"2026-12-06","author":{"@id":"https://popuploom.com/#organization"},"publisher":{"@id":"https://popuploom.com/#organization"},"mainEntityOfPage":"https://popuploom.com/guides/wordpress-popup.html","image":{"@type":"ImageObject","url":"https://popuploom.com/assets/guides/scene-blog.jpg","width":1200,"height":750,"caption":"A sample blog article with a corner slide-in offering a free guide for an email address (illustration)"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add a popup in WordPress for free?","acceptedAnswer":{"@type":"Answer","text":"Build it in PopupLoom, save it, copy the two-line install code, and paste it into a Custom HTML block or your theme footer. There is no per-view charge. You still need permission to add custom HTML or edit theme code."}},{"@type":"Question","name":"Do I need a WordPress popup plugin?","acceptedAnswer":{"@type":"Answer","text":"No. A plugin is optional. A footer snippet or one Custom HTML block is enough. A code-snippet plugin is only a paste box for the same two lines; it is not required if you can edit a child theme."}},{"@type":"Question","name":"Why is my WordPress popup not showing?","acceptedAnswer":{"@type":"Answer","text":"Check the published page source first. If the script is missing, the cause is usually unfiltered_html, a security plugin or a host filter. If the script is present, check caching, the frequency rule, the trigger type and the browser console."}},{"@type":"Question","name":"Will this work with a block theme?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you can inject the snippet before the closing body tag. Block themes use the Site Editor, so a code-snippet plugin or a child theme is usually simpler than editing a block template directly."}},{"@type":"Question","name":"Can I use PopupLoom as a WordPress popup builder?","acceptedAnswer":{"@type":"Answer","text":"Yes. You design the popup in PopupLoom's visual studio, with templates, triggers, page rules and a lead inbox, then connect it to WordPress with the plugin or two lines of code. The builder lives on PopupLoom, not inside the WordPress admin."}},{"@type":"Question","name":"Is there a PopupLoom WordPress plugin?","acceptedAnswer":{"@type":"Answer","text":"Yes. PopupLoom Popup Builder Embeds is in the WordPress.org plugin directory. Install it, open Settings &gt; PopupLoom and paste your widget ID. It only loads the hosted PopupLoom runtime; you still design the popup in the PopupLoom studio. A plugin is optional, because pasting the two-line install code into a Custom HTML block or a child theme works too."}},{"@type":"Question","name":"Does the popup work in the WordPress editor preview?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Scripts are often stripped in the editor and block preview. Test the published URL in a private window."}},{"@type":"Question","name":"Can I show the popup on only one WordPress page?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use a Custom HTML block on that page instead of site-wide footer code. Keep the div and script together."}}]}]}</script>
+<link rel="stylesheet" href="/ui.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://popuploom.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://popuploom.com/guides/"},{"@type":"ListItem","position":3,"name":"WordPress popup","item":"https://popuploom.com/guides/wordpress-popup.html"}]},{"@type":"Article","@id":"https://popuploom.com/guides/wordpress-popup.html#article","headline":"Free WordPress popup builder: plugin, block or footer","description":"Free WordPress popup builder: add a popup with the plugin, a Custom HTML block or your theme footer. Tested on WordPress 7.2, with screenshots.","datePublished":"2026-11-05","dateModified":"2026-12-28","author":{"@type":"Person","name":"Shailu016","url":"https://popuploom.com/about.html"},"publisher":{"@id":"https://popuploom.com/#organization"},"mainEntityOfPage":"https://popuploom.com/guides/wordpress-popup.html","image":{"@type":"ImageObject","url":"https://popuploom.com/assets/guides/scene-blog.jpg","width":1200,"height":750,"caption":"A sample blog article with a corner slide-in offering a free guide for an email address (illustration)"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add a popup in WordPress for free?","acceptedAnswer":{"@type":"Answer","text":"Build it in PopupLoom and save it with a free account. Then install the PopupLoom plugin and paste your widget ID, or paste the two-line install code into a Custom HTML block or the theme footer. There is no charge per view."}},{"@type":"Question","name":"Do I need a WordPress popup plugin?","acceptedAnswer":{"@type":"Answer","text":"No. A Custom HTML block or your footer is enough. The free plugin is there if you would rather paste one ID into a settings screen."}},{"@type":"Question","name":"Why is my WordPress popup not showing?","acceptedAnswer":{"@type":"Answer","text":"Look at the published page source. If the script is missing, your account may not be allowed to save scripts, or a security plugin removed it. If it is there, check caching, the frequency setting, the trigger and the browser console."}},{"@type":"Question","name":"Will this work with a block theme?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Appearance, then Editor, open Patterns, then the Footer template part, add a Custom HTML block with the two lines and save. We tested this on the default block theme of WordPress 7.2."}},{"@type":"Question","name":"Can I use PopupLoom as a WordPress popup builder?","acceptedAnswer":{"@type":"Answer","text":"Yes. You design the popup in PopupLoom's visual studio, then connect it to WordPress with the plugin or the install code. The builder runs on PopupLoom, not inside the WordPress dashboard."}},{"@type":"Question","name":"Is there a PopupLoom WordPress plugin?","acceptedAnswer":{"@type":"Answer","text":"Yes. PopupLoom Popup Builder Embeds is in the WordPress.org plugin directory. It needs WordPress 6.0 and PHP 7.4 or later."}},{"@type":"Question","name":"Can I show the popup on only one WordPress page?","acceptedAnswer":{"@type":"Answer","text":"Yes. Put the Custom HTML block on that page only, or keep the site-wide plugin and limit the popup to that path with page rules in the studio."}}]}]}</script>
+<style>
+.pl-table{width:100%;border-collapse:collapse;font-size:14px}
+.pl-table th,.pl-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top;text-align:left}
+.pl-table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+.pl-wrap{overflow-x:auto;margin:0 0 1.15em}
+.pl-code{padding:16px;border:1px solid var(--line);border-radius:12px;background:#0b0d12;overflow:auto;font-size:13px;line-height:1.65}
+.pl-code code{font-family:var(--font-mono);color:#dbe3f4}
+@media (max-width:600px){
+.pl-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pl-stack,.pl-stack tbody,.pl-stack tr,.pl-stack td{display:block}
+.pl-stack tr{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.pl-stack tr:last-child{border-bottom:0}
+.pl-stack td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 12px;padding:4px 0;border:0}
+.pl-stack td::before{content:attr(data-label);font-size:12.5px;line-height:1.9;color:var(--muted)}
+}
+</style>
 <!--pl:fonts--><link rel="preload" href="/assets/fonts/bricolage-grotesque-normal-latin.a79fdb52d4.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-normal-latin.19f9c92546.woff2" as="font" type="font/woff2" crossorigin><!--/pl:fonts-->
 </head>
 <body>
 <!--pl:nav--><a class="skip-link" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main"><div class="wrap inner"><a class="logo" href="/"><span class="mark"><svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="12.2" cy="16" r="5.4"/><circle cx="19.8" cy="16" r="5.4"/></svg></span> Popup<span><i>Loom</i></span></a><div class="nav-links"><a href="/templates.html">Templates</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/free-popup-builder-no-limits.html">No limits</a><a href="/faq.html">FAQ</a></div><div class="nav-cta"><a class="btn primary small" href="/studio.html?tpl=blank">Open the studio</a></div></div></nav><div class="pl-progress" aria-hidden="true"><i></i></div><!--/pl:nav-->
 <main id="main" class="doc">
-<!--pl:hero--><div class="doc-hero"><div class="wrap doc-hero-in"><div class="doc-hero-copy"><nav class="mut" aria-label="Breadcrumb" style="font-size:13px;margin-top:10px"><a href="/">Home</a> › <a href="/guides/">Guides</a> › <span>WordPress</span></nav><div class="kicker">Guide</div><h1>Free WordPress popup builder: plugin or code</h1><p class="mut doc-byline" style="font-size:13px;margin:6px 0 18px">By <a href="/about.html">Shailu016</a>, founder of PopupLoom · Last updated 6 December 2026 · <span class="doc-rt">9 min read</span></p><nav class="doc-actions" aria-label="Next steps"><a class="btn primary" href="/studio.html?tpl=leadShelf">Try Lead Magnet Shelf in the studio</a><a class="btn ghost" href="/templates.html">Browse 58 templates</a></nav></div><aside class="doc-hero-vis"><figure class="doc-shot"><img class="doc-shot-img" src="/assets/guides/scene-blog.webp" srcset="/assets/guides/scene-blog-600.webp 600w, /assets/guides/scene-blog.webp 1200w" sizes="(max-width: 1000px) 100vw, 520px" width="1200" height="750" alt="A sample blog article with a corner slide-in offering a free guide for an email address (illustration)" fetchpriority="high" decoding="async"><figcaption>A corner signup over a sample article.</figcaption></figure></aside></div></div><!--/pl:hero-->
+<!--pl:hero--><div class="doc-hero"><div class="wrap doc-hero-in"><div class="doc-hero-copy"><nav class="mut" aria-label="Breadcrumb" style="font-size:13px;margin-top:10px"><a href="/">Home</a> › <a href="/guides/">Guides</a> › <span>WordPress</span></nav><div class="kicker">Guide</div><h1>Free WordPress popup builder: plugin, block or footer</h1><div class="pl-meta doc-byline">
+      <span>By <a href="/about.html">Shailu016</a>, founder of PopupLoom</span>
+      <span>Published 5 November 2026</span>
+      <span>Last updated 28 December 2026</span>
+      <span>Tested on WordPress 7.2</span>
+    <span class="doc-rt">6 min read</span></div><nav class="doc-actions" aria-label="Next steps"><a class="btn primary" href="/studio.html?tpl=leadShelf">Try Lead Magnet Shelf in the studio</a><a class="btn ghost" href="/templates.html">Browse 58 templates</a></nav><p class="doc-trust">Free to use · no credit card · no pageview cap</p></div><aside class="doc-hero-vis"><figure class="doc-shot"><img class="doc-shot-img" src="/assets/guides/scene-blog.webp" srcset="/assets/guides/scene-blog-600.webp 600w, /assets/guides/scene-blog.webp 1200w" sizes="(max-width: 1000px) 100vw, 520px" width="1200" height="750" alt="A sample blog article with a corner slide-in offering a free guide for an email address (illustration)" fetchpriority="high" decoding="async"><figcaption>A corner signup over a sample article.</figcaption></figure></aside></div></div><!--/pl:hero-->
 <div class="wrap doc-wrap"><div class="doc-grid"><!--pl:grid-->
-<!--pl:toc-m--><nav class="doc-toc-m" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#popup-in-wordpress-the-short-version">Popup in WordPress: the short version</a></li><li><a href="#wordpress-plugin">Set it up with the PopupLoom WordPress plugin</a></li><li><a href="#why-not-just-install-a-popup-plugin">Plugin or code: which to choose</a></li><li><a href="#popup-builder-for-wordpress">A popup builder for WordPress, with or without a plugin</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#step-1-save-the-popup-and-copy-its-code">Step 1: Save the popup and copy its code</a></li><li><a href="#step-2-add-it-with-a-custom-html-block">Step 2: Add it with a Custom HTML block</a></li><li><a href="#step-3-or-add-it-once-in-footer-code">Step 3: Or add it once in footer code</a></li><li><a href="#step-4-clear-caches-and-test">Step 4: Clear caches and test</a></li><li><a href="#common-wordpress-problems">Common WordPress problems</a></li><li><a href="#removing-the-popup">Removing the popup</a></li><li><a href="#wordpress-popup-faq">WordPress popup FAQ</a></li></ol></details></nav><!--/pl:toc-m-->
+<!--pl:toc-m--><nav class="doc-toc-m" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#which-way">Which way should you pick?</a></li><li><a href="#wordpress-plugin">Way 1: the free WordPress popup plugin</a></li><li><a href="#custom-html-block">Way 2: a Custom HTML block on one page</a></li><li><a href="#theme-footer">Way 3: the theme footer, on every page</a></li><li><a href="#who-can-add-scripts">Who can add the code?</a></li><li><a href="#own-code">Prefer to write your own popup?</a></li><li><a href="#popup-builder-for-wordpress">Popup types that suit a WordPress site</a></li><li><a href="#common-wordpress-problems">WordPress popup not showing?</a></li><li><a href="#removing-the-popup">How to remove it</a></li><li><a href="#wordpress-popup-faq">WordPress popup FAQ</a></li><li><a href="#official-references">Official references</a></li></ol></details></nav><!--/pl:toc-m-->
 <article class="doc-body">
-<p class="mut">Checked against the official WordPress Custom HTML block documentation on 12 November 2026. This guide was not tested on a live WordPress install; themes, roles, hosts and caching layers vary, so verify on staging first.</p>
+<p class="mut">Tested on 28 December 2026 on WordPress 7.2 in <a href="https://playground.wordpress.net/" target="_blank" rel="noopener">WordPress Playground</a>, with its default block theme and no caching or security plugins. Yours may differ, so check your own site.</p>
 
-    <p><strong>You can add a PopupLoom popup to WordPress with its free plugin or with two lines of code.</strong> Build the popup once, then keep the design editable from the hosted studio. This page covers both routes, what breaks most often, and how to choose between them.</p>
+    <p><strong>There are three free ways to add a popup in WordPress: a plugin, a Custom HTML block on one page, or your theme's footer.</strong> All three below show the same popup, designed in PopupLoom. You do not need to pay for a plugin and there is no pageview limit.</p>
 
-    <h2 id="popup-in-wordpress-the-short-version">Popup in WordPress: the short version</h2>
+    <h2 id="which-way">Which way should you pick?</h2>
+    <div class="pl-wrap"><table class="pl-table pl-stack card">
+      <thead><tr><th>Way</th><th>Where the popup shows</th><th>Pick it when</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Way"><span><a href="#wordpress-plugin"><strong>Plugin</strong></a></span></td><td data-label="Where the popup shows"><span>The whole site</span></td><td data-label="Pick it when"><span>You want one setting and no code</span></td></tr>
+        <tr><td data-label="Way"><span><a href="#custom-html-block"><strong>Custom HTML block</strong></a></span></td><td data-label="Where the popup shows"><span>Only the page or post you add it to</span></td><td data-label="Pick it when"><span>The offer belongs to one page</span></td></tr>
+        <tr><td data-label="Way"><span><a href="#theme-footer"><strong>Theme footer</strong></a></span></td><td data-label="Where the popup shows"><span>The whole site</span></td><td data-label="Pick it when"><span>You want no extra plugin</span></td></tr>
+      </tbody>
+    </table></div>
+    <figure class="tpl-shot"><img class="tpl-shot-img" src="/assets/guides/wp-popup-live.webp" srcset="/assets/guides/wp-popup-live-600.webp 600w, /assets/guides/wp-popup-live.webp 1200w" sizes="(max-width: 700px) 100vw, 720px" width="1200" height="750" loading="lazy" decoding="async" alt="A WordPress blog page on the default theme with a PopupLoom corner popup offering a free checklist for an email address"><figcaption>A PopupLoom popup on the test site. The text is template sample copy.</figcaption></figure>
+    <p>First make the popup: open a <a href="/templates.html">template</a> in the studio, change the words and colours, choose <a href="/guides/popup-timing.html">when it appears</a>, and save it with a free account. <strong>Publish</strong> gives you the widget ID and the install code.</p>
+
+    <h2 id="wordpress-plugin">Way 1: the free WordPress popup plugin</h2>
     <ol>
-      <li>Create and save the popup in the <a href="/studio.html?tpl=blank">PopupLoom studio</a>.</li>
-      <li>Copy the two-line install code from <strong>Publish</strong>.</li>
-      <li>Paste it before <code>&lt;/body&gt;</code> in a child theme, in a code-snippet plugin, or in a Custom HTML block on one page.</li>
-      <li>Purge every cache layer and test the published URL in a private window.</li>
+      <li>In WordPress, open <strong>Plugins</strong>, then <strong>Add Plugin</strong>, and search for PopupLoom.</li>
+      <li>Install and activate <a href="https://wordpress.org/plugins/popuploom/" target="_blank" rel="noopener">PopupLoom Popup Builder Embeds</a>.</li>
+      <li>Open <strong>Settings</strong>, then <strong>PopupLoom</strong>.</li>
+      <li>Paste your widget ID, which starts with <code>wan_</code>, and save.</li>
+      <li>Open your site in a private window and check the popup.</li>
     </ol>
-    <p>That is the whole integration. You do not need a plugin, there is no database table to create, and there is no per-pageview fee. If you would rather have a settings screen, the free <a href="https://wordpress.org/plugins/popuploom/">PopupLoom Popup Builder Embeds</a> plugin takes the same widget ID. The popup configuration stays on PopupLoom's side, so you can change the offer or design later without editing the WordPress site again.</p>
-
-    <h2 id="wordpress-plugin">Set it up with the PopupLoom WordPress plugin</h2>
-    <p>The free <a href="https://wordpress.org/plugins/popuploom/">PopupLoom Popup Builder Embeds</a> plugin puts one popup on the whole site without editing theme files. It needs WordPress 6.0 or later and PHP 7.4 or later.</p>
-    <ol>
-      <li>In WordPress, open <strong>Plugins &gt; Add New</strong>, search for PopupLoom, then install and activate it.</li>
-      <li>Save a popup in the <a href="/studio.html?tpl=blank">PopupLoom studio</a> with a free account and copy its widget ID, which starts with <code>wan_</code>.</li>
-      <li>Open <strong>Settings &gt; PopupLoom</strong>, paste the ID and save.</li>
-      <li>Purge your caches and test the published site in a private window.</li>
-    </ol>
-    <p>The plugin holds one site-wide widget. For a popup on a single page, use a Custom HTML block on that page or the popup's own URL targeting, and do not run the plugin and a pasted snippet of the same popup together. The plugin stores no API key, adds no WordPress tracking or cookies and reads no order or customer data; the hosted popup script still records views and form submissions according to the popup's settings.</p>
+    <figure class="tpl-shot"><img class="tpl-shot-img" src="/assets/guides/wp-plugin-settings.webp" srcset="/assets/guides/wp-plugin-settings-600.webp 600w, /assets/guides/wp-plugin-settings.webp 1200w" sizes="(max-width: 700px) 100vw, 720px" width="1200" height="750" loading="lazy" decoding="async" alt="The PopupLoom settings screen in the WordPress dashboard with a widget ID typed into the Widget ID field"><figcaption>Settings, then PopupLoom. The ID shown is a made-up example.</figcaption></figure>
+    <p>The plugin holds one popup for the whole site. It stores no API key, adds no WordPress tracking or cookies and reads no order or customer data. The popup itself still counts views and form entries in your PopupLoom account.</p>
 
     <!--pl:inline-cta--><aside class="doc-inline-cta"><span class="doc-inline-img"><img class="doc-card-pic" src="/assets/templates/leadShelf.webp" srcset="/assets/templates/leadShelf-600.webp 600w, /assets/templates/leadShelf.webp 1200w" sizes="180px" width="1200" height="750" alt="Lead Magnet Shelf popup template preview: Corner slide-in with an email field for a content upgrade; the owner delivers the file" loading="lazy" decoding="async"></span><div><strong>Try it on your own page</strong><p>Open the Lead Magnet Shelf template, replace the sample text with your own and preview it on desktop and mobile. Free, no credit card.</p><a class="btn primary small" href="/studio.html?tpl=leadShelf">Open it in the studio</a></div></aside><!--/pl:inline-cta-->
-<h2 id="why-not-just-install-a-popup-plugin">Plugin or code: which to choose</h2>
-    <p>A full popup plugin, one that builds and stores popups inside WordPress, adds more than the thin connector above. The trade-offs are real:</p>
-    <ul>
-      <li><strong>Weight.</strong> A plugin loads PHP, admin assets and often a front-end builder on every request. A hosted snippet is two small elements and one script.</li>
-      <li><strong>Lock-in.</strong> Designs stored inside a plugin are harder to move. A hosted configuration is independent of the WordPress theme.</li>
-      <li><strong>Maintenance.</strong> Every plugin adds update, compatibility and security surface. Fewer plugins is usually better for a site you do not actively maintain.</li>
-      <li><strong>Cost.</strong> Many popup plugins gate exit intent, targeting or view volume behind a paid tier. PopupLoom has no pageview cap and no paid upgrade inside the product.</li>
-    </ul>
-    <p>Use the PopupLoom plugin if you cannot edit theme code or want the setting inside the WordPress admin. Use the code if you want the popup on one page only. Both load the same hosted script, so a host or security tool that blocks scripts blocks either route.</p>
-
-        <h2 id="popup-builder-for-wordpress">A popup builder for WordPress, with or without a plugin</h2>
-    <p>If you searched for a WordPress popup builder, this is how PopupLoom fits. The builder is a hosted visual studio: you pick a template, change the words, colours and trigger, set which pages it appears on, and save it. WordPress only needs the plugin’s widget ID or the two-line install code, so the design can change later without touching the site again.</p>
-    <p>Popup types that work well on a WordPress site, each with its own template page:</p>
-    <ul>
-      <li><a href="/templates/email-signup-popup.html">Email signup</a> for a newsletter, a checklist or a waitlist.</li>
-      <li><a href="/templates/exit-intent-popup.html">Exit intent</a> for a last offer. It is desktop only, and one popup has one trigger, so save a second popup with a delay or scroll trigger for phones.</li>
-      <li><a href="/templates/announcement-bar.html">Announcement bar</a> for a short notice such as a delivery cut-off or a sale end date.</li>
-    </ul>
-    <p>If you want the technical detail on <code>wp_footer</code>, caching layers, Content Security Policy and multisite, read <a href="/guides/wordpress-popup-without-plugin.html">how to add a popup to WordPress without a plugin</a>. If you would rather write a simple popup by hand, the <a href="/tools/popup-html-generator.html">popup HTML generator</a> produces the code for you.</p>
-
-<h2 id="before-you-start">Before you start</h2>
-    <ul>
-      <li>You need permission to add custom HTML or edit theme code. On a client site, confirm that before touching anything.</li>
-      <li>Your WordPress role needs the <code>unfiltered_html</code> capability for script tags. The official block documentation says users without it have their block content sanitized by <code>wp_kses()</code>, which strips disallowed tags such as <code>&lt;script&gt;</code> and <code>&lt;iframe&gt;</code>.</li>
-      <li>Some managed WordPress hosts, security plugins and caching layers also remove or delay scripts. Confirm on staging before promising a client that the popup will run.</li>
-      <li>Back up the site, or work on a staging copy. Do not paste code into a live theme you cannot restore.</li>
-    </ul>
-
-    <h2 id="step-1-save-the-popup-and-copy-its-code">Step 1: Save the popup and copy its code</h2>
-    <p>Create the design in the <a href="/studio.html?tpl=blank">PopupLoom studio</a>. Sign in, save the widget, and open <strong>Publish</strong>. Copy the two lines that contain the saved widget id and <code>popuploom.js</code>. The full model is in the <a href="/guides/install-popups.html">installation guide</a>. Guest previews do not issue hosted code.</p>
-
-    <h2 id="step-2-add-it-with-a-custom-html-block">Step 2: Add it with a Custom HTML block</h2>
-    <p>Use this for a single page, post or landing page.</p>
+<h2 id="custom-html-block">Way 2: a Custom HTML block on one page</h2>
     <ol>
-      <li>Open the page or post in the WordPress block editor.</li>
-      <li>Add a <strong>Custom HTML</strong> block. The official documentation describes searching for “Custom HTML” in the block inserter.</li>
-      <li>Paste the two PopupLoom lines into the HTML field.</li>
-      <li>Use the block preview to check that the markup is present. Do not type the angle brackets as visible text in a Paragraph block.</li>
-      <li>Update or publish the page, then open the published URL in a private window.</li>
+      <li>Edit the page or post and add a <strong>Custom HTML</strong> block.</li>
+      <li>Click <strong>Edit HTML</strong>. On WordPress 7.2 a window opens with HTML, CSS and JavaScript tabs.</li>
+      <li>Paste both lines into the <strong>HTML</strong> tab, then click <strong>Update</strong>.</li>
+      <li>Publish or update the page and open it in a private window. The editor preview is not the live page.</li>
     </ol>
-    <p>If the script disappears after saving, your role probably lacks <code>unfiltered_html</code>, or a security plugin filtered it. Move to a footer-code method instead of fighting the sanitizer.</p>
+    <pre class="pl-code"><code>&lt;div data-popuploom="YOUR_SAVED_WIDGET_ID"&gt;&lt;/div&gt;
+&lt;script src="https://popuploom.com/embed/1.7.0/popuploom.js"&gt;&lt;/script&gt;</code></pre>
+    <figure class="tpl-shot"><img class="tpl-shot-img" src="/assets/guides/wp-html-block.webp" srcset="/assets/guides/wp-html-block-600.webp 600w, /assets/guides/wp-html-block.webp 960w" sizes="(max-width: 700px) 100vw, 720px" width="960" height="600" loading="lazy" decoding="async" alt="The Custom HTML block editing window in WordPress 7.2 with the two-line PopupLoom code pasted in the HTML tab"><figcaption>Both lines go in the HTML tab.</figcaption></figure>
 
-    <h2 id="step-3-or-add-it-once-in-footer-code">Step 3: Or add it once in footer code</h2>
-    <p>Use this when the popup should appear across the site. Add the two lines before the closing <code>&lt;/body&gt;</code> tag in a child theme's footer template, or through a code-snippet plugin that explicitly allows JavaScript. Do not edit the parent theme directly; a theme update can remove the change.</p>
-    <p>If your theme does not have a footer.php, or you use a block theme, add the snippet through a code-snippet plugin that injects before the closing body tag. That is still not a popup plugin: it is a paste box for the same two lines.</p>
-    <p>Keep the widget div and script together. If you paste only the script, no popup is mounted. If you paste only the div, nothing loads the runtime.</p>
+    <h2 id="theme-footer">Way 3: the theme footer, on every page</h2>
+    <p><strong>Block themes</strong> need no file editing:</p>
+    <ol>
+      <li>Open <strong>Appearance</strong>, then <strong>Editor</strong>.</li>
+      <li>Open <strong>Patterns</strong>, then the <strong>Footer</strong> template part.</li>
+      <li>Add a <strong>Custom HTML</strong> block, paste both lines into it and click <strong>Update</strong>.</li>
+      <li>Click <strong>Save</strong>. Check a few different pages in a private window.</li>
+    </ol>
+    <figure class="tpl-shot"><img class="tpl-shot-img" src="/assets/guides/wp-footer-editor.webp" srcset="/assets/guides/wp-footer-editor-600.webp 600w, /assets/guides/wp-footer-editor.webp 960w" sizes="(max-width: 700px) 100vw, 720px" width="960" height="600" loading="lazy" decoding="async" alt="The WordPress Site Editor open on the Footer template part with a Custom HTML block selected"><figcaption>The Footer template part in the Site Editor, with the new block selected.</figcaption></figure>
+    <p>If your theme has more than one footer, add the block to each one your pages use. <strong>Classic themes</strong> need the code in a child theme: see <a href="/guides/wordpress-popup-without-plugin.html">adding a popup without a plugin</a>.</p>
 
-    <h2 id="step-4-clear-caches-and-test">Step 4: Clear caches and test</h2>
+    <h2 id="who-can-add-scripts">Who can add the code?</h2>
+    <p>WordPress removes scripts from content saved by accounts that are not allowed to add them. We published the two lines from three kinds of account on a single site:</p>
+    <div class="pl-wrap"><table class="pl-table pl-stack card">
+      <thead><tr><th>Account</th><th>What happened</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Account"><span><strong>Administrator</strong></span></td><td data-label="What happened"><span>The script was kept and the popup showed</span></td></tr>
+        <tr><td data-label="Account"><span><strong>Editor</strong></span></td><td data-label="What happened"><span>The script was kept and the popup showed</span></td></tr>
+        <tr><td data-label="Account"><span><strong>Author</strong></span></td><td data-label="What happened"><span>WordPress removed the script, so no popup showed</span></td></tr>
+      </tbody>
+    </table></div>
+    <p>On a multisite network only super admins may save scripts, according to <a href="https://wordpress.org/documentation/article/roles-and-capabilities/" target="_blank" rel="noopener">WordPress's roles and capabilities page</a>. On WordPress.com, adding scripts needs a paid plan with hosting features activated and at least one plugin installed, according to <a href="https://wordpress.com/support/wordpress-editor/blocks/custom-html-block/" target="_blank" rel="noopener">WordPress.com's Custom HTML help</a>.</p>
+
+    <h2 id="own-code">Prefer to write your own popup?</h2>
+    <p>The browser's <code>&lt;dialog&gt;</code> element works in the same Custom HTML block, with no service at all. In our test it opened on the published page for an Administrator and an Editor.</p>
+    <pre class="pl-code"><code>&lt;button id="open-offer" type="button"&gt;See the offer&lt;/button&gt;
+&lt;dialog id="offer"&gt;
+  &lt;h2&gt;Free delivery this week&lt;/h2&gt;
+  &lt;p&gt;On every order over $50, until Sunday.&lt;/p&gt;
+  &lt;button type="button" id="close-offer"&gt;Close&lt;/button&gt;
+&lt;/dialog&gt;
+&lt;script&gt;
+const offer = document.getElementById("offer");
+document.getElementById("open-offer").addEventListener("click", () =&gt; offer.showModal());
+document.getElementById("close-offer").addEventListener("click", () =&gt; offer.close());
+&lt;/script&gt;</code></pre>
+    <p>This version does not collect email addresses, limit repeat views or count anything. More examples, including a form, are in the <a href="/guides/popup-html-css-javascript.html">HTML popup code guide</a>.</p>
+
+    <h2 id="popup-builder-for-wordpress">Popup types that suit a WordPress site</h2>
+    <p>PopupLoom is a hosted popup builder: you design in its studio, and WordPress only holds the widget ID or the two lines, so you can change the offer later without touching the site. Three types to start with:</p>
     <ul>
-      <li>Purge the page cache, object cache, CDN cache and any optimization-plugin cache.</li>
-      <li>Open a private window and a logged-out session. Do not test while signed in as an administrator if your caching or script rules differ for administrators.</li>
-      <li>Perform the actual trigger: load, delay, scroll depth, click, scroll-to element or desktop exit intent.</li>
-      <li>Check the browser console for blocked requests or CSP errors.</li>
-      <li>Submit one test form response and confirm it appears in the PopupLoom lead inbox. Use fake data.</li>
+      <li><a href="/templates/email-signup-popup.html">Email signup popup</a> for a newsletter, a checklist or a waiting list. More in the <a href="/guides/email-signup-popup.html">email signup guide</a>.</li>
+      <li><a href="/templates/exit-intent-popup.html">Exit-intent popup</a> for a last offer on desktop. More in the <a href="/guides/exit-intent-popup.html">exit-intent guide</a>.</li>
+      <li><a href="/templates/announcement-bar.html">Announcement bar</a> for a delivery cut-off or a sale end date.</li>
     </ul>
+    <p>To write a simple popup without any account, the <a href="/tools/popup-html-generator.html">popup HTML generator</a> produces the code for you.</p>
 
-    <h2 id="common-wordpress-problems">Common WordPress problems</h2>
+    <h2 id="common-wordpress-problems">WordPress popup not showing?</h2>
     <ul>
-      <li><strong>The block shows the words “Custom HTML” or the code as text.</strong> The editor may have escaped the markup. Use the HTML view of the block, not a paragraph.</li>
-      <li><strong>The script is missing from the published page.</strong> Check <code>unfiltered_html</code>, security plugins, and host-level script filtering.</li>
-      <li><strong>The popup appears once and never again.</strong> Check the frequency setting and whether a page cache is serving an old configuration. Frequency is stored in the visitor's browser.</li>
-      <li><strong>Desktop exit intent does not fire on mobile.</strong> Exit intent is desktop only by design. Use a delay, scroll or click trigger for mobile.</li>
-      <li><strong>Nothing renders inside the editor preview.</strong> The block preview is not the published site. Test the published URL.</li>
-      <li><strong>A plugin update breaks it.</strong> Security and optimization plugins change how scripts are combined or deferred. Re-check the published source after major plugin updates.</li>
+      <li><strong>The code shows as text.</strong> It was pasted into a Paragraph block. Use a Custom HTML block.</li>
+      <li><strong>The script is gone from the published page.</strong> Check the account's role, security plugins and host-level script filtering.</li>
+      <li><strong>Nothing changed.</strong> Clear the page cache, the CDN cache and any optimisation plugin's cache.</li>
+      <li><strong>It showed once and never again.</strong> That is the frequency setting. It is remembered in your browser, so use a private window.</li>
+      <li><strong>No popup on phones.</strong> Exit intent only works on desktop. Use a delay or scroll trigger.</li>
+      <li><strong>Two popups at once.</strong> Do not run the plugin and a pasted copy of the same popup together.</li>
     </ul>
+    <p>More causes are in <a href="/guides/popup-not-showing.html">popup not showing</a>.</p>
 
-    <h2 id="removing-the-popup">Removing the popup</h2>
-    <p>With the plugin, clear the Widget ID under <strong>Settings &gt; PopupLoom</strong> or deactivate the plugin. With code, delete the Custom HTML block or remove the two lines from the footer. Then purge caches. Deleting the hosted widget in My popups disables the configuration; removing only the snippet removes it from that WordPress site.</p>
+    <h2 id="removing-the-popup">How to remove it</h2>
+    <p>With the plugin, clear the widget ID under Settings, then PopupLoom, or deactivate the plugin. With code, delete the Custom HTML block. Then clear your caches. Deleting the popup under <strong>My popups</strong> switches it off everywhere.</p>
 
     <h2 id="wordpress-popup-faq">WordPress popup FAQ</h2>
     <h3>How do I add a popup in WordPress for free?</h3>
-    <p>Build it in PopupLoom, save it, copy the two-line install code, and paste it into a Custom HTML block or your theme footer. There is no per-view charge. You still need permission to add custom HTML or edit theme code.</p>
+    <p>Build it in PopupLoom and save it with a free account. Then install the PopupLoom plugin and paste your widget ID, or paste the two-line install code into a Custom HTML block or the theme footer. There is no charge per view.</p>
     <h3>Do I need a WordPress popup plugin?</h3>
-    <p>No. A plugin is optional. A footer snippet or one Custom HTML block is enough. A code-snippet plugin is only a paste box for the same two lines; it is not required if you can edit a child theme.</p>
+    <p>No. A Custom HTML block or your footer is enough. The free plugin is there if you would rather paste one ID into a settings screen.</p>
     <h3>Why is my WordPress popup not showing?</h3>
-    <p>Check the published page source first. If the script is missing, the cause is usually <code>unfiltered_html</code>, a security plugin or a host filter. If the script is present, check caching, the frequency rule, the trigger type and the browser console.</p>
+    <p>Look at the published page source. If the script is missing, your account may not be allowed to save scripts, or a security plugin removed it. If it is there, check caching, the frequency setting, the trigger and the browser console.</p>
     <h3>Will this work with a block theme?</h3>
-    <p>Yes, if you can inject the snippet before the closing body tag. Block themes use the Site Editor, so a code-snippet plugin or a child theme is usually simpler than editing a block template directly.</p>
+    <p>Yes. In Appearance, then Editor, open Patterns, then the Footer template part, add a Custom HTML block with the two lines and save. We tested this on the default block theme of WordPress 7.2.</p>
     <h3>Can I use PopupLoom as a WordPress popup builder?</h3>
-    <p>Yes. You design the popup in PopupLoom's visual studio, with templates, triggers, page rules and a lead inbox, then connect it to WordPress with the plugin or two lines of code. The builder lives on PopupLoom, not inside the WordPress admin.</p>
+    <p>Yes. You design the popup in PopupLoom's visual studio, then connect it to WordPress with the plugin or the install code. The builder runs on PopupLoom, not inside the WordPress dashboard.</p>
     <h3>Is there a PopupLoom WordPress plugin?</h3>
-    <p>Yes. <a href="https://wordpress.org/plugins/popuploom/">PopupLoom Popup Builder Embeds</a> is in the WordPress.org plugin directory. Install it, open Settings &gt; PopupLoom and paste your widget ID. It only loads the hosted PopupLoom runtime; you still design the popup in the PopupLoom studio. A plugin is optional, because pasting the two-line install code into a Custom HTML block or a child theme works too.</p>
-    <h3>Does the popup work in the WordPress editor preview?</h3>
-    <p>Usually not. Scripts are often stripped in the editor and block preview. Test the published URL in a private window.</p>
+    <p>Yes. PopupLoom Popup Builder Embeds is in the WordPress.org plugin directory. It needs WordPress 6.0 and PHP 7.4 or later.</p>
     <h3>Can I show the popup on only one WordPress page?</h3>
-    <p>Yes. Use a Custom HTML block on that page instead of site-wide footer code. Keep the div and script together.</p>
+    <p>Yes. Put the Custom HTML block on that page only, or keep the site-wide plugin and limit the popup to that path with page rules in the studio.</p>
 
     <h2 id="official-references">Official references</h2>
     <ul>
-      <li><a href="https://wordpress.org/documentation/article/custom-html/">WordPress.org: Custom HTML block documentation</a></li>
-      <li><a href="https://wordpress.org/documentation/article/block-editor/">WordPress.org: Block editor documentation</a></li>
-      <li><a href="https://developer.wordpress.org/apis/security/escaping/">WordPress Developer Handbook: Escaping and sanitization</a></li>
+      <li><a href="https://wordpress.org/documentation/article/custom-html/" target="_blank" rel="noopener">WordPress.org: Custom HTML block</a></li>
+      <li><a href="https://wordpress.org/documentation/article/roles-and-capabilities/" target="_blank" rel="noopener">WordPress.org: Roles and capabilities</a></li>
+      <li><a href="https://wordpress.com/support/code/" target="_blank" rel="noopener">WordPress.com: Adding code</a> (reviewed 23 December 2026)</li>
     </ul>
-
-    <p class="mut">The PopupLoom product screenshots and install steps were checked on the local build. WordPress plan details and plugin behavior must be verified on your own site. See the <a href="/about.html">About</a>, <a href="/privacy.html">privacy</a>, <a href="/terms.html">terms</a> or <a href="/contact.html">contact</a> pages. Next: <a href="/guides/popup-not-showing.html">popup not showing</a>, <a href="/guides/exit-intent-popup.html">exit-intent popups</a>, or <a href="/guides/email-signup-popup.html">email signup popups</a>.</p>
+    <p class="mut">Other platforms: <a href="/guides/shopify-popup.html">Shopify</a>, <a href="/guides/wix-popup.html">Wix</a>, <a href="/guides/squarespace-wix-popup.html">Squarespace</a>, <a href="/guides/webflow-popup.html">Webflow</a> and <a href="/guides/install-popups.html">any site</a>. See also <a href="/about.html">About</a>, <a href="/privacy.html">privacy</a> and <a href="/contact.html">contact</a>.</p>
   </article>
-<!--pl:aside--><aside class="doc-aside" aria-label="Page tools"><nav class="doc-toc" aria-label="Table of contents"><div class="doc-aside-h">On this page</div><ol><li><a href="#popup-in-wordpress-the-short-version">Popup in WordPress: the short version</a></li><li><a href="#wordpress-plugin">Set it up with the PopupLoom WordPress plugin</a></li><li><a href="#why-not-just-install-a-popup-plugin">Plugin or code: which to choose</a></li><li><a href="#popup-builder-for-wordpress">A popup builder for WordPress, with or without a plugin</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#step-1-save-the-popup-and-copy-its-code">Step 1: Save the popup and copy its code</a></li><li><a href="#step-2-add-it-with-a-custom-html-block">Step 2: Add it with a Custom HTML block</a></li><li><a href="#step-3-or-add-it-once-in-footer-code">Step 3: Or add it once in footer code</a></li><li><a href="#step-4-clear-caches-and-test">Step 4: Clear caches and test</a></li><li><a href="#common-wordpress-problems">Common WordPress problems</a></li><li><a href="#removing-the-popup">Removing the popup</a></li><li><a href="#wordpress-popup-faq">WordPress popup FAQ</a></li></ol></nav><div class="doc-more"><div class="doc-aside-h">Keep reading</div><ul><li><a href="/guides/shopify-popup.html">Add a popup to Shopify without an app</a></li><li><a href="/guides/webflow-popup.html">Add a popup to Webflow without an app</a></li><li><a href="/guides/squarespace-wix-popup.html">How to add a popup on Squarespace</a></li><li><a href="/guides/wix-popup.html">How to add a popup on Wix</a></li></ul></div></aside><!--/pl:aside-->
+<!--pl:aside--><aside class="doc-aside" aria-label="Page tools"><nav class="doc-toc" aria-label="Table of contents"><div class="doc-aside-h">On this page</div><ol><li><a href="#which-way">Which way should you pick?</a></li><li><a href="#wordpress-plugin">Way 1: the free WordPress popup plugin</a></li><li><a href="#custom-html-block">Way 2: a Custom HTML block on one page</a></li><li><a href="#theme-footer">Way 3: the theme footer, on every page</a></li><li><a href="#who-can-add-scripts">Who can add the code?</a></li><li><a href="#own-code">Prefer to write your own popup?</a></li><li><a href="#popup-builder-for-wordpress">Popup types that suit a WordPress site</a></li><li><a href="#common-wordpress-problems">WordPress popup not showing?</a></li><li><a href="#removing-the-popup">How to remove it</a></li><li><a href="#wordpress-popup-faq">WordPress popup FAQ</a></li><li><a href="#official-references">Official references</a></li></ol></nav><div class="doc-more"><div class="doc-aside-h">Keep reading</div><ul><li><a href="/guides/shopify-popup.html">Add a popup to Shopify without an app</a></li><li><a href="/guides/webflow-popup.html">Add a popup to Webflow without an app</a></li><li><a href="/guides/squarespace-wix-popup.html">How to add a popup on Squarespace</a></li><li><a href="/guides/wix-popup.html">How to add a popup on Wix</a></li></ul></div></aside><!--/pl:aside-->
 <!--/pl:grid--></div><!--pl:after--><aside class="doc-after" aria-label="Next steps"><p class="doc-after-h">Start from a template</p><p class="doc-after-sub">Each one opens in the studio. Change the words, colours and trigger, then install it with two lines of code.</p><div class="doc-card-row"><a class="doc-card" href="/studio.html?tpl=drop48"><span class="doc-card-img"><img class="doc-card-pic" src="/assets/templates/drop48.webp" srcset="/assets/templates/drop48-600.webp 600w, /assets/templates/drop48.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="1200" height="750" alt="48-Hour Drop popup template preview: Ember-lit modal with a live countdown and a copyable code field" loading="lazy" decoding="async"></span><span class="doc-card-name">48-Hour Drop</span><span class="doc-card-tag">Flash deal</span><span class="doc-card-go">Open in the studio →</span></a><a class="doc-card" href="/studio.html?tpl=firstCode"><span class="doc-card-img"><img class="doc-card-pic" src="/assets/templates/firstCode.webp" srcset="/assets/templates/firstCode-600.webp 600w, /assets/templates/firstCode.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="1200" height="750" alt="First-Order Code popup template preview: Editorial cream modal that collects an email for a first-order code; the owner sends the code" loading="lazy" decoding="async"></span><span class="doc-card-name">First-Order Code</span><span class="doc-card-tag">Email for code</span><span class="doc-card-go">Open in the studio →</span></a><a class="doc-card" href="/studio.html?tpl=tapMeter"><span class="doc-card-img"><img class="doc-card-pic" src="/assets/templates/tapMeter.webp" srcset="/assets/templates/tapMeter-600.webp 600w, /assets/templates/tapMeter.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="1200" height="750" alt="Tap Meter popup template preview: One-tap page rating with three text choices and an instant thank-you" loading="lazy" decoding="async"></span><span class="doc-card-name">Tap Meter</span><span class="doc-card-tag">Feedback</span><span class="doc-card-go">Open in the studio →</span></a></div><div class="doc-band"><div><p class="doc-band-h">Ready to build your popup?</p><p>The studio is free to use. Save a popup to get its install code and read your leads in the inbox.</p></div><a class="btn primary" href="/studio.html?tpl=blank">Open the studio</a></div></aside><!--/pl:after--></div>
 </main>
 <!--pl:footer--><footer class="site-foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-brand"><a class="logo" href="/"><span class="mark"><svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="12.2" cy="16" r="5.4"/><circle cx="19.8" cy="16" r="5.4"/></svg></span> Popup<span><i>Loom</i></span></a><p>A free website popup builder with 58 editable templates, a visual studio and a lead inbox. No pageview cap, no credit card.</p><p><a class="btn primary small" href="/studio.html?tpl=blank">Open the studio</a></p></div>
 <div><p class="foot-h">Product</p><ul><li><a href="/studio.html?tpl=blank">Popup studio</a></li><li><a href="/templates.html">All 58 templates</a></li><li><a href="/templates/welcome-popup.html">Welcome popups</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/developers.html">Developers</a></li><li><a href="/free-popup-builder-no-limits.html">No pageview limits</a></li><li><a href="/best-free-popup-builder.html">Nine-point checklist</a></li></ul></div>
-<div><p class="foot-h">Guides</p><ul><li><a href="/guides/install-popups.html">Add a popup to your site</a></li><li><a href="/guides/wordpress-popup.html">WordPress</a></li><li><a href="/guides/shopify-popup.html">Shopify</a></li><li><a href="/guides/webflow-popup.html">Webflow</a></li><li><a href="/guides/squarespace-wix-popup.html">Squarespace</a></li><li><a href="/guides/wix-popup.html">Wix</a></li><li><a href="/guides/popup-builder-for-ecommerce.html">Ecommerce</a></li><li><a href="/guides/exit-intent-popup.html">Exit-intent examples</a></li><li><a href="/guides/popup-html-css-javascript.html">HTML popup code</a></li><li><a href="/guides/popup-size-design.html">Popup sizes</a></li><li><a href="/guides/popup-seo-accessibility.html">Popups and SEO</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+<div><p class="foot-h">Guides</p><ul><li><a href="/guides/install-popups.html">Add a popup to your site</a></li><li><a href="/guides/wordpress-popup.html">WordPress</a></li><li><a href="/guides/shopify-popup.html">Shopify</a></li><li><a href="/guides/webflow-popup.html">Webflow</a></li><li><a href="/guides/squarespace-wix-popup.html">Squarespace</a></li><li><a href="/guides/wix-popup.html">Wix</a></li><li><a href="/guides/popup-builder-for-ecommerce.html">Ecommerce</a></li><li><a href="/guides/exit-intent-popup.html">Exit-intent examples</a></li><li><a href="/guides/popup-html-css-javascript.html">HTML popup code</a></li><li><a href="/guides/popup-size-design.html">Popup sizes</a></li><li><a href="/guides/popup-timing.html">Popup timing</a></li><li><a href="/guides/popup-seo-accessibility.html">Popups and SEO</a></li><li><a href="/guides/">All guides</a></li></ul></div>
 <div><p class="foot-h">Project</p><ul><li><a href="/about.html">About</a></li><li><a href="https://www.linkedin.com/in/shailendra-yadav-3234a11b5" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/Shailu016" rel="me noopener" target="_blank">GitHub</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/security.html">Security</a></li><li><a href="/press.html">Press kit</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
 </div><p class="foot-legal">PopupLoom is an independent product. Template offers, codes and countdowns are sample copy; every claim a site publishes must be true and is the site owner's responsibility.</p></div></footer><!--/pl:footer-->
 <!--pl:script--><script>
