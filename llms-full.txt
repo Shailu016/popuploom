@@ -95,6 +95,7 @@
 - Valentine's Day popup templates: https://popuploom.com/templates/valentines-day-popup.html
 - Popup size chart and size checker: https://popuploom.com/guides/popup-size-design.html
 - Popup size data (CSV, CC BY 4.0): https://popuploom.com/assets/data/popup-sizes.csv
+- Popup timing, when to show a popup: https://popuploom.com/guides/popup-timing.html
 - Free popup builders compared (dated, source-linked): https://popuploom.com/guides/free-popup-builders-without-pageview-limits.html
 - Free popup tools hub (six browser-only tools, no account): https://popuploom.com/tools/
 - Popup ROI calculator: https://popuploom.com/tools/popup-roi-calculator.html
@@ -109,6 +110,7 @@
 - How to make a popup in code: use the HTML dialog element and open it with showModal(), which provides a backdrop, Escape to close and focus handling. Tutorial: https://popuploom.com/guides/popup-html-css-javascript.html
 - Do pop-ups hurt SEO: not by themselves. They can when they cover the content a visitor came for, above all on a phone right after arriving from search. Google recommends small banners, exempts dialogs required by law, and publishes no safe size, delay or percentage. Details and sources: https://popuploom.com/guides/popup-seo-accessibility.html
 - Popup size: there is no official standard. Measured across 58 PopupLoom templates on 25 December 2026, a centred popup is 440px wide on a laptop and 350px wide on a 390 x 844 phone, where it covers 22 to 69% of the screen; a bar covers 7 to 10%. Details and data: https://popuploom.com/guides/popup-size-design.html
+- Popup timing: there is no proven best delay. A reasonable start is 5 to 15 seconds or a quarter to half of the page scrolled; exit intent works on desktop only. Details: https://popuploom.com/guides/popup-timing.html
 - Welcome popup: a message on a visitor's first visit that makes one offer, shown once after 5 to 15 seconds or some scrolling. Free templates and examples: https://popuploom.com/templates/welcome-popup.html
 - Popup on Squarespace: use the built-in promotional pop-up, or paste a snippet into Code Injection; both need the Core, Plus or Advanced plan. Steps: https://popuploom.com/guides/squarespace-wix-popup.html
 - Popup on Wix: add the built-in popup from Add Elements, or use Custom Code on a published site with a connected domain. Steps: https://popuploom.com/guides/wix-popup.html

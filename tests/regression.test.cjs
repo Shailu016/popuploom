@@ -546,7 +546,8 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  '/guides/exit-intent-popup.html':['Exit-Intent Popup Examples and Free Setup | PopupLoom','https://popuploom.com/guides/exit-intent-popup.html'],
  '/guides/popup-html-css-javascript.html':['HTML Popup Code: Box, Form and Window Examples | PopupLoom','https://popuploom.com/guides/popup-html-css-javascript.html'],
  '/guides/popup-seo-accessibility.html':["Do Pop-Ups Hurt SEO? Google's Rules Explained | PopupLoom",'https://popuploom.com/guides/popup-seo-accessibility.html'],
- '/guides/popup-size-design.html':['Website Popup Size: Desktop and Mobile Dimensions | PopupLoom','https://popuploom.com/guides/popup-size-design.html']
+ '/guides/popup-size-design.html':['Website Popup Size: Desktop and Mobile Dimensions | PopupLoom','https://popuploom.com/guides/popup-size-design.html'],
+  '/guides/popup-timing.html':['Popup Timing: When Should a Popup Appear? | PopupLoom','https://popuploom.com/guides/popup-timing.html']
  };
  for(const [url,[title,canonical]] of Object.entries(pages)){
   const html=(await api(url)).data;
@@ -584,7 +585,7 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok(best.includes('nine checks')&&best.includes('Metered unit'),'checklist page keeps its nine checks');
  // The comparison cluster is deliberately vendor-neutral. Guard the whole set.
  const named=['OptinMonster','OptiMonk','Poptin','Popupsmart','Popup Maker'];
- for(const p of ['/guides/popup-html-css-javascript.html','/guides/popup-seo-accessibility.html','/guides/popup-size-design.html','/guides/email-signup-popup.html','/guides/squarespace-wix-popup.html','/guides/wix-popup.html','/templates/welcome-popup.html','/templates/valentines-day-popup.html','/','/guides/','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/free-popup-builders-without-pageview-limits.html','/tools/popup-roi-calculator.html','/templates.html','/guides/wordpress-popup-without-plugin.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html']){
+ for(const p of ['/guides/popup-timing.html','/guides/wordpress-popup.html','/guides/popup-html-css-javascript.html','/guides/popup-seo-accessibility.html','/guides/popup-size-design.html','/guides/email-signup-popup.html','/guides/squarespace-wix-popup.html','/guides/wix-popup.html','/templates/welcome-popup.html','/templates/valentines-day-popup.html','/','/guides/','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/free-popup-builders-without-pageview-limits.html','/tools/popup-roi-calculator.html','/templates.html','/guides/wordpress-popup-without-plugin.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html']){
   const html=String((await api(p)).data);
   for(const n of named) assert.ok(!html.includes(n),p+' must not name '+n);
  }
@@ -880,6 +881,19 @@ test('popup code guide: every example parses and every demo button has a target'
  for(const id of ['try-box','try-form','try-corner','try-window','demo-box','demo-form','demo-form-fields','demo-form-status','demo-corner','demo-command','demo-popover'])assert.ok(html.includes('id="'+id+'"'),id);
  for(const m of html.matchAll(/(?:commandfor|popovertarget)="(demo-[^"]+)"/g))assert.ok(html.includes('id="'+m[1]+'"'),m[1]);
  assert.ok(html.includes('src="/tools/popup-code-demos.js"')&&!/fetch\(|XMLHttpRequest|localStorage/.test(demos),'the demos send and store nothing');
+});
+test('popup timing guide: trigger counts match the catalog and the page runs under its CSP',async()=>{
+ const res=await api('/guides/popup-timing.html'),html=String(res.data);
+ const templates=require('../scripts/lib/catalog.cjs').loadCatalog().templates;
+ const of=type=>templates.filter(t=>t.cfg.trigger.type===type);
+ const delays=of('delay').map(t=>t.cfg.trigger.delay),pcts=of('scrollPct').map(t=>t.cfg.trigger.pct);
+ assert.ok(html.includes('What our '+templates.length+' templates use'));
+ assert.ok(html.includes(delays.length+' templates open after a timer, '+pcts.length+' on scroll, '+of('load').length+' on page load, '+of('exitIntent').length+' on exit intent and '+of('click').length+' on a click'),'trigger counts');
+ assert.ok(html.includes('from '+Math.min(...delays)+' to '+Math.max(...delays)+' seconds, and '+delays.filter(d=>d>=5&&d<=12).length+' of the '+delays.length),'delay range');
+ assert.ok(html.includes('from '+Math.min(...pcts)+'% to '+Math.max(...pcts)+'% of the page'),'scroll range');
+ const csp=res.headers.get?res.headers.get('content-security-policy'):res.headers['content-security-policy'];
+ for(const m of html.matchAll(/<script(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g))if(m[1].trim())assert.ok(csp.includes(require('node:crypto').createHash('sha256').update(m[1].replace(/\r\n?/g,'\n')).digest('base64')),'inline script is allowed by CSP');
+ assert.ok(!require('../shared/ad-pages').isAdPage('/guides/popup-timing.html'),'new page ships ad-free');
 });
 test('every guide has a real picture for link previews and Article data',()=>{
  const guides=fs.readdirSync(path.join(root,'guides')).filter(f=>f.endsWith('.html')&&f!=='index.html').map(f=>'guides/'+f);
