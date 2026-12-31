@@ -616,6 +616,8 @@
       frequency: c.frequency || "always",
       pages: Object.assign({ mode: "all", include: [], exclude: [] }, c.pages || {}),
       devices: Object.assign({ desktop: true, mobile: true }, c.devices || {}),
+      // Start and end dates as ISO strings. The server applies them.
+      schedule: c.schedule && (c.schedule.start || c.schedule.end) ? { start: c.schedule.start || null, end: c.schedule.end || null } : null,
       sticky: Object.assign({ enabled: false, label: "" }, c.sticky || {}),
       // Optional credit link, off unless the owner turned it on.
       credit: c.credit === true,

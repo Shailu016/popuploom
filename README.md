@@ -216,6 +216,7 @@ Reverse proxy deployments must set `TRUST_PROXY` to the trusted proxy IPs/subnet
   "trigger": { "type": "load|delay|scrollPct|scrollTo|click|exitIntent",
                "delay": 6, "pct": 50, "selector": "#cta-buy" },
   "frequency": "always|once:day|once:week|once:ever|close24h",
+  "schedule": null, // or { "start": ISO date|null, "end": ISO date|null }; applied by the server
   "pages":   { "mode": "all|include|exclude", "include": ["/shop/*"], "exclude": [] },
   "devices": { "desktop": true, "mobile": true },
   "sticky":  { "enabled": true, "label": "Sale" },

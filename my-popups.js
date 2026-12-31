@@ -34,7 +34,7 @@
       var subs = PF.auth.isAuthed() ? Number(w.submissionCount) || 0 : (w.submissions || []).length;
       var tr = document.createElement("tr");
       tr.innerHTML =
-        "<td><b>" + esc(w.name) + "</b></td>" +
+        "<td><b>" + esc(w.name) + "</b>" + scheduleNote(w.cfg && w.cfg.schedule) + "</td>" +
         "<td>" + esc((t && t.name) || (w.cfg && w.cfg.template) || "custom") + "</td>" +
         "<td><span class='pill live'>" + (PF.auth.isAuthed() ? "cloud" : "local") + "</span></td>" +
         "<td><b>" + (Number(w.viewCount) || 0) + "</b></td>" +
@@ -138,6 +138,14 @@
   };
 
   /* helpers */
+  function scheduleNote(s) {
+    if (!s || (!s.start && !s.end)) return "";
+    var now = Date.now(), at = function (v) { return new Date(v).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }); };
+    var text = s.end && now >= Date.parse(s.end) ? "Ended " + at(s.end)
+      : s.start && now < Date.parse(s.start) ? "Starts " + at(s.start)
+      : s.end ? "Ends " + at(s.end) : "";
+    return text ? "<div class='mut' style='font-size:12px;margin-top:3px'>" + esc(text) + "</div>" : "";
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function copyToClipboard(text) {
     var fallback = function () {

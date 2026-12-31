@@ -814,6 +814,7 @@ section { padding: 92px 0; position: relative; }
   outline: none; font-family: var(--font-ui);
   transition: border-color var(--fast), box-shadow var(--fast), background var(--fast);
 }
+input[type="date"], input[type="time"], input[type="datetime-local"] { color-scheme: dark; }
 .inp::placeholder, .ta::placeholder { color: var(--muted-2); }
 .inp:hover, .sel:hover, .ta:hover { border-color: var(--line-3); }
 .inp:focus, .sel:focus, .ta:focus {

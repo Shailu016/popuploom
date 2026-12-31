@@ -367,6 +367,14 @@ let cancelled=false;const stream=new ReadableStream({pull(c){c.enqueue(new Uint8
     assert.deepEqual(studio.data.cfg.notify, { newLead: true }, 'a studio save keeps the alert setting');
     const pub = await call('GET', base + '/config');
     assert.equal(pub.data.cfg.notify, undefined, 'the public embed config never shows the alert setting');
+    const dated = schedule => call('PUT', base, { token, body: { config: { content: { title: 'Dated' }, schedule } } });
+    assert.equal((await dated({ start: '2031-01-02T00:00:00Z', end: '2031-01-01T00:00:00Z' })).status, 400, 'an end before the start is refused');
+    assert.equal((await dated({ start: '2031-01-01T00:00:00Z', end: null })).status, 200);
+    const waiting = await call('GET', base + '/config');
+    assert.deepEqual(waiting.data.cfg.devices, { desktop: false, mobile: false }, 'nothing shows before the start date');
+    assert.ok(!JSON.stringify(waiting.data).includes('Dated'), 'the offer stays private until it starts');
+    assert.equal((await dated({ start: '2020-01-01T00:00:00Z', end: null })).status, 200);
+    assert.equal((await call('GET', base + '/config')).data.cfg.content.title, 'Dated', 'shows once the start date has passed');
     await call('POST', base + '/submit', { body: { data: { email: 'secret-lead@example.com', name: 'Private Person' } } });
     assert.equal(sent.length, 1, 'one alert for the first lead');
     assert.deepEqual(sent[0].to, [ownerEmail]);
