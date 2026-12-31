@@ -71,7 +71,7 @@ Object.assign(SHOTS, {
 const GUIDE_VISUAL = {
   "popup-builder-for-quick-commerce": "scene-grocery", "popup-builder-for-ecommerce": "scene-store", "popup-builder-for-lead-generation": "scene-blog",
   "exit-intent-popup": "scene-cart", "email-signup-popup": "scene-welcome", "collect-and-export-leads": "inbox", "popup-lead-webhooks": "inbox", "developers": "scene-store",
-  "popup-html-css-javascript": "scene-blog", "popup-size-design": "scene-welcome", "popup-timing": "scene-welcome", "popup-seo-accessibility": "scene-phones",
+  "popup-html-css-javascript": "scene-blog", "popup-size-design": "scene-welcome", "ghost-popup": "scene-blog", "blogger-popup": "scene-blog", "popup-timing": "scene-welcome", "popup-seo-accessibility": "scene-phones",
   "squarespace-wix-popup": "scene-portfolio", "wix-popup": "scene-cafe", "shopify-popup": "scene-store", "bigcommerce-popup": "scene-cart", "wordpress-popup": "scene-blog"
 };
 const GUIDE_TEMPLATES = {
@@ -86,6 +86,7 @@ const GUIDE_TEMPLATES = {
   "popup-seo-accessibility": ["welcomeBar", "leadShelf", "firstCode"],
   "popup-size-design": ["firstCode", "leadShelf", "freeship"],
   "popup-timing": ["welcomeHero", "leadShelf", "cartRescue"],
+  "ghost-popup": ["leadShelf", "welcomeBar", "firstCode"], "blogger-popup": ["leadShelf", "welcomeBar", "firstCode"],
   "squarespace-wix-popup": ["eventInvite", "welcomeHero", "welcomeBar"],
   "wix-popup": ["cafeClub", "firstCode", "welcomeBar"]
 };
@@ -93,7 +94,7 @@ const FALLBACK_TEMPLATES = ["drop48", "firstCode", "tapMeter"];
 
 const CLUSTERS = [
   ["guides/popup-builder-for-ecommerce.html", "guides/popup-builder-for-quick-commerce.html", "guides/popup-builder-for-lead-generation.html", "guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/popup-size-design.html", "guides/popup-timing.html", "guides/popup-seo-accessibility.html", "guides/popup-html-css-javascript.html", "guides/collect-and-export-leads.html", "guides/popup-lead-webhooks.html", "guides/popup-not-showing.html", "guides/free-popup-builders-without-pageview-limits.html"],
-  ["guides/install-popups.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/wix-popup.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/wordpress-popup-without-plugin.html", "developers.html"],
+  ["guides/install-popups.html", "guides/ghost-popup.html", "guides/blogger-popup.html", "guides/wordpress-popup.html", "guides/shopify-popup.html", "guides/webflow-popup.html", "guides/squarespace-wix-popup.html", "guides/wix-popup.html", "guides/nextjs-popup.html", "guides/react-popup.html", "guides/astro-popup.html", "guides/google-tag-manager-popup.html", "guides/static-html-popup.html", "guides/bigcommerce-popup.html", "guides/framer-popup.html", "guides/carrd-popup.html", "guides/wordpress-popup-without-plugin.html", "developers.html"],
   docTemplates
 ];
 
@@ -219,6 +220,8 @@ const RELATED = {
   "templates/black-friday-popup.html": ["templates/christmas-new-year-popup.html", "templates/new-year-sale-popup.html", "templates/valentines-day-popup.html", "templates/discount-popup.html"],
   "guides/email-signup-popup.html": ["templates/welcome-popup.html", "templates/email-signup-popup.html", "guides/popup-size-design.html", "guides/collect-and-export-leads.html"],
   "guides/popup-timing.html": ["guides/exit-intent-popup.html", "guides/email-signup-popup.html", "guides/popup-seo-accessibility.html", "guides/popup-not-showing.html"],
+  "guides/ghost-popup.html": ["guides/blogger-popup.html", "guides/email-signup-popup.html", "guides/popup-timing.html", "guides/popup-not-showing.html"],
+  "guides/blogger-popup.html": ["guides/ghost-popup.html", "guides/static-html-popup.html", "guides/popup-timing.html", "guides/popup-not-showing.html"],
   "guides/popup-size-design.html": ["guides/popup-seo-accessibility.html", "guides/popup-html-css-javascript.html", "templates/welcome-popup.html", "guides/email-signup-popup.html"],
   "guides/popup-seo-accessibility.html": ["guides/popup-size-design.html", "guides/exit-intent-popup.html", "templates/announcement-bar.html", "guides/popup-not-showing.html"],
   "guides/popup-html-css-javascript.html": ["tools/popup-html-generator.html", "guides/popup-size-design.html", "guides/static-html-popup.html", "guides/react-popup.html"],

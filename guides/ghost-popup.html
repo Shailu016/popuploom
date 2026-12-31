@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost Popup: Add One Free With Code Injection | PopupLoom</title>
+<meta name="description" content="Add a free popup to a Ghost site with Code Injection: site-wide or one post, plus a popup button that opens Ghost's member signup.">
+<link rel="canonical" href="https://popuploom.com/guides/ghost-popup.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PopupLoom">
+<meta property="og:title" content="Ghost Popup: Add One Free With Code Injection | PopupLoom">
+<meta property="og:description" content="Add a free popup to a Ghost site with Code Injection: site-wide or one post, plus a popup button that opens Ghost's member signup.">
+<meta property="og:url" content="https://popuploom.com/guides/ghost-popup.html">
+<meta property="og:image" content="https://popuploom.com/assets/guides/scene-blog.jpg">
+<meta property="og:image:alt" content="A sample blog article with a corner slide-in offering a free guide for an email address (illustration)">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="750">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ghost Popup: Add One Free With Code Injection | PopupLoom">
+<meta name="twitter:description" content="Add a free popup to a Ghost site with Code Injection: site-wide or one post, plus a popup button that opens Ghost's member signup.">
+<meta name="twitter:image" content="https://popuploom.com/assets/guides/scene-blog.jpg">
+<link rel="stylesheet" href="/ui.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://popuploom.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://popuploom.com/guides/"},{"@type":"ListItem","position":3,"name":"Ghost popup","item":"https://popuploom.com/guides/ghost-popup.html"}]},{"@type":"Article","@id":"https://popuploom.com/guides/ghost-popup.html#article","headline":"Add a popup to Ghost","description":"Add a free popup to a Ghost site with Code Injection: site-wide or one post, plus a popup button that opens Ghost's member signup.","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Person","name":"Shailu016","url":"https://popuploom.com/about.html"},"publisher":{"@id":"https://popuploom.com/#organization"},"mainEntityOfPage":"https://popuploom.com/guides/ghost-popup.html","image":{"@type":"ImageObject","url":"https://popuploom.com/assets/guides/scene-blog.jpg","width":1200,"height":750,"caption":"A sample blog article with a corner slide-in offering a free guide for an email address (illustration)"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Ghost have a built-in popup?","acceptedAnswer":{"@type":"Answer","text":"Ghost has Portal, its signup and account window, which can open from a link or its own button. For a timed or scroll-triggered popup you add a script, as above."}},{"@type":"Question","name":"Do PopupLoom signups become Ghost members?","acceptedAnswer":{"@type":"Answer","text":"No. They are stored in your PopupLoom lead inbox, where you can export them as CSV. Use a button that opens Portal if you want Ghost members."}},{"@type":"Question","name":"Do I need to edit my Ghost theme?","acceptedAnswer":{"@type":"Answer","text":"No. Code Injection is a setting in Ghost admin, outside the theme files."}},{"@type":"Question","name":"Is there a pageview limit?","acceptedAnswer":{"@type":"Answer","text":"PopupLoom does not cap pageviews or impressions. Your Ghost plan has its own limits."}}]}]}</script>
+<style>
+.pl-meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13px;color:var(--muted-2);margin:14px 0 22px}
+.pl-table{width:100%;border-collapse:collapse;font-size:14px}
+.pl-table th,.pl-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top;text-align:left}
+.pl-table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+.pl-wrap{overflow-x:auto}
+.pl-small{font-size:12.5px;color:var(--muted-2)}
+.pl-copy{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);font-size:14px;line-height:1.8}
+.pl-note{padding:18px 20px;margin:22px 0;border-left:3px solid rgba(255,106,31,.7);background:rgba(255,106,31,.05);border-radius:0 12px 12px 0}
+.pl-note p:last-child{margin-bottom:0}
+.pl-code{padding:16px;border:1px solid var(--line);border-radius:12px;background:#0b0d12;overflow:auto;font-size:13px;line-height:1.65}
+.pl-code code{font-family:var(--font-mono);color:#dbe3f4}
+</style>
+<!--pl:fonts--><link rel="preload" href="/assets/fonts/bricolage-grotesque-normal-latin.a79fdb52d4.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/geist-normal-latin.19f9c92546.woff2" as="font" type="font/woff2" crossorigin><!--/pl:fonts-->
+</head>
+<body>
+<!--pl:nav--><a class="skip-link" href="#main">Skip to content</a><nav class="site-nav" aria-label="Main"><div class="wrap inner"><a class="logo" href="/"><span class="mark"><svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="12.2" cy="16" r="5.4"/><circle cx="19.8" cy="16" r="5.4"/></svg></span> Popup<span><i>Loom</i></span></a><div class="nav-links"><a href="/templates.html">Templates</a><a href="/guides/">Guides</a><a href="/tools/">Tools</a><a href="/free-popup-builder-no-limits.html">No limits</a><a href="/faq.html">FAQ</a></div><div class="nav-cta"><a class="btn primary small" href="/studio.html?tpl=blank">Open the studio</a></div></div></nav><div class="pl-progress" aria-hidden="true"><i></i></div><!--/pl:nav-->
+<main id="main" class="doc">
+<!--pl:hero--><div class="doc-hero"><div class="wrap doc-hero-in"><div class="doc-hero-copy"><nav class="mut" aria-label="Breadcrumb" style="font-size:13px;margin-top:10px"><a href="/">Home</a> › <a href="/guides/">Guides</a> › <span>Ghost popup</span></nav><div class="kicker">Guide</div><h1>Add a popup to Ghost</h1><div class="pl-meta doc-byline">
+      <span>By <a href="/about.html">Shailu016</a>, founder of PopupLoom</span>
+      <span>Published 31 December 2026</span>
+      <span>Last updated 31 December 2026</span>
+    <span class="doc-rt">2 min read</span></div><nav class="doc-actions" aria-label="Next steps"><a class="btn primary" href="/studio.html?tpl=leadShelf">Try Lead Magnet Shelf in the studio</a><a class="btn ghost" href="/templates.html">Browse 58 templates</a></nav><p class="doc-trust">Free to use · no credit card · no pageview cap</p></div><aside class="doc-hero-vis"><figure class="doc-shot"><img class="doc-shot-img" src="/assets/guides/scene-blog.webp" srcset="/assets/guides/scene-blog-600.webp 600w, /assets/guides/scene-blog.webp 1200w" sizes="(max-width: 1000px) 100vw, 520px" width="1200" height="750" alt="A sample blog article with a corner slide-in offering a free guide for an email address (illustration)" fetchpriority="high" decoding="async"><figcaption>A corner signup over a sample article.</figcaption></figure></aside></div></div><!--/pl:hero-->
+<div class="wrap doc-wrap"><div class="doc-grid"><!--pl:grid-->
+<!--pl:toc-m--><nav class="doc-toc-m" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#site-wide">Add a popup to the whole Ghost site</a></li><li><a href="#one-post">Add it to one post or page only</a></li><li><a href="#member-signup">A popup that opens Ghost's member signup</a></li><li><a href="#test">Test checklist</a></li><li><a href="#remove">Remove it</a></li><li><a href="#official-references">Official references</a></li></ol></details></nav><!--/pl:toc-m-->
+<article class="doc-body">
+<p>Ghost can add code to every page through <strong>Code Injection</strong>, so a popup needs no theme editing. These steps follow Ghost's own help pages; we have not tested them inside a Ghost site.</p>
+    <div class="pl-note"><p><strong>Know this first:</strong> an email typed into a PopupLoom form is stored in your PopupLoom lead inbox. It does not become a Ghost member. If you want members, use a button that opens Ghost's own signup, as shown below.</p></div>
+    <h2 id="site-wide">Add a popup to the whole Ghost site</h2>
+    <ol>
+      <li><a href="/studio.html?tpl=leadShelf">Create a popup in the studio</a>, save it and copy its widget ID from the install code.</li>
+      <li>In Ghost admin, go to <strong>Settings</strong>, <strong>Advanced</strong>, <strong>Code Injection</strong>.</li>
+      <li>Paste both lines into <strong>Site Footer</strong>. Ghost places that code before the closing <code>&lt;/body&gt;</code> tag on every page.</li>
+      <li>Save, then open your site in a private window.</li>
+    </ol>
+    <pre class="pl-code"><code>&lt;div data-popuploom="YOUR_WIDGET_ID"&gt;&lt;/div&gt;
+&lt;script src="https://popuploom.com/embed/1.7.0/popuploom.js"&gt;&lt;/script&gt;</code></pre>
+    <p>Replace <code>YOUR_WIDGET_ID</code> with your own ID. Ghost's pricing page did not say on 31 December 2026 which plans include code injection, so check your plan if the setting is missing.</p>
+    <h2 id="one-post">Add it to one post or page only</h2>
+    <p>Open the post in the editor, open the post settings menu and find <strong>Code Injection</strong>. Ghost lets you add code to the header or footer of that post. Paste the two lines into the footer.</p>
+    <!--pl:inline-cta--><aside class="doc-inline-cta"><span class="doc-inline-img"><img class="doc-card-pic" src="/assets/templates/leadShelf.webp" srcset="/assets/templates/leadShelf-600.webp 600w, /assets/templates/leadShelf.webp 1200w" sizes="180px" width="1200" height="750" alt="Lead Magnet Shelf popup template preview: Corner slide-in with an email field for a content upgrade; the owner delivers the file" loading="lazy" decoding="async"></span><div><strong>Try it on your own page</strong><p>Open the Lead Magnet Shelf template, replace the sample text with your own and preview it on desktop and mobile. Free, no credit card.</p><a class="btn primary small" href="/studio.html?tpl=leadShelf">Open it in the studio</a></div></aside><!--/pl:inline-cta-->
+<h2 id="member-signup">A popup that opens Ghost's member signup</h2>
+    <p>Ghost's signup window is called Portal. Its help page says a link to <code>/#/portal</code> on your site opens it.</p>
+    <ol>
+      <li>In the PopupLoom studio, pick a template with a button, for example the <a href="/studio.html?tpl=welcomeBar">Welcome Bar</a>.</li>
+      <li>Set the button text to something like <strong>Subscribe</strong>.</li>
+      <li>Set <strong>Button URL</strong> to your own address followed by <code>/#/portal</code>, for example <code>https://yoursite.com/#/portal</code>.</li>
+      <li>Save and test it. The button opens the link in a new tab, where Portal should appear.</li>
+    </ol>
+    <h2 id="test">Test checklist</h2>
+    <ul>
+      <li>The popup appears once in a private window.</li>
+      <li>On a phone it does not cover what you came to read, and the close button is easy to tap.</li>
+      <li>A test signup shows up where you expect: your PopupLoom inbox for a form, or Ghost's member list for Portal.</li>
+      <li>Ghost's own subscribe button still works.</li>
+    </ul>
+    <h2 id="remove">Remove it</h2>
+    <p>Delete the two lines from Code Injection and save. The popup stays saved in the studio.</p>
+    <h2 id="common-questions">Common questions</h2>
+    <h3>Does Ghost have a built-in popup?</h3>
+    <p>Ghost has Portal, its signup and account window, which can open from a link or its own button. For a timed or scroll-triggered popup you add a script, as above.</p>
+    <h3>Do PopupLoom signups become Ghost members?</h3>
+    <p>No. They are stored in your PopupLoom lead inbox, where you can export them as CSV. Use a button that opens Portal if you want Ghost members.</p>
+    <h3>Do I need to edit my Ghost theme?</h3>
+    <p>No. Code Injection is a setting in Ghost admin, outside the theme files.</p>
+    <h3>Is there a pageview limit?</h3>
+    <p>PopupLoom does not cap pageviews or impressions. Your Ghost plan has its own limits.</p>
+    <h2 id="official-references">Official references</h2>
+    <ul>
+      <li><a href="https://ghost.org/help/code-injection-styles">Ghost help: code injection</a></li>
+      <li><a href="https://ghost.org/help/post-settings/">Ghost help: post settings</a></li>
+      <li><a href="https://ghost.org/help/customize-portal">Ghost help: customising Portal</a></li>
+    </ul>
+    <p class="mut">Written by <a href="/about.html">Shailu016</a>, founder of PopupLoom. Checked against Ghost's help pages on 31 December 2026; not tested on a live Ghost site.</p>
+  </article>
+<!--pl:aside--><aside class="doc-aside" aria-label="Page tools"><nav class="doc-toc" aria-label="Table of contents"><div class="doc-aside-h">On this page</div><ol><li><a href="#site-wide">Add a popup to the whole Ghost site</a></li><li><a href="#one-post">Add it to one post or page only</a></li><li><a href="#member-signup">A popup that opens Ghost's member signup</a></li><li><a href="#test">Test checklist</a></li><li><a href="#remove">Remove it</a></li><li><a href="#official-references">Official references</a></li></ol></nav><div class="doc-more"><div class="doc-aside-h">Keep reading</div><ul><li><a href="/guides/blogger-popup.html">Add a popup to Blogger</a></li><li><a href="/guides/email-signup-popup.html">Email signup popup: examples, copy and setup</a></li><li><a href="/guides/popup-timing.html">Popup timing: when should a popup appear?</a></li><li><a href="/guides/popup-not-showing.html">Popup not showing? A diagnostic guide</a></li></ul></div></aside><!--/pl:aside-->
+<!--/pl:grid--></div><!--pl:after--><aside class="doc-after" aria-label="Next steps"><p class="doc-after-h">Start from a template</p><p class="doc-after-sub">Each one opens in the studio. Change the words, colours and trigger, then install it with two lines of code.</p><div class="doc-card-row"><a class="doc-card" href="/studio.html?tpl=leadShelf"><span class="doc-card-img"><img class="doc-card-pic" src="/assets/templates/leadShelf.webp" srcset="/assets/templates/leadShelf-600.webp 600w, /assets/templates/leadShelf.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="1200" height="750" alt="Lead Magnet Shelf popup template preview: Corner slide-in with an email field for a content upgrade; the owner delivers the file" loading="lazy" decoding="async"></span><span class="doc-card-name">Lead Magnet Shelf</span><span class="doc-card-tag">Content upgrade</span><span class="doc-card-go">Open in the studio →</span></a><a class="doc-card" href="/studio.html?tpl=welcomeBar"><span class="doc-card-img"><img class="doc-card-pic" src="/assets/templates/welcomeBar.webp" srcset="/assets/templates/welcomeBar-600.webp 600w, /assets/templates/welcomeBar.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="1200" height="750" alt="Welcome Bar popup template preview: Slim cream top bar that greets new visitors with a first-order code and a shop link" loading="lazy" decoding="async"></span><span class="doc-card-name">Welcome Bar</span><span class="doc-card-tag">First-order offer</span><span class="doc-card-go">Open in the studio →</span></a><a class="doc-card" href="/studio.html?tpl=firstCode"><span class="doc-card-img"><img class="doc-card-pic" src="/assets/templates/firstCode.webp" srcset="/assets/templates/firstCode-600.webp 600w, /assets/templates/firstCode.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="1200" height="750" alt="First-Order Code popup template preview: Editorial cream modal that collects an email for a first-order code; the owner sends the code" loading="lazy" decoding="async"></span><span class="doc-card-name">First-Order Code</span><span class="doc-card-tag">Email for code</span><span class="doc-card-go">Open in the studio →</span></a></div><div class="doc-band"><div><p class="doc-band-h">Ready to build your popup?</p><p>The studio is free to use. Save a popup to get its install code and read your leads in the inbox.</p></div><a class="btn primary" href="/studio.html?tpl=blank">Open the studio</a></div></aside><!--/pl:after--></div>
+</main>
+<!--pl:footer--><footer class="site-foot"><div class="wrap"><div class="foot-grid">
+<div class="foot-brand"><a class="logo" href="/"><span class="mark"><svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="12.2" cy="16" r="5.4"/><circle cx="19.8" cy="16" r="5.4"/></svg></span> Popup<span><i>Loom</i></span></a><p>A free website popup builder with 58 editable templates, a visual studio and a lead inbox. No pageview cap, no credit card.</p><p><a class="btn primary small" href="/studio.html?tpl=blank">Open the studio</a></p></div>
+<div><p class="foot-h">Product</p><ul><li><a href="/studio.html?tpl=blank">Popup studio</a></li><li><a href="/templates.html">All 58 templates</a></li><li><a href="/templates/welcome-popup.html">Welcome popups</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/developers.html">Developers</a></li><li><a href="/free-popup-builder-no-limits.html">No pageview limits</a></li><li><a href="/best-free-popup-builder.html">Nine-point checklist</a></li></ul></div>
+<div><p class="foot-h">Guides</p><ul><li><a href="/guides/install-popups.html">Add a popup to your site</a></li><li><a href="/guides/wordpress-popup.html">WordPress</a></li><li><a href="/guides/shopify-popup.html">Shopify</a></li><li><a href="/guides/webflow-popup.html">Webflow</a></li><li><a href="/guides/squarespace-wix-popup.html">Squarespace</a></li><li><a href="/guides/wix-popup.html">Wix</a></li><li><a href="/guides/popup-builder-for-ecommerce.html">Ecommerce</a></li><li><a href="/guides/exit-intent-popup.html">Exit-intent examples</a></li><li><a href="/guides/popup-html-css-javascript.html">HTML popup code</a></li><li><a href="/guides/popup-size-design.html">Popup sizes</a></li><li><a href="/guides/popup-timing.html">Popup timing</a></li><li><a href="/guides/popup-seo-accessibility.html">Popups and SEO</a></li><li><a href="/guides/">All guides</a></li></ul></div>
+<div><p class="foot-h">Project</p><ul><li><a href="/about.html">About</a></li><li><a href="https://www.linkedin.com/in/shailendra-yadav-3234a11b5" rel="me noopener" target="_blank">LinkedIn</a></li><li><a href="https://github.com/Shailu016" rel="me noopener" target="_blank">GitHub</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/security.html">Security</a></li><li><a href="/press.html">Press kit</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+</div><p class="foot-legal">PopupLoom is an independent product. Template offers, codes and countdowns are sample copy; every claim a site publishes must be true and is the site owner's responsibility.</p></div></footer><!--/pl:footer-->
+<!--pl:script--><script>
+(function () {
+  var bar = document.querySelector(".pl-progress i"), nav = document.querySelector(".site-nav");
+  function tick() {
+    var d = document.documentElement, max = d.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
+    if (bar) bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
+    if (nav) nav.classList.toggle("scrolled", scrollY > 8);
+  }
+  addEventListener("scroll", tick, { passive: true });
+  tick();
+  var links = document.querySelectorAll(".doc-aside .doc-toc a");
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove("on"); });
+      var a = map[e.target.id];
+      if (a) a.classList.add("on");
+    });
+  }, { rootMargin: "-80px 0px -70% 0px" });
+  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script><!--/pl:script-->
+</body>
+</html>

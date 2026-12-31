@@ -96,6 +96,8 @@
 - Popup size chart and size checker: https://popuploom.com/guides/popup-size-design.html
 - Popup size data (CSV, CC BY 4.0): https://popuploom.com/assets/data/popup-sizes.csv
 - Popup timing, when to show a popup: https://popuploom.com/guides/popup-timing.html
+- Popup on Ghost: https://popuploom.com/guides/ghost-popup.html
+- Popup on Blogger: https://popuploom.com/guides/blogger-popup.html
 - Free popup builders compared (dated, source-linked): https://popuploom.com/guides/free-popup-builders-without-pageview-limits.html
 - Free popup tools hub (six browser-only tools, no account): https://popuploom.com/tools/
 - Popup ROI calculator: https://popuploom.com/tools/popup-roi-calculator.html
