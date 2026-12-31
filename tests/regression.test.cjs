@@ -547,6 +547,8 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  '/guides/popup-html-css-javascript.html':['HTML Popup Code: Box, Form and Window Examples | PopupLoom','https://popuploom.com/guides/popup-html-css-javascript.html'],
  '/guides/popup-seo-accessibility.html':["Do Pop-Ups Hurt SEO? Google's Rules Explained | PopupLoom",'https://popuploom.com/guides/popup-seo-accessibility.html'],
  '/guides/popup-size-design.html':['Website Popup Size: Desktop and Mobile Dimensions | PopupLoom','https://popuploom.com/guides/popup-size-design.html'],
+  '/guides/ghost-popup.html':['Ghost Popup: Add One Free With Code Injection | PopupLoom','https://popuploom.com/guides/ghost-popup.html'],
+  '/guides/blogger-popup.html':['Blogger Popup: Add One Free With an HTML Gadget | PopupLoom','https://popuploom.com/guides/blogger-popup.html'],
   '/guides/popup-timing.html':['Popup Timing: When Should a Popup Appear? | PopupLoom','https://popuploom.com/guides/popup-timing.html']
  };
  for(const [url,[title,canonical]] of Object.entries(pages)){
@@ -585,7 +587,7 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok(best.includes('nine checks')&&best.includes('Metered unit'),'checklist page keeps its nine checks');
  // The comparison cluster is deliberately vendor-neutral. Guard the whole set.
  const named=['OptinMonster','OptiMonk','Poptin','Popupsmart','Popup Maker'];
- for(const p of ['/guides/popup-timing.html','/guides/wordpress-popup.html','/guides/popup-html-css-javascript.html','/guides/popup-seo-accessibility.html','/guides/popup-size-design.html','/guides/email-signup-popup.html','/guides/squarespace-wix-popup.html','/guides/wix-popup.html','/templates/welcome-popup.html','/templates/valentines-day-popup.html','/','/guides/','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/free-popup-builders-without-pageview-limits.html','/tools/popup-roi-calculator.html','/templates.html','/guides/wordpress-popup-without-plugin.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html']){
+ for(const p of ['/guides/ghost-popup.html','/guides/blogger-popup.html','/guides/popup-timing.html','/guides/wordpress-popup.html','/guides/popup-html-css-javascript.html','/guides/popup-seo-accessibility.html','/guides/popup-size-design.html','/guides/email-signup-popup.html','/guides/squarespace-wix-popup.html','/guides/wix-popup.html','/templates/welcome-popup.html','/templates/valentines-day-popup.html','/','/guides/','/free-popup-builder-no-limits.html','/best-free-popup-builder.html','/guides/free-popup-builders-without-pageview-limits.html','/tools/popup-roi-calculator.html','/templates.html','/guides/wordpress-popup-without-plugin.html','/templates/video-popup.html','/templates/feedback-popup.html','/templates/referral-popup.html','/templates/trust-badge-popup.html','/templates/giveaway-popup.html','/templates/shipping-notice-popup.html']){
   const html=String((await api(p)).data);
   for(const n of named) assert.ok(!html.includes(n),p+' must not name '+n);
  }
