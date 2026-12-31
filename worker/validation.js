@@ -1,4 +1,5 @@
 // worker/validation.js — verbatim port of server/validation.js (no Node deps)
+const { scheduleError } = require("../shared/schedule");
 function object(value) { return !!value && typeof value === "object" && !Array.isArray(value); }
 function validateConfig(cfg) {
   if (!object(cfg)) return "config must be an object";
@@ -11,6 +12,8 @@ function validateConfig(cfg) {
   const options = { placement: ["modal", "fullscreen", "slide:br", "slide:bl", "slide:tr", "slide:tl", "topbar", "bottombar"], frequency: ["always", "once:day", "once:week", "once:ever", "close24h"] };
   for (const [key, allowed] of Object.entries(options)) if (cfg[key] !== undefined && !allowed.includes(cfg[key])) return "Invalid " + key;
   if (cfg.credit !== undefined && typeof cfg.credit !== "boolean") return "credit must be a boolean";
+  const scheduleProblem = scheduleError(cfg.schedule);
+  if (scheduleProblem) return scheduleProblem;
   if (cfg.notify !== undefined && (!object(cfg.notify) || Object.keys(cfg.notify).some(k => k !== "newLead") || (cfg.notify.newLead !== undefined && typeof cfg.notify.newLead !== "boolean"))) return "Invalid notify settings";
   if (cfg.trigger?.type !== undefined && !["load", "delay", "scrollPct", "scrollTo", "click", "exitIntent"].includes(cfg.trigger.type)) return "Invalid trigger type";
   if (cfg.pages) {

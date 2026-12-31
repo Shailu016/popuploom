@@ -6,6 +6,7 @@ const { authMiddleware } = require("../auth");
 const { object, validateConfig, validateShape } = require("../validation");
 const rateLimit = require("../limits");
 const webhook = require("../../shared/webhook");
+const { publicConfig } = require("../../shared/schedule");
 const crypto = require("crypto");
 const dns = require("node:dns").promises;
 const router = express.Router();
@@ -118,7 +119,7 @@ router.get("/:id/config", (req, res) => {
   // Short shared cache: edits appear within half a minute, bursts of visitors
   // don't hammer SQLite, and stale-while-revalidate keeps embeds fast.
   res.setHeader("Cache-Control", "public, max-age=30, stale-while-revalidate=120");
-  res.json({ id: r.id, name: r.name, template: r.template, cfg, updatedAt: r.updated_at });
+  res.json({ id: r.id, name: r.name, template: r.template, cfg: publicConfig(cfg), updatedAt: r.updated_at });
 });
 
 // Get one widget (owner only)

@@ -78,6 +78,7 @@
       frequency: "once:day",
       pages: { mode: "all", include: [], exclude: [] },
       devices: { desktop: true, mobile: true },
+      schedule: null,
       sticky: { enabled: false, label: "Hey!" },
       credit: false,
       theme: { style: "light", accent: "#F99A1F", accentText: "#261303", text: "#171A20", bg: "#FFFFFF", radius: 18, animation: "pop", overlay: true },
@@ -294,6 +295,10 @@
     setVal("t-selector", tr.selector || "");
     document.getElementById("t-selectorHint").textContent = (tr.type === "scrollTo" ? "CSS selector of the element to scroll past, e.g. #pricing-row" : "CSS selector of the button to watch, e.g. .buy-btn or #video-thumb");
     setSel("b-frequency", state.frequency || "once:day");
+    var sch = state.schedule || {};
+    setVal("s-start", sch.start ? toLocalDT(new Date(sch.start)) : "");
+    setVal("s-end", sch.end ? toLocalDT(new Date(sch.end)) : "");
+    renderScheduleHint();
     var mode = (state.pages && state.pages.mode) || "all";
     document.querySelectorAll("[data-pmode]").forEach(function (r) {
       r.checked = (r.getAttribute("data-pmode") === mode);
@@ -427,6 +432,8 @@
     if (tr.type === "click" || tr.type === "scrollTo") tr.selector = gval("t-selector").trim();
     state.placement = gsell("b-placement");
     state.frequency = gsell("b-frequency");
+    var start = localToISO(gval("s-start")), end = localToISO(gval("s-end"));
+    state.schedule = start || end ? { start: start, end: end } : null;
     var pmel = document.querySelector('[data-pmode]:checked');
     var pm = pmel ? pmel.getAttribute("data-pmode") : "all";
     state.pages = {
@@ -451,6 +458,21 @@
   function toLocalDT(d) {
     var p = function (n) { return String(n).padStart(2, "0"); };
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function localToISO(v) {
+    var d = new Date(v);
+    return v && !isNaN(d.getTime()) ? d.toISOString() : null;
+  }
+  function scheduleBackwards() {
+    var s = state.schedule;
+    return !!(s && s.start && s.end && new Date(s.end) <= new Date(s.start));
+  }
+  function renderScheduleHint() {
+    var zone = "";
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    document.getElementById("s-hint").textContent = scheduleBackwards()
+      ? "The end is before the start. Pick a later end date."
+      : "Leave both empty to show it at any time. Times are in your own time zone" + (zone ? " (" + zone + ")" : "") + ". The preview and Test now ignore these dates.";
   }
   function setVal(id, v) { var el = document.getElementById(id); if (el) el.value = v == null ? "" : v; }
   function gval(id) { var el = document.getElementById(id); return el ? el.value : ""; }
@@ -549,6 +571,9 @@
   });
 
   /* trigger-type dependent fields */
+  ["s-start", "s-end"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () { gather(); renderScheduleHint(); });
+  });
   document.getElementById("b-trigger").addEventListener("change", function () {
     var v = this.value;
     document.getElementById("wf-delay").style.display = v === "delay" ? "block" : "none";
@@ -618,6 +643,7 @@
     saving = true;
     try {
       gather();
+      if (scheduleBackwards()) throw new Error("the end date must be after the start date");
       state.id = widgetId || PF.uid();
       var w = wrapped();
       var saved = await PF.store.save(w);

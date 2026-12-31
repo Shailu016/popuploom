@@ -75,10 +75,10 @@ test('the tools hub is a real page and every tool points back to it',async()=>{
  const html=String(hub.data);
  assert.match(html,/<link rel="canonical" href="https:\/\/popuploom\.com\/tools\/">/);
  assert.match(html,/<h1>Free popup tools that run in your browser<\/h1>/);
- assert.match(html,/"@type":"ItemList","numberOfItems":6/);
+ assert.match(html,/"@type":"ItemList","numberOfItems":9/);
  assert.match(html,/"@type":"FAQPage"/);
  assert.equal(hub.headers.get('vary'),'Accept');
- for(const tool of ['popup-roi-calculator.html','popup-copy-generator.html','popup-copy-swipe-file.html','exit-intent-code-generator.html','popup-html-generator.html','announcement-bar-generator.html']){
+ for(const tool of ['popup-roi-calculator.html','popup-copy-generator.html','popup-copy-swipe-file.html','exit-intent-code-generator.html','popup-html-generator.html','announcement-bar-generator.html','holiday-closure-notice-generator.html','disclaimer-popup-generator.html','external-link-warning-generator.html']){
   assert.ok(html.includes('href="/tools/'+tool+'"'),'hub links '+tool);
   // Every tool must reach the hub through its breadcrumb, or the set has no parent.
   const page=String((await api('/tools/'+tool)).data);
@@ -1038,6 +1038,18 @@ test('browser: all templates, save failures, installation, test mode, delete and
   await reopened.waitForFunction(()=>document.querySelector('#creditEnabled').checked===true);
   await Promise.all([reopened.waitForResponse(r=>r.request().method()==='PUT'&&r.status()===200),reopened.click('#btnSave')]);
   assert.equal((await api('/api/widgets/'+id+'/config')).data.cfg.credit,true,'reopening and saving keeps it');
+  // Dates: a backwards pair is refused before it is sent, a good pair survives a reopen.
+  const setDates=(from,to)=>reopened.evaluate((from,to)=>{for(const [id,v] of [['s-start',from],['s-end',to]]){const el=document.getElementById(id);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));}},from,to);
+  await setDates('2031-05-02T09:00','2031-05-01T09:00');
+  assert.match(await reopened.$eval('#s-hint',e=>e.textContent),/end is before the start/);
+  await reopened.click('#btnSave');await reopened.waitForFunction(()=>/end date must be after/.test(document.querySelector('#toast').textContent));
+  await setDates('2031-05-02T09:00','2031-05-09T18:30');
+  await Promise.all([reopened.waitForResponse(r=>r.request().method()==='PUT'&&r.status()===200),reopened.click('#btnSave')]);
+  assert.deepEqual((await api('/api/widgets/'+id+'/config')).data.cfg.devices,{desktop:false,mobile:false},'not shown before the start date');
+  await reopened.reload({waitUntil:'networkidle0'});
+  await reopened.waitForFunction(()=>document.querySelector('#s-start').value==='2031-05-02T09:00'&&document.querySelector('#s-end').value==='2031-05-09T18:30');
+  await reopened.goto(new URL('/my-popups.html',page.url()).href,{waitUntil:'networkidle0'});
+  await reopened.waitForFunction(()=>/Starts /.test(document.querySelector('#dashRows').textContent));
   await reopened.close();
   const submissions=[];page.on('request',req=>{if(req.url().includes('/submit'))submissions.push(req.url());});
   await page.click('#btnTest');await page.waitForSelector('.pf-holder:not(#stage .pf-holder) [data-age="allow"]');
@@ -1113,6 +1125,145 @@ test('browser: all templates, save failures, installation, test mode, delete and
   assert.equal(await page.$('#dashRows'),null);
   assert.deepEqual(errors,[]);
  }finally{await browser.close();}
+});
+test('popup start and end dates: the server decides, bad dates are refused',async()=>{
+ const {scheduleState,publicConfig}=require('../shared/schedule');
+ const start='2027-01-05T09:00:00.000Z',end='2027-01-10T18:00:00.000Z';
+ const at=v=>scheduleState({start,end},Date.parse(v));
+ assert.equal(at('2027-01-05T08:59:59.999Z'),'waiting');
+ assert.equal(at(start),'live','the start moment itself counts');
+ assert.equal(at('2027-01-10T17:59:59.999Z'),'live');
+ assert.equal(at(end),'ended','the end moment itself does not');
+ assert.equal(scheduleState({start,end:null},Date.parse('2030-01-01T00:00:00Z')),'live','a start alone never ends');
+ assert.equal(scheduleState({start:null,end},Date.parse('2020-01-01T00:00:00Z')),'live','an end alone is live until then');
+ assert.equal(scheduleState(undefined),'live');
+ const cfg={id:'w',name:'N',content:{title:'Secret offer'},devices:{desktop:true,mobile:true},schedule:{start,end}};
+ const open=publicConfig(cfg,Date.parse(start));
+ assert.equal(open.content.title,'Secret offer');assert.equal(open.schedule,undefined);
+ const shut=publicConfig(cfg,Date.parse(end));
+ assert.deepEqual(shut.devices,{desktop:false,mobile:false});
+ assert.ok(!JSON.stringify(shut).includes('Secret offer'),'an offer cannot be read before it starts');
+
+ const day=864e5,iso=ms=>new Date(Date.now()+ms).toISOString();
+ const put=schedule=>api('/api/widgets/'+widget.id,{method:'PUT',token:account.token,body:{config:{content:{title:'Dated'},schedule}}});
+ const live=async()=>(await api('/api/widgets/'+widget.id+'/config')).data.cfg;
+ for(const bad of ['soon',[],{start:'tomorrow'},{end:5},{start:iso(day),end:iso(0)},{start:iso(day),until:iso(2*day)}])assert.equal((await put(bad)).status,400,JSON.stringify(bad));
+ assert.equal((await put({start:iso(-day),end:iso(day)})).status,200);assert.equal((await live()).content.title,'Dated');
+ for(const closed of [{start:iso(day),end:null},{start:null,end:iso(-day)}]){
+  assert.equal((await put(closed)).status,200);
+  assert.deepEqual((await live()).devices,{desktop:false,mobile:false});
+  const mine=await api('/api/widgets/'+widget.id,{token:account.token});
+  assert.deepEqual(mine.data.cfg.schedule,closed,'the owner still sees the dates');assert.equal(mine.data.cfg.content.title,'Dated');
+ }
+ assert.equal((await put(null)).status,200);assert.equal((await live()).content.title,'Dated');
+});
+test('browser: every published embed release stays quiet outside the dates',{skip:!browserPath,timeout:90000},async()=>{
+ const http=require('node:http');const {publicConfig}=require('../shared/schedule');
+ const releases=fs.readdirSync(path.join(root,'embed-releases')).filter(v=>/^\d/.test(v));
+ const cfg={content:{title:'DATED'},trigger:{type:'load'},frequency:'always',devices:{desktop:true,mobile:true}};
+ const configs={wan_livepopup0001:publicConfig({...cfg,id:'wan_livepopup0001',schedule:{start:'2020-01-01T00:00:00Z',end:null}}),wan_endedpopup001:publicConfig({...cfg,id:'wan_endedpopup001',schedule:{start:null,end:'2020-01-01T00:00:00Z'}})};
+ const server=http.createServer((req,res)=>{
+  const host=req.url.match(/^\/host\/([\d.]+)\/(\w+)$/),embed=req.url.match(/^\/embed\/([\d.]+)\/popuploom\.js$/),config=req.url.match(/^\/api\/widgets\/(\w+)\/config$/);
+  if(host){res.writeHead(200,{'Content-Type':'text/html'});return res.end('<!doctype html><title>host</title><div data-popuploom="'+host[2]+'"></div><script src="/embed/'+host[1]+'/popuploom.js"></script>');}
+  if(embed){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(fs.readFileSync(path.join(root,'embed-releases',embed[1],'popuploom.js')));}
+  if(config){res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify({id:config[1],name:'x',cfg:configs[config[1]]}));}
+  res.writeHead(204);res.end();
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const puppeteer=require('puppeteer-core');const browser=await puppeteer.launch({executablePath:browserPath,headless:true,args:['--no-sandbox'],userDataDir:path.join(temp,'browser-dates')});
+ try{
+  await Promise.all(releases.map(async version=>{
+   const page=await browser.newPage();const noise=[];
+   page.on('pageerror',e=>noise.push(e.message));page.on('console',m=>{if(m.type()!=='log')noise.push(m.text());});
+   const open=async id=>{await page.goto('http://127.0.0.1:'+server.address().port+'/host/'+version+'/'+id);await page.waitForFunction(()=>document.querySelector('[data-popuploom-ready="1"],[data-popuploom-mounted="1"]')||document.querySelector('.pf-holder'),{timeout:10000});};
+   await open('wan_livepopup0001');await page.waitForSelector('.pf-holder',{timeout:10000});
+   await open('wan_endedpopup001');await new Promise(r=>setTimeout(r,900));
+   assert.equal(await page.$('.pf-holder'),null,version+' shows nothing after the end date');
+   assert.deepEqual(noise.filter(t=>!/favicon/.test(t)),[],version+' logs no warning');
+  }));
+ }finally{await browser.close();await new Promise(r=>server.close(r));}
+});
+test('browser: code copied from the notice generators works on a bare page',{skip:!browserPath,timeout:90000},async()=>{
+ const http=require('node:http');let snippet='';
+ const host=http.createServer((req,res)=>{
+  if(req.url==='/away')return res.end('away');
+  res.writeHead(200,{'Content-Type':'text/html'});
+  // The theme rule below must not reach the notice, and the notice sits in <head> on purpose.
+  res.end('<!doctype html><html><head><title>host</title><style>button,p,h2{display:none!important}</style>'+snippet+'</head><body><main id="content">Host page</main>'+
+   '<a id="ext" href="https://partner.example/deal">x</a><a id="tab" target="_blank" href="https://partner.example/">x</a><a id="mine" href="https://help.my-shop.example/">x</a><a id="own" href="/own">x</a><a id="skip" class="no-warning" href="https://partner.example/">x</a><a id="mail" href="mailto:a@b.example">x</a></body></html>');
+ });
+ await new Promise(r=>host.listen(0,'127.0.0.1',r));const hostUrl='http://127.0.0.1:'+host.address().port+'/';
+ const puppeteer=require('puppeteer-core');const browser=await puppeteer.launch({executablePath:browserPath,headless:true,args:['--no-sandbox'],userDataDir:path.join(temp,'browser-notices')});
+ try{
+  const errors=[];const watch=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!/favicon/.test(m.text()+(m.location().url||'')))errors.push(m.text());});return page;};
+  const tool=watch(await browser.newPage()),site=watch(await browser.newPage());
+  const open=async name=>{await tool.bringToFront();await tool.goto(base+'/tools/'+name+'.html',{waitUntil:'networkidle0'});};
+  const set=values=>tool.evaluate(v=>{for(const [id,x] of Object.entries(v)){const el=document.getElementById(id);if(el.type==='checkbox')el.checked=x;else el.value=x;el.dispatchEvent(new Event('input',{bubbles:true}));}},values);
+  const code=id=>tool.$eval('#'+id+'-output',e=>e.textContent);
+  const visit=async()=>{await site.bringToFront();await site.goto(hostUrl,{waitUntil:'load'});};
+  // The notice lives in a shadow root on the last (or first) element of the body.
+  const ui=fn=>site.evaluate(src=>{const h=[...document.body.children].find(e=>e.shadowRoot);return h?(0,eval)('('+src+')')(h.shadowRoot,h):null;},fn.toString());
+
+  // --- disclaimer
+  await open('disclaimer-popup-generator');
+  await set({'dp-title':'Stop </script><img src=x onerror=alert(1)> "quoted"','dp-check':true,'dp-href':'javascript:alert(1)','dp-link':'Terms','dp-away':hostUrl+'away'});
+  snippet=await code('dp');
+  assert.equal(snippet.match(/<\/script>/g).length,1,'user text cannot close the script tag');
+  assert.ok(!snippet.includes('javascript:'),'unsafe link addresses are dropped');
+  await visit();
+  assert.deepEqual(await ui(r=>({open:r.querySelector('dialog').open,title:r.querySelector('h2').textContent,shown:getComputedStyle(r.querySelector('button')).display!=='none',images:r.querySelectorAll('img').length})),{open:true,title:'Stop </script><img src=x onerror=alert(1)> "quoted"',shown:true,images:0});
+  for(let i=0;i<3;i++)await site.keyboard.press('Escape');
+  await new Promise(r=>setTimeout(r,100));
+  assert.equal(await ui(r=>r.querySelector('dialog').open),true,'Escape never counts as accepting');
+  assert.match(await ui(r=>{r.querySelector('.main').click();return r.querySelector('[role=alert]').textContent;}),/tick the box/);
+  assert.equal(await ui(r=>{r.querySelector('input').click();r.querySelector('.main').click();return document.querySelector('html').style.overflow;}),'','page scroll is given back');
+  assert.equal(await ui(()=>1),null,'accepting removes it');
+  await visit();assert.equal(await ui(()=>1),null,'the answer is remembered');
+  snippet=snippet.replace('"version": 1','"version": 2');await visit();assert.equal(await ui(()=>1),1,'a new version asks again');
+  await Promise.all([site.waitForNavigation(),ui(r=>{r.querySelectorAll('button')[1].click();})]);assert.equal(new URL(site.url()).pathname,'/away');
+
+  // --- leaving-site warning
+  await open('external-link-warning-generator');
+  await set({'lw-trusted':'https://www.my-shop.example/path\nnot a domain'});
+  snippet=await code('lw');await visit();
+  await site.evaluate(()=>{window.gone=[];addEventListener('click',e=>{const a=e.composedPath().find(n=>n.href);if(a&&!e.defaultPrevented){gone.push(a.id||a.href);e.preventDefault();}});});
+  for(const id of ['mine','own','skip','mail']){await site.evaluate(i=>document.getElementById(i).click(),id);assert.equal(await ui(()=>1),null,id+' opens without a warning');}
+  assert.deepEqual(await site.evaluate(()=>gone),['mine','own','skip','mail']);
+  await site.evaluate(()=>document.getElementById('ext').click());
+  assert.deepEqual(await ui(r=>{const go=r.querySelector('a');return {text:r.querySelector('p').textContent.includes('partner.example'),href:go.href,target:go.target,rel:go.rel};}),{text:true,href:'https://partner.example/deal',target:'',rel:'noopener'});
+  await site.keyboard.press('Escape');await site.waitForFunction(()=>![...document.body.children].some(e=>e.shadowRoot));
+  assert.equal(await site.evaluate(()=>gone.length),4,'staying opens nothing');
+  await site.evaluate(()=>document.getElementById('tab').click());assert.equal(await ui(r=>r.querySelector('a').target),'_blank');
+  await ui(r=>r.querySelector('a').click());assert.equal(await site.evaluate(()=>gone[4]),'https://partner.example/','continue follows the link');
+
+  // --- closure notice
+  await open('holiday-closure-notice-generator');
+  assert.match(await code('cn'),/"showFrom"/,'works before any field is touched');
+  await set({'cn-from':'2031-12-24','cn-open':'2031-12-24'});assert.match(await code('cn'),/must be after the first closed day/);
+  await set({'cn-from':'2031-12-24','cn-open':'2032-01-05','cn-time':'09:30','cn-why':'Christmas and New Year','cn-before':'3'});
+  snippet=await code('cn');
+  const settings=JSON.parse(snippet.match(/var settings = ([\s\S]*?\n  \});/)[1]);
+  assert.equal(settings.text,'Our office is closed for Christmas and New Year from Wednesday 24 December to Sunday 4 January. We are back on Monday 5 January 2032 at 09:30.');
+  assert.equal(Date.parse(settings.showFrom),new Date(2031,11,21).getTime());assert.equal(Date.parse(settings.showUntil),new Date(2032,0,5,9,30).getTime());
+  assert.match(await tool.$eval('#cn-email',e=>e.textContent),/^Subject: Closed 24 December to 4 January\n/);
+  assert.match(await tool.$eval('#cn-sign',e=>e.textContent),/Back on Monday 5 January 2032 at 09:30$/);
+  await visit();assert.equal(await ui(()=>1),null,'nothing before its first day');
+  const dated=(from,until)=>{snippet=snippet.replace(/"showFrom": "[^"]+"/,'"showFrom": "'+from+'"').replace(/"showUntil": "[^"]+"/,'"showUntil": "'+until+'"');};
+  dated('2020-01-01T00:00:00+05:30','2020-01-02T00:00:00+05:30');await visit();assert.equal(await ui(()=>1),null,'nothing after it ends');
+  dated('2020-01-01T00:00:00+05:30','2090-01-02T00:00:00+05:30');await visit();
+  assert.equal(await ui((r,h)=>h===document.body.firstElementChild&&r.querySelector('[role=region]')!==null),true,'the bar sits above the page');
+  await ui(r=>r.querySelector('button').click());await visit();assert.equal(await ui(()=>1),null,'closed for the rest of the visit');
+  await set({'cn-place':'popup'});snippet=await code('cn');dated('2020-01-01T00:00:00+05:30','2091-01-02T00:00:00+05:30');await visit();
+  assert.equal(await ui(r=>r.querySelector('dialog').open),true);await site.keyboard.press('Escape');
+  await site.waitForFunction(()=>![...document.body.children].some(e=>e.shadowRoot));await visit();assert.equal(await ui(()=>1),null,'the popup stays closed too');
+
+  // --- previews on the tool pages run under the real security policy
+  for(const [name,id] of [['disclaimer-popup-generator','dp'],['external-link-warning-generator','lw'],['holiday-closure-notice-generator','cn']]){
+   await open(name);await tool.click('#'+id+'-try');
+   assert.equal(await tool.evaluate(()=>[...document.querySelectorAll('*')].filter(e=>e.shadowRoot).length),1,name+' preview opens');
+  }
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close();await new Promise(r=>host.close(r));}
 });
 test('browser: the current runtime mounts widgets queued by a tag manager in POPUPLOOM_WIDGETS',{skip:!browserPath,timeout:60000},async()=>{
  const http=require('node:http');const id='wan_queuedwidget01';let configHits=0;

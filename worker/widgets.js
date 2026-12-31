@@ -4,6 +4,7 @@ const { ApiError } = require("./auth");
 const { json, all, rateLimit, dedupeView, sha256Hex, enforceLimit } = require("./http");
 const webhook = require("../shared/webhook");
 const email = require("../shared/email");
+const { publicConfig } = require("../shared/schedule");
 
 const viewLimit = rateLimit("view", 600, 60000);
 const submitLimit = rateLimit("submit", 120, 60000);
@@ -244,7 +245,7 @@ async function getWidgetConfig(c) {
   if (!cfg.name) cfg.name = r.name;
   // Owner-only settings never reach the public embed config.
   delete cfg.notify;
-  const res = json({ id: r.id, name: r.name, template: r.template, cfg, updatedAt: r.updated_at }, 200, {
+  const res = json({ id: r.id, name: r.name, template: r.template, cfg: publicConfig(cfg), updatedAt: r.updated_at }, 200, {
     "Cache-Control": "no-store"
   });
   return res;

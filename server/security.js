@@ -37,7 +37,7 @@ const htmlFiles = new Set([
   "templates/age-verification-popup.html", "templates/free-shipping-bar.html",
   "templates/video-popup.html", "templates/feedback-popup.html", "templates/referral-popup.html",
   "templates/trust-badge-popup.html", "templates/giveaway-popup.html", "templates/shipping-notice-popup.html",
-  "tools/index.html", "tools/popup-roi-calculator.html", "tools/popup-copy-swipe-file.html", "tools/exit-intent-code-generator.html", "tools/popup-copy-generator.html", "tools/popup-html-generator.html", "tools/announcement-bar-generator.html"
+  "tools/index.html", "tools/popup-roi-calculator.html", "tools/popup-copy-swipe-file.html", "tools/exit-intent-code-generator.html", "tools/popup-copy-generator.html", "tools/popup-html-generator.html", "tools/announcement-bar-generator.html", "tools/holiday-closure-notice-generator.html", "tools/disclaimer-popup-generator.html", "tools/external-link-warning-generator.html"
 ]);
 const policyCache = new Map();
 const hash = text => "'sha256-" + crypto.createHash("sha256").update(text).digest("base64") + "'";

@@ -99,10 +99,13 @@
 - Popup on Ghost: https://popuploom.com/guides/ghost-popup.html
 - Popup on Blogger: https://popuploom.com/guides/blogger-popup.html
 - Free popup builders compared (dated, source-linked): https://popuploom.com/guides/free-popup-builders-without-pageview-limits.html
-- Free popup tools hub (six browser-only tools, no account): https://popuploom.com/tools/
+- Free popup tools hub (nine browser-only tools, no account): https://popuploom.com/tools/
 - Popup ROI calculator: https://popuploom.com/tools/popup-roi-calculator.html
 - Popup HTML code generator: https://popuploom.com/tools/popup-html-generator.html
 - Announcement bar generator: https://popuploom.com/tools/announcement-bar-generator.html
+- Holiday closure notice generator: https://popuploom.com/tools/holiday-closure-notice-generator.html
+- Disclaimer popup generator: https://popuploom.com/tools/disclaimer-popup-generator.html
+- Leaving-site warning generator: https://popuploom.com/tools/external-link-warning-generator.html
 - Popup copy generator (twelve deterministic sets from industry, goal and tone): https://popuploom.com/tools/popup-copy-generator.html
 - Exit-intent code generator (zero-dependency desktop snippet): https://popuploom.com/tools/exit-intent-code-generator.html
 - Popup copy swipe file (24 patterns, not tested conversion claims): https://popuploom.com/tools/popup-copy-swipe-file.html

@@ -62,8 +62,8 @@ const PUBLIC_FILES = new Set([
   "templates/age-verification-popup.html", "templates/free-shipping-bar.html",
   "templates/video-popup.html", "templates/feedback-popup.html", "templates/referral-popup.html",
   "templates/trust-badge-popup.html", "templates/giveaway-popup.html", "templates/shipping-notice-popup.html",
-  "tools/index.html", "tools/popup-roi-calculator.html", "tools/popup-copy-swipe-file.html", "tools/exit-intent-code-generator.html", "tools/popup-copy-generator.html", "tools/popup-html-generator.html", "tools/announcement-bar-generator.html",
-  "tools/roi-calculator.js", "tools/copy-swipe.js", "tools/exit-intent-generator.js", "tools/popup-html-generator.js", "tools/announcement-bar-generator.js", "tools/popup-copy-generator.js", "tools/popup-size-checker.js", "tools/popup-code-demos.js", "tools/popup-copy-swipe-file.txt"
+  "tools/index.html", "tools/popup-roi-calculator.html", "tools/popup-copy-swipe-file.html", "tools/exit-intent-code-generator.html", "tools/popup-copy-generator.html", "tools/popup-html-generator.html", "tools/announcement-bar-generator.html", "tools/holiday-closure-notice-generator.html", "tools/disclaimer-popup-generator.html", "tools/external-link-warning-generator.html",
+  "tools/roi-calculator.js", "tools/copy-swipe.js", "tools/exit-intent-generator.js", "tools/popup-html-generator.js", "tools/announcement-bar-generator.js", "tools/notice-kit.js", "tools/holiday-closure-notice-generator.js", "tools/disclaimer-popup-generator.js", "tools/external-link-warning-generator.js", "tools/popup-copy-generator.js", "tools/popup-size-checker.js", "tools/popup-code-demos.js", "tools/popup-copy-swipe-file.txt"
 ]);
 
 // Named competitor pages were retired on 2026-11-16. Old URLs 301 to the

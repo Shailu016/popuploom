@@ -339,6 +339,13 @@
           <option value="close24h">Until closed, then rest 24h</option>
         </select>
       </div>
+      <div class="fieldset">
+        <label class="label" for="s-start">Start showing (optional)</label>
+        <input class="inp" type="datetime-local" id="s-start">
+        <label class="label" for="s-end" style="margin-top:12px">Stop showing (optional)</label>
+        <input class="inp" type="datetime-local" id="s-end">
+        <div class="hintline" id="s-hint" role="status"></div>
+      </div>
       <div class="fieldset adv">
         <label class="label">Page rules</label>
         <label class="check"><input type="radio" name="pmode" data-pmode="all" checked> <span>Whole site</span></label>
