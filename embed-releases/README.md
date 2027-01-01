@@ -25,8 +25,13 @@ A new runtime ships as a new version directory built from `popuploom.js`
   and full-screen popups behave as modal dialogs (focus moves in, Tab stays
   inside, focus returns on close); form inputs are 16px (sha256
   c5534a7032d20ab3e362d6ce6db0f7e510e43d08bb78846438e680dc3dbdf514).
-- `1.7.0/popuploom.js` - current, and what install snippets point at. Built-in
-  texts in nine languages chosen from the popup or page language, owner
+- `1.7.0/popuploom.js` - released 2026-12-11. Older install snippets point here.
+  Built-in texts in nine languages chosen from the popup or page language, owner
   overrides, and right-to-left layout (sha256
   21da94f93bd27f6445b40368fc5502984eccd557f8bf55c0ca07751b8b69de49).
+- `1.8.0/popuploom.js` - current, and what install snippets point at. A centred
+  or full-screen popup with an age question closes only when it is answered,
+  scrolls when it is taller than the screen, and its frequency counts from the
+  answer (sha256
+  a3308efb8cf9233546157db65d4ec75161bb0034ff48ab9e3deb12784edbf847).
   `popuploom.js` must match it, or the build fails.

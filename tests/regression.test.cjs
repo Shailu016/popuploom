@@ -614,17 +614,17 @@ test('identity, metadata and crawler files agree on the apex origin',async()=>{
  assert.ok((await api('/my-popups.js')).data.includes('popuploom-widgets-backup.json'));
  assert.ok(!home.includes('id="dashRows"'),'account data stays off the ad-carrying homepage');
  assert.ok(home.includes('data-popuploom="wan_your_widget_id"'));
- assert.ok(home.includes('https://popuploom.com/embed/1.7.0/popuploom.js'));
+ assert.ok(home.includes('https://popuploom.com/embed/1.8.0/popuploom.js'));
 });
 test('versioned embed is immutable and its checksum matches the served runtime',async()=>{
- const runtime=await api('/embed/1.7.0/popuploom.js');
+ const runtime=await api('/embed/1.8.0/popuploom.js');
  assert.equal(runtime.status,200);
  assert.match(String(runtime.headers.get('cache-control')||''),/immutable/);
- const sums=await api('/embed/1.7.0/SHA256SUMS');
+ const sums=await api('/embed/1.8.0/SHA256SUMS');
  assert.equal(sums.status,200);
  const expected=require('crypto').createHash('sha256').update(String(runtime.data).replace(/\r\n/g,'\n')).digest('hex');
  assert.ok(String(sums.data).startsWith(expected+'  popuploom.js'),'published checksum matches the immutable bytes');
- assert.ok(String(runtime.data).includes('Runtime.version = "1.7.0"'));
+ assert.ok(String(runtime.data).includes('Runtime.version = "1.8.0"'));
 });
 test('a published embed release is frozen: 1.5.0 keeps its original bytes',async()=>{
  const runtime=await api('/embed/1.5.0/popuploom.js');
@@ -1281,7 +1281,7 @@ test('browser: the current runtime mounts widgets queued by a tag manager in POP
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await page.waitForFunction(()=>document.querySelector('[data-popuploom-ready="1"]'),{timeout:10000});
   const state=await page.evaluate(()=>({version:window.PopupLoom.version,nodes:[...document.querySelectorAll('[data-popuploom]')].map(n=>n.getAttribute('data-popuploom'))}));
-  assert.equal(state.version,'1.7.0');
+  assert.equal(state.version,'1.8.0');
   assert.deepEqual(state.nodes,[id],'one mount node per valid queued id; invalid ids are ignored');
   assert.equal(configHits,1);
  }finally{await browser.close();await new Promise(r=>server.close(r));}
@@ -1393,11 +1393,133 @@ test('browser: centred popups behave as keyboard dialogs; bars and previews neve
  }finally{await browser.close();await new Promise(r=>server.close(r));}
 });
 
+test('browser: a centred or full-screen age question closes only when it is answered',{skip:!browserPath,timeout:90000},async()=>{
+ const http=require('node:http');
+ const gate=extra=>({enabled:true,allowLabel:'Yes',denyLabel:'No',denyMessage:'Not today',denyUrl:'',...extra});
+ const cfg=(id,placement,content,extra)=>({v:1,id,placement,trigger:{type:'load'},frequency:'always',pages:{mode:'all'},devices:{desktop:true,mobile:true},theme:{overlay:true},content:{title:'How old are you?',ageGate:gate(),...content},...extra});
+ const form={enabled:true,success:'Form sent',fields:[{name:'email',type:'email',label:'Email'}]};
+ const long='Please read this before you answer. '.repeat(14);
+ const configs={
+  wan_agemodal0001:cfg('wan_agemodal0001','modal'),
+  wan_agefull00001:cfg('wan_agefull00001','fullscreen'),
+  wan_ageaway00001:cfg('wan_ageaway00001','modal',{ageGate:gate({denyUrl:'/away'})}),
+  wan_ageonce00001:cfg('wan_ageonce00001','modal',{},{frequency:'once:day'}),
+  wan_agefail00001:cfg('wan_agefail00001','modal',{},{frequency:'once:day'}),
+  wan_ageslow00001:cfg('wan_ageslow00001','modal'),
+  wan_ageform00001:cfg('wan_ageform00001','modal',{form}),
+  wan_agebar000001:cfg('wan_agebar000001','bottombar'),
+  wan_agecorner001:cfg('wan_agecorner001','slide:br'),
+  wan_plain0000001:cfg('wan_plain0000001','modal',{ageGate:null},{frequency:'once:day'}),
+  wan_agetall00001:cfg('wan_agetall00001','modal',{body:long}),
+  wan_agewide00001:cfg('wan_agewide00001','modal',{body:long,image:'/pic'},{theme:{overlay:true,layout:'split'}}),
+  wan_agetallfull1:cfg('wan_agetallfull1','fullscreen',{body:long})
+ };
+ const saved=[];
+ const server=http.createServer((req,res)=>{
+  const host=req.url.match(/^\/host\/(\w+)$/),config=req.url.match(/^\/api\/widgets\/(\w+)\/config$/),submit=req.url.match(/^\/api\/widgets\/(\w+)\/submit$/);
+  if(host){res.writeHead(200,{'Content-Type':'text/html'});return res.end('<!doctype html><meta name="viewport" content="width=device-width"><title>host</title><button id="behind">Shop</button><div data-popuploom="'+host[1]+'"></div><script src="/popuploom.js"></script>');}
+  if(req.url==='/away'){res.writeHead(200,{'Content-Type':'text/html'});return res.end('<title>away</title>');}
+  if(req.url==='/popuploom.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(fs.readFileSync(path.join(root,'popuploom.js')));}
+  if(config){res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify({id:config[1],name:'x',cfg:configs[config[1]]}));}
+  if(submit){
+   let body='';req.on('data',c=>body+=c).on('end',()=>{
+    saved.push([submit[1],JSON.parse(body).data]);
+    if(submit[1]==='wan_ageslow00001')return;
+    res.writeHead(submit[1]==='wan_agefail00001'?500:200,{'Content-Type':'application/json'});res.end('{"ok":true,"stored":true}');
+   });return;
+  }
+  res.writeHead(204);res.end();
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const origin='http://127.0.0.1:'+server.address().port;
+ const puppeteer=require('puppeteer-core');const browser=await puppeteer.launch({executablePath:browserPath,headless:true,args:['--no-sandbox'],userDataDir:path.join(temp,'browser-age')});
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const errors=[];
+ const visitor=async viewport=>{
+  const context=await browser.createBrowserContext();const page=await context.newPage();await page.setViewport(viewport);
+  page.on('pageerror',e=>errors.push(e.message));
+  const open=async id=>{await page.goto(origin+'/host/'+id);await page.waitForSelector('.pf-holder .pf-card');await wait(250);};
+  const up=()=>page.$eval('.pf-holder .pf-card',()=>true).catch(()=>false);
+  const gone=()=>page.waitForFunction(()=>!document.querySelector('.pf-holder'),{timeout:6000});
+  const inside=()=>page.evaluate(()=>document.querySelector('.pf-holder').contains(document.activeElement));
+  return {page,open,up,gone,inside};
+ };
+ const desktop={width:1280,height:800},phone={width:360,height:640,isMobile:true,hasTouch:true};
+ try{
+  const stays=async(viewport,id)=>{
+   const {page,open,up,gone,inside}=await visitor(viewport),label=id+' at '+viewport.width;
+   await open(id);
+   assert.equal(await page.$('.pf-close'),null,label+' has no close button');
+   await page.keyboard.press('Escape');await page.mouse.click(4,4);await wait(300);
+   assert.equal(await up(),true,label+' survives Escape and a click beside it');
+   for(let i=0;i<4;i++){await page.keyboard.press('Tab');assert.ok(await inside(),label+' keeps Tab inside');}
+   assert.deepEqual(await page.$$eval('[data-age]',list=>list.map(b=>{const r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.width>0;})),[true,true],label+' shows both answers');
+   await page.click('[data-age="deny"]');
+   assert.equal(await page.evaluate(()=>document.activeElement.className),'pf-thanks',label+' moves focus to the refusal');
+   await page.keyboard.press('Escape');await page.mouse.click(4,4);await wait(300);
+   assert.equal(await page.$eval('.pf-thanks',e=>e.textContent),'Not today',label+' keeps the refusal on screen');
+   await open(id);await page.click('[data-age="allow"]');await gone();
+   assert.deepEqual(saved.filter(s=>s[0]===id).pop()[1],{ageVerified:true});
+  };
+  const refusalLink=async()=>{const {page,open}=await visitor(desktop);await open('wan_ageaway00001');await Promise.all([page.waitForNavigation(),page.click('[data-age="deny"]')]);assert.equal(new URL(page.url()).pathname,'/away');};
+  const reload=async()=>{
+   const {page,open,up,gone}=await visitor(desktop);
+   await open('wan_ageonce00001');await open('wan_ageonce00001');
+   await page.click('[data-age="deny"]');await open('wan_ageonce00001');
+   assert.ok(await page.$('[data-age="allow"]'),'asked again until there is a yes');
+   await page.click('[data-age="allow"]');await gone();
+   await page.reload();await wait(900);assert.equal(await up(),false,'a yes lasts for the chosen time');
+   await open('wan_plain0000001');await page.reload();await wait(900);
+   assert.equal(await up(),false,'other popups still count from being shown');
+  };
+  const failed=async()=>{const {page,open,up,gone}=await visitor(desktop);await open('wan_agefail00001');await page.click('[data-age="allow"]');await gone();await page.reload();await wait(900);assert.equal(await up(),false,'a failed save does not ask again');};
+  const slow=async()=>{const {page,open,gone}=await visitor(phone);await open('wan_ageslow00001');await page.click('[data-age="allow"]');await gone();};
+  const withForm=async()=>{
+   const {page,open,up,gone}=await visitor(desktop);await open('wan_ageform00001');
+   await page.type('.pf-form input','a@example.com');await page.click('.pf-form [type="submit"]');
+   await page.waitForFunction(()=>/Form sent/.test((document.querySelector('.pf-thanks')||{}).textContent));
+   await page.keyboard.press('Escape');await wait(300);assert.equal(await up(),true,'sending a form is not an answer');
+   await page.click('[data-age="allow"]');await gone();
+  };
+  const bars=async()=>{const {page,open,gone}=await visitor(desktop);for(const id of ['wan_agebar000001','wan_agecorner001']){await open(id);await page.click('.pf-close');await gone();}};
+  // No close button means the answers must be in reach on every screen.
+  const reach=async viewport=>{
+   const {page,open,gone}=await visitor(viewport);
+   const seen=sel=>page.$eval(sel,e=>{const r=e.getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1;});
+   for(const id of ['wan_agetall00001','wan_agewide00001','wan_agetallfull1']){
+    const label=id+' at '+viewport.width+'x'+viewport.height;
+    await open(id);assert.ok(await page.$eval('.pf-card',e=>e.getBoundingClientRect().top>=-1),label+' starts at the top');
+    await page.keyboard.press('Tab');await wait(100);assert.equal(await seen('[data-age="allow"]'),true,label+' scrolls to a focused answer');
+    await page.evaluate(()=>document.querySelectorAll('.pf-overlay,.pf-card').forEach(e=>{e.scrollTop=1e5;}));
+    assert.equal(await seen('[data-age="deny"]'),true,label+' scrolls to the last answer');
+    await page.click('[data-age="allow"]');await gone();
+   }
+  };
+  const byCode=async()=>{
+   const {page,open,gone}=await visitor(desktop);await open('wan_agemodal0001');
+   await page.evaluate(()=>window.PopupLoom.unmount(document.querySelector('[data-popuploom]')));await gone();
+   await page.evaluate(c=>{window.PopupLoom.show(c,{test:true});},configs.wan_agemodal0001);
+   await page.click('[data-age="deny"]');await gone();
+  };
+  await Promise.all([stays(desktop,'wan_agemodal0001'),stays(phone,'wan_agemodal0001'),stays(desktop,'wan_agefull00001'),stays(phone,'wan_agefull00001')]);
+  await Promise.all([refusalLink(),reload(),failed(),slow(),withForm(),bars(),byCode()]);
+  await Promise.all([reach({...phone}),reach({...phone,width:640,height:360,isLandscape:true})]);
+  assert.deepEqual(errors,[]);
+ }finally{server.closeAllConnections();await browser.close();await new Promise(r=>server.close(r));}
+});
+
 test('a published embed release is frozen: 1.6.0 keeps its original bytes',async()=>{
  const runtime=await api('/embed/1.6.0/popuploom.js');
  assert.equal(runtime.status,200);
  const hash=require('crypto').createHash('sha256').update(String(runtime.data).replace(/\r\n/g,'\n')).digest('hex');
  assert.equal(hash,'c5534a7032d20ab3e362d6ce6db0f7e510e43d08bb78846438e680dc3dbdf514','1.6.0 bytes must never change: published packages point at it');
+});
+
+test('a published embed release is frozen: 1.7.0 keeps its original bytes',async()=>{
+ const runtime=await api('/embed/1.7.0/popuploom.js');
+ assert.equal(runtime.status,200);
+ const hash=require('crypto').createHash('sha256').update(String(runtime.data).replace(/\r\n/g,'\n')).digest('hex');
+ assert.equal(hash,'21da94f93bd27f6445b40368fc5502984eccd557f8bf55c0ca07751b8b69de49','1.7.0 bytes must never change: install snippets point at it');
 });
 
 test('popup built-in texts follow the popup or page language, with overrides and right-to-left',()=>{

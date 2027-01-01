@@ -14,7 +14,7 @@ xmasglow,Winter Unwrap,Centred popup,desktop,1920,1080,440,640,13.6,30
 xmasCountdown,Christmas Countdown,Centred popup,desktop,1920,1080,440,641,13.6,30
 newYear,New Year Sale,Image beside text,desktop,1920,1080,1040,430,21.6,30
 cyberdrop,Cyber Monday Reload,Centred popup,desktop,1920,1080,440,616,13.1,30
-age18,Age Declaration,Image beside text,desktop,1920,1080,1040,430,21.6,30
+age18,Age Declaration,Image beside text,desktop,1920,1080,1040,430,21.6,0
 proofPulse,Proof Pulse,Corner popup,desktop,1920,1080,400,110,2.1,26
 barnews,Marquee Masthead,Bar,desktop,1920,1080,1920,58,5.4,30
 freeship,Free Shipping Rail,Bar,desktop,1920,1080,1920,58,5.4,30
@@ -43,7 +43,7 @@ launchDay,Launch Day,Centred popup,desktop,1920,1080,440,323,6.9,30
 eventInvite,Event Invite,Corner popup,desktop,1920,1080,400,316,6.1,30
 shippingDelay,Shipping Delay,Bar,desktop,1920,1080,1920,58,5.4,30
 holidayHours,Holiday Hours,Bar,desktop,1920,1080,1920,58,5.4,30
-age21,Age Confirmation,Centred popup,desktop,1920,1080,440,381,8.1,30
+age21,Age Confirmation,Centred popup,desktop,1920,1080,440,381,8.1,0
 guaranteeSeal,Guarantee Seal,Corner popup,desktop,1920,1080,400,346,6.7,30
 secureCheckout,Secure Checkout,Corner popup,desktop,1920,1080,400,356,6.9,30
 valentine,Valentine's Gift Offer,Centred popup,desktop,1920,1080,440,624,13.2,30
@@ -72,7 +72,7 @@ xmasglow,Winter Unwrap,Centred popup,desktop,1440,900,440,640,21.7,30
 xmasCountdown,Christmas Countdown,Centred popup,desktop,1440,900,440,641,21.8,30
 newYear,New Year Sale,Image beside text,desktop,1440,900,1040,430,34.5,30
 cyberdrop,Cyber Monday Reload,Centred popup,desktop,1440,900,440,616,20.9,30
-age18,Age Declaration,Image beside text,desktop,1440,900,1040,430,34.5,30
+age18,Age Declaration,Image beside text,desktop,1440,900,1040,430,34.5,0
 proofPulse,Proof Pulse,Corner popup,desktop,1440,900,400,110,3.4,26
 barnews,Marquee Masthead,Bar,desktop,1440,900,1440,58,6.4,30
 freeship,Free Shipping Rail,Bar,desktop,1440,900,1440,58,6.4,30
@@ -101,7 +101,7 @@ launchDay,Launch Day,Centred popup,desktop,1440,900,440,323,11.0,30
 eventInvite,Event Invite,Corner popup,desktop,1440,900,400,316,9.8,30
 shippingDelay,Shipping Delay,Bar,desktop,1440,900,1440,58,6.4,30
 holidayHours,Holiday Hours,Bar,desktop,1440,900,1440,58,6.4,30
-age21,Age Confirmation,Centred popup,desktop,1440,900,440,381,12.9,30
+age21,Age Confirmation,Centred popup,desktop,1440,900,440,381,12.9,0
 guaranteeSeal,Guarantee Seal,Corner popup,desktop,1440,900,400,346,10.7,30
 secureCheckout,Secure Checkout,Corner popup,desktop,1440,900,400,356,11.0,30
 valentine,Valentine's Gift Offer,Centred popup,desktop,1440,900,440,624,21.2,30
@@ -130,7 +130,7 @@ xmasglow,Winter Unwrap,Centred popup,desktop,1366,768,440,640,26.8,30
 xmasCountdown,Christmas Countdown,Centred popup,desktop,1366,768,440,641,26.9,30
 newYear,New Year Sale,Image beside text,desktop,1366,768,1040,430,42.6,30
 cyberdrop,Cyber Monday Reload,Centred popup,desktop,1366,768,440,616,25.8,30
-age18,Age Declaration,Image beside text,desktop,1366,768,1040,430,42.6,30
+age18,Age Declaration,Image beside text,desktop,1366,768,1040,430,42.6,0
 proofPulse,Proof Pulse,Corner popup,desktop,1366,768,400,110,4.2,26
 barnews,Marquee Masthead,Bar,desktop,1366,768,1366,58,7.6,30
 freeship,Free Shipping Rail,Bar,desktop,1366,768,1366,58,7.6,30
@@ -159,7 +159,7 @@ launchDay,Launch Day,Centred popup,desktop,1366,768,440,323,13.5,30
 eventInvite,Event Invite,Corner popup,desktop,1366,768,400,316,12.0,30
 shippingDelay,Shipping Delay,Bar,desktop,1366,768,1366,58,7.6,30
 holidayHours,Holiday Hours,Bar,desktop,1366,768,1366,58,7.6,30
-age21,Age Confirmation,Centred popup,desktop,1366,768,440,381,16.0,30
+age21,Age Confirmation,Centred popup,desktop,1366,768,440,381,16.0,0
 guaranteeSeal,Guarantee Seal,Corner popup,desktop,1366,768,400,346,13.2,30
 secureCheckout,Secure Checkout,Corner popup,desktop,1366,768,400,356,13.6,30
 valentine,Valentine's Gift Offer,Centred popup,desktop,1366,768,440,624,26.2,30
@@ -188,7 +188,7 @@ xmasglow,Winter Unwrap,Centred popup,tablet,768,1024,440,640,35.8,30
 xmasCountdown,Christmas Countdown,Centred popup,tablet,768,1024,440,641,35.9,30
 newYear,New Year Sale,Image beside text,tablet,768,1024,722,430,39.5,30
 cyberdrop,Cyber Monday Reload,Centred popup,tablet,768,1024,440,616,34.5,30
-age18,Age Declaration,Image beside text,tablet,768,1024,722,430,39.5,30
+age18,Age Declaration,Image beside text,tablet,768,1024,722,430,39.5,0
 proofPulse,Proof Pulse,Corner popup,tablet,768,1024,400,110,5.6,26
 barnews,Marquee Masthead,Bar,tablet,768,1024,768,95,9.3,30
 freeship,Free Shipping Rail,Bar,tablet,768,1024,768,95,9.3,30
@@ -217,7 +217,7 @@ launchDay,Launch Day,Centred popup,tablet,768,1024,440,323,18.1,30
 eventInvite,Event Invite,Corner popup,tablet,768,1024,400,316,16.1,30
 shippingDelay,Shipping Delay,Bar,tablet,768,1024,768,91,8.9,30
 holidayHours,Holiday Hours,Bar,tablet,768,1024,768,58,5.7,30
-age21,Age Confirmation,Centred popup,tablet,768,1024,440,381,21.3,30
+age21,Age Confirmation,Centred popup,tablet,768,1024,440,381,21.3,0
 guaranteeSeal,Guarantee Seal,Corner popup,tablet,768,1024,400,346,17.6,30
 secureCheckout,Secure Checkout,Corner popup,tablet,768,1024,400,356,18.1,30
 valentine,Valentine's Gift Offer,Centred popup,tablet,768,1024,440,624,34.9,30
@@ -246,7 +246,7 @@ xmasglow,Winter Unwrap,Centred popup,phone,414,896,374,599,60.4,30
 xmasCountdown,Christmas Countdown,Centred popup,phone,414,896,374,604,60.9,30
 newYear,New Year Sale,Image beside text,phone,414,896,374,562,56.7,30
 cyberdrop,Cyber Monday Reload,Centred popup,phone,414,896,374,599,60.4,30
-age18,Age Declaration,Image beside text,phone,414,896,374,625,63.0,30
+age18,Age Declaration,Image beside text,phone,414,896,374,625,63.0,0
 proofPulse,Proof Pulse,Corner popup,phone,414,896,389,110,11.5,26
 barnews,Marquee Masthead,Bar,phone,414,896,414,58,6.5,30
 freeship,Free Shipping Rail,Bar,phone,414,896,414,58,6.5,30
@@ -275,7 +275,7 @@ launchDay,Launch Day,Centred popup,phone,414,896,374,323,32.6,30
 eventInvite,Event Invite,Corner popup,phone,414,896,389,316,33.1,30
 shippingDelay,Shipping Delay,Bar,phone,414,896,414,81,9.0,30
 holidayHours,Holiday Hours,Bar,phone,414,896,414,58,6.5,30
-age21,Age Confirmation,Centred popup,phone,414,896,374,422,42.5,30
+age21,Age Confirmation,Centred popup,phone,414,896,374,422,42.5,0
 guaranteeSeal,Guarantee Seal,Corner popup,phone,414,896,389,346,36.3,30
 secureCheckout,Secure Checkout,Corner popup,phone,414,896,389,356,37.3,30
 valentine,Valentine's Gift Offer,Centred popup,phone,414,896,374,587,59.2,30
@@ -304,7 +304,7 @@ xmasglow,Winter Unwrap,Centred popup,phone,390,844,350,584,62.1,30
 xmasCountdown,Christmas Countdown,Centred popup,phone,390,844,350,591,62.8,30
 newYear,New Year Sale,Image beside text,phone,390,844,350,562,59.8,30
 cyberdrop,Cyber Monday Reload,Centred popup,phone,390,844,350,584,62.1,30
-age18,Age Declaration,Image beside text,phone,390,844,350,642,68.3,30
+age18,Age Declaration,Image beside text,phone,390,844,350,642,68.3,0
 proofPulse,Proof Pulse,Corner popup,phone,390,844,367,110,12.3,26
 barnews,Marquee Masthead,Bar,phone,390,844,390,58,6.9,30
 freeship,Free Shipping Rail,Bar,phone,390,844,390,81,9.6,30
@@ -333,7 +333,7 @@ launchDay,Launch Day,Centred popup,phone,390,844,350,323,34.3,30
 eventInvite,Event Invite,Corner popup,phone,390,844,367,316,35.2,30
 shippingDelay,Shipping Delay,Bar,phone,390,844,390,81,9.6,30
 holidayHours,Holiday Hours,Bar,phone,390,844,390,81,9.6,30
-age21,Age Confirmation,Centred popup,phone,390,844,350,422,44.9,30
+age21,Age Confirmation,Centred popup,phone,390,844,350,422,44.9,0
 guaranteeSeal,Guarantee Seal,Corner popup,phone,390,844,367,346,38.6,30
 secureCheckout,Secure Checkout,Corner popup,phone,390,844,367,356,39.7,30
 valentine,Valentine's Gift Offer,Centred popup,phone,390,844,350,573,60.9,30
@@ -362,7 +362,7 @@ xmasglow,Winter Unwrap,Centred popup,phone,360,800,320,582,64.7,30
 xmasCountdown,Christmas Countdown,Centred popup,phone,360,800,320,574,63.8,30
 newYear,New Year Sale,Image beside text,phone,360,800,320,603,67.0,30
 cyberdrop,Cyber Monday Reload,Centred popup,phone,360,800,320,565,62.8,30
-age18,Age Declaration,Image beside text,phone,360,800,320,642,71.3,30
+age18,Age Declaration,Image beside text,phone,360,800,320,642,71.3,0
 proofPulse,Proof Pulse,Corner popup,phone,360,800,338,124,14.6,26
 barnews,Marquee Masthead,Bar,phone,360,800,360,81,10.1,30
 freeship,Free Shipping Rail,Bar,phone,360,800,360,81,10.1,30
@@ -391,7 +391,7 @@ launchDay,Launch Day,Centred popup,phone,360,800,320,323,35.9,30
 eventInvite,Event Invite,Corner popup,phone,360,800,338,316,37.1,30
 shippingDelay,Shipping Delay,Bar,phone,360,800,360,81,10.1,30
 holidayHours,Holiday Hours,Bar,phone,360,800,360,81,10.1,30
-age21,Age Confirmation,Centred popup,phone,360,800,320,422,46.9,30
+age21,Age Confirmation,Centred popup,phone,360,800,320,422,46.9,0
 guaranteeSeal,Guarantee Seal,Corner popup,phone,360,800,338,346,40.6,30
 secureCheckout,Secure Checkout,Corner popup,phone,360,800,338,412,48.4,30
 valentine,Valentine's Gift Offer,Centred popup,phone,360,800,320,574,63.8,30
@@ -420,7 +420,7 @@ xmasglow,Winter Unwrap,Centred popup,phone,360,640,320,582,80.8,30
 xmasCountdown,Christmas Countdown,Centred popup,phone,360,640,320,574,79.7,30
 newYear,New Year Sale,Image beside text,phone,360,640,320,603,83.8,30
 cyberdrop,Cyber Monday Reload,Centred popup,phone,360,640,320,565,78.5,30
-age18,Age Declaration,Image beside text,phone,360,640,320,642,88.9,30
+age18,Age Declaration,Image beside text,phone,360,640,320,642,88.9,0
 proofPulse,Proof Pulse,Corner popup,phone,360,640,338,124,18.2,26
 barnews,Marquee Masthead,Bar,phone,360,640,360,81,12.7,30
 freeship,Free Shipping Rail,Bar,phone,360,640,360,81,12.7,30
@@ -449,7 +449,7 @@ launchDay,Launch Day,Centred popup,phone,360,640,320,323,44.9,30
 eventInvite,Event Invite,Corner popup,phone,360,640,338,316,46.4,30
 shippingDelay,Shipping Delay,Bar,phone,360,640,360,81,12.7,30
 holidayHours,Holiday Hours,Bar,phone,360,640,360,81,12.7,30
-age21,Age Confirmation,Centred popup,phone,360,640,320,422,58.6,30
+age21,Age Confirmation,Centred popup,phone,360,640,320,422,58.6,0
 guaranteeSeal,Guarantee Seal,Corner popup,phone,360,640,338,346,50.8,30
 secureCheckout,Secure Checkout,Corner popup,phone,360,640,338,412,60.4,30
 valentine,Valentine's Gift Offer,Centred popup,phone,360,640,320,574,79.7,30
