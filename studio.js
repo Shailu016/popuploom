@@ -671,8 +671,8 @@
     var cfg = JSON.parse(JSON.stringify(state));
     cfg.frequency = "always";
     cfg.id = "test_" + Date.now().toString(36);
-    window.PopupLoom.show(cfg, { test: true });
-    toast("Test popup running. Escape or the ✕ closes it", true);
+    var test = window.PopupLoom.show(cfg, { test: true });
+    toast(test.holderEl.querySelector(".pf-close") ? "Test popup running. Escape or the ✕ closes it" : "Test popup running. Choose either answer to end it", true);
   };
   document.getElementById("btnDel").onclick = async function () {
     if (!widgetId) { toast("Not saved yet. Nothing to delete.", false); return; }

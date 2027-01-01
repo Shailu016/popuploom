@@ -1,5 +1,5 @@
 /*!
- * PopupLoom: self-serve popup runtime (v1.7)
+ * PopupLoom: self-serve popup runtime (v1.8)
  * Drop-in widget engine. No dependencies. Everything rendered by this file.
  * Served at /popuploom.js and, as an immutable release, at /embed/<version>/popuploom.js.
  * Usage: <div data-popuploom="<hosted widget id>"></div><script src="popuploom.js"></script>
@@ -311,6 +311,9 @@
 /* placements */
 .pf-holder { position: fixed; z-index: 2147483001; }
 .pf-modal .pf-overlay { align-items: center; justify-content: center; }
+/* 1.8.0: an age question has no close button, so it scrolls when it is taller than the screen. */
+.pf-must-answer .pf-overlay { overflow-y: auto; overscroll-behavior: contain; }
+.pf-must-answer .pf-card { margin: auto; }
 .pf-holder.pf-corner { overflow: visible; }
 .pf-holder.pf-corner .pf-card { width: min(400px, 94vw); }
 .pf-holder.pf-corner.br { right: 22px; bottom: 22px; }
@@ -572,9 +575,11 @@
       this.unbind();
       if (!this.preview && !this.freqOk()) return;
       this.show();
-      if (!this.preview) {
-        try { localStorage.setItem(this.key("shown"), String(Date.now())); } catch (e) {}
-      }
+      // An age question counts from the answer: reloading the page must not skip it.
+      if (!this.preview && !mustAnswer(this)) this.remember();
+    },
+    remember: function () {
+      try { localStorage.setItem(this.key("shown"), String(Date.now())); } catch (e) {}
     },
     unbind: function () {
       clearTimeout(this.timer);
@@ -596,7 +601,7 @@
         : pc === "corner" ? "pf-corner " + cornerClass(c.placement)
         : pc === "proof" ? "pf-corner bl pf-proof-card"
         : "pf-bar " + (c.placement === "topbar" ? "top" : "bottom");
-      holder.className = "pf-root pf-holder " + rootCls;
+      holder.className = "pf-root pf-holder " + rootCls + (!this.preview && mustAnswer(this) ? " pf-must-answer" : "");
       applyLocale(this, holder);
 
       holder.innerHTML = (pc === "modal" || pc === "fullscreen")
@@ -618,7 +623,7 @@
 
       // overlay dismiss
       var ov = holder.querySelector(".pf-overlay");
-      if (ov && (!this.preview) && th.overlay !== false) {
+      if (ov && (!this.preview) && th.overlay !== false && !mustAnswer(this)) {
         ov.addEventListener("click", function (ev) {
           if (ev.target === ov) self.close();
         });
@@ -643,6 +648,17 @@
 
       var allowBtn = holder.querySelector('[data-age="allow"]');
       if (allowBtn) allowBtn.onclick = async function () {
+        if (mustAnswer(self) && !self.preview) {
+          self._answered = true;
+          if (!self.test) self.remember();
+          // The visitor has answered, so a failed or slow save must not keep them out.
+          var stored = await Promise.race([
+            submitLike(self, { ageVerified: true }, null),
+            new Promise(function (resolve) { setTimeout(resolve, 3000, false); })
+          ]);
+          setTimeout(function () { self.close(); }, stored ? 1100 : 0);
+          return;
+        }
         var saved = await submitLike(self, { ageVerified: true }, null);
         if (saved && !self.preview) setTimeout(function () { self.close(); }, 1100);
       };
@@ -653,6 +669,8 @@
         var cv = self.holderEl.querySelector(".pf-body");
         if (cv) cv.innerHTML = '<div class="pf-thanks">' + thanksIcon(null, "deny") + '<div class="pf-title" style="font-size:18px">' + esc(ag.denyMessage || tx(self, "ageDenied")) + '</div></div>';
         keepFocus(self);
+        // "Test now" in the studio: nobody should have to reload to get back to their design.
+        if (self.test && mustAnswer(self)) setTimeout(function () { self.close(); }, 2500);
       };
 
       var choices = holder.querySelectorAll(".pf-choice");
@@ -755,6 +773,20 @@
     if (p === "topbar" || p === "bottombar") return p === "topbar" ? "bar top" : "bar bottom";
     return "modal";
   }
+  /* 1.8.0: a centred or full-screen popup with an age question closes only when
+     it is answered. Bars and slide-ins leave the page usable behind them, so
+     they keep their close button. */
+  function mustAnswer(self) {
+    var mc = (self.cfg && self.cfg.content) || {}, p = placementClass(self.cfg && self.cfg.placement);
+    return !!(mc.ageGate && mc.ageGate.enabled) && !(mc.proof && mc.proof.enabled) && (p === "modal" || p === "fullscreen");
+  }
+  // A thank-you replaces the popup's content, but never an unanswered age
+  // question: without it nothing could close the popup.
+  function swapBody(self, body, html) {
+    var row = mustAnswer(self) && !self._answered ? body.querySelector(".pf-age-row") : null;
+    body.innerHTML = html;
+    if (row) body.appendChild(row);
+  }
   function cornerClass(p) {
     if (p && p.indexOf("slide:") === 0) return ["br", "bl", "tr", "tl"].indexOf(p.split(":")[1]) !== -1 ? p.split(":")[1] : "br";
     return "";
@@ -792,7 +824,7 @@
     var cls = ["pf-card", animName(th.animation, c.placement), p === "modal" ? "" : "", th.style === "ink" ? "pf-ink" : "", split ? "pf-split" : "", split && left ? "pf-split-left" : "", hero ? "pf-hero" : ""].join(" ");
     var corner = cornerClass(c.placement);
     var h = '<div class="' + cls + (th.bgImage ? " pf-bgimg" : "") + (corner ? ' pf-corner-' + corner : "") + '"' + cardAttrs(th) + (th.bgImage ? ' data-bg="' + escAttr(th.bgImage) + '"' : "") + ">";
-    h += '<button class="pf-close" aria-label="' + escAttr(tx(self, "close")) + '">&#10005;</button>';
+    if (!mustAnswer(self)) h += '<button class="pf-close" aria-label="' + escAttr(tx(self, "close")) + '">&#10005;</button>';
     if (hero) h += '<div class="pf-media pf-hero-media"><img loading="lazy" decoding="async" src="' + escAttr(safeUrl(mc.image, true)) + '" alt=""></div>';
     h += '<div class="pf-body">';
     var A = safeColor(th.accent, "#F99A1F");
@@ -921,7 +953,7 @@
     var segA = 360 / segs.length;
     var prizeView = function (prize) {
       var parent = spinEl.parentNode;
-      if (parent) parent.innerHTML = '<div class="pf-thanks">' + thanksIcon(prize.emoji) + '<div class="pf-title" style="font-size:20px">' + esc(prize.label || tx(self, "won")) + '</div><div class="pf-note">' + ((self.preview || self.test) ? "(preview, nothing was recorded)" : esc(tx(self, "spinLogged"))) + "</div></div>";
+      if (parent) swapBody(self, parent, '<div class="pf-thanks">' + thanksIcon(prize.emoji) + '<div class="pf-title" style="font-size:20px">' + esc(prize.label || tx(self, "won")) + '</div><div class="pf-note">' + ((self.preview || self.test) ? "(preview, nothing was recorded)" : esc(tx(self, "spinLogged"))) + "</div></div>");
     };
     var pendingPrize = null;
     async function savePrize() {
@@ -1039,7 +1071,7 @@
       }
       var thanksMsg = formCfg.success || ((mc.ageGate && mc.ageGate.allowMessage) || mc.thanks || tx(self, "thanks"));
       var cv = self.holderEl && self.holderEl.querySelector(".pf-body");
-      if (cv) cv.innerHTML = '<div class="pf-thanks">' + thanksIcon(mc.successEmoji || mc.emoji) + '<div class="pf-title" style="font-size:19px">' + esc(thanksMsg) + '</div><div class="pf-note">' + ((self.preview || self.test) ? "(preview, nothing was recorded)" : esc(tx(self, "saved"))) + "</div></div>";
+      if (cv) swapBody(self, cv, '<div class="pf-thanks">' + thanksIcon(mc.successEmoji || mc.emoji) + '<div class="pf-title" style="font-size:19px">' + esc(thanksMsg) + '</div><div class="pf-note">' + ((self.preview || self.test) ? "(preview, nothing was recorded)" : esc(tx(self, "saved"))) + "</div></div>");
       self.notify("submit");
       return true;
     } catch (e) {
@@ -1050,8 +1082,8 @@
       self._submitting = false;
       controls.forEach(function (el, i) {
         // A terminal failure must not re-enable the submit path, but the close
-        // button always stays usable.
-        if (self._unavailable && !el.classList.contains("pf-close")) el.disabled = true;
+        // button, or the age answers that replace it, always stay usable.
+        if (self._unavailable && !el.classList.contains("pf-close") && !(mustAnswer(self) && el.hasAttribute("data-age"))) el.disabled = true;
         else el.disabled = disabled[i];
       });
       keepFocus(self);
@@ -1122,7 +1154,9 @@
       var items = tabbable(card), at = items.indexOf(active);
       if (at !== -1 && (ev.shiftKey ? at > 0 : at < items.length - 1)) return;
       ev.preventDefault();
-      focusQuietly(items.length ? items[ev.shiftKey ? items.length - 1 : 0] : card);
+      var next = items.length ? items[ev.shiftKey ? items.length - 1 : 0] : card;
+      focusQuietly(next);
+      if (mustAnswer(self)) next.scrollIntoView({ block: "center" });
     };
     document.addEventListener("keydown", self._trap);
     focusQuietly(card);
@@ -1161,7 +1195,7 @@
   PopupInstance.prototype.mount = function (stage) { this.stage = stage; this.preview = true; };
 
   window.PopupLoom = Runtime;
-  Runtime.version = "1.7.0";
+  Runtime.version = "1.8.0";
   Runtime.show = function (cfg, options) {
     if (!Runtime.EncodeDemo) Runtime.encodeCfg = encodeCfg;
     var inst = new PopupInstance(cfg, null);

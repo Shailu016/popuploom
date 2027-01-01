@@ -31,7 +31,7 @@
 ## Embedding and compatibility
 - A developers page at https://popuploom.com/developers.html lists the HTML snippet, the popuploom-embed npm package (React, Vue, Astro), browser events (popuploom:view, open, close, submit), webhooks and the public embed API.
 - A Google Tag Manager tag template is published at https://github.com/Shailu016/popuploom-gtm-template for manual import; it is not listed in the Community Template Gallery.
-- A saved widget gives a two-line snippet: a widget definition element with the data-popuploom attribute carrying the widget ID, and a script tag loading the immutable release https://popuploom.com/embed/1.7.0/popuploom.js. Both lines are pasted before the closing body tag. The unversioned /popuploom.js path remains as a compatibility alias.
+- A saved widget gives a two-line snippet: a widget definition element with the data-popuploom attribute carrying the widget ID, and a script tag loading the immutable release https://popuploom.com/embed/1.8.0/popuploom.js. Both lines are pasted before the closing body tag. The unversioned /popuploom.js path remains as a compatibility alias.
 - The destination website must allow custom HTML and JavaScript. Widgets cannot escape an iframe they are embedded in.
 - Sites with a Content-Security-Policy must allowlist the runtime origin in their script-src.
 - Legacy embeds installed before the domain move keep working unchanged: the older attribute and script path serve the same runtime bytes.
@@ -119,7 +119,7 @@
 - Welcome popup: a message on a visitor's first visit that makes one offer, shown once after 5 to 15 seconds or some scrolling. Free templates and examples: https://popuploom.com/templates/welcome-popup.html
 - Popup on Squarespace: use the built-in promotional pop-up, or paste a snippet into Code Injection; both need the Core, Plus or Advanced plan. Steps: https://popuploom.com/guides/squarespace-wix-popup.html
 - Popup on Wix: add the built-in popup from Add Elements, or use Custom Code on a published site with a connected domain. Steps: https://popuploom.com/guides/wix-popup.html
-- PopupLoom keyboard behaviour (release 1.6.0 and later): centred and full-screen popups take focus, keep Tab inside, are announced as dialogs, return focus on close and can close with Escape when closing by the background is on. Bars and slide-ins do not take focus. No accessibility certification is claimed.
+- PopupLoom keyboard behaviour (release 1.6.0 and later): centred and full-screen popups take focus, keep Tab inside, are announced as dialogs, return focus on close and can close with Escape when closing by the background is on. From release 1.8.0, a centred or full-screen age question closes only when the visitor answers it; it is a self-declaration, not age verification. Bars and slide-ins do not take focus. No accessibility certification is claimed.
 
 ## Agent discovery
 - API catalog (RFC 9727): https://popuploom.com/.well-known/api-catalog

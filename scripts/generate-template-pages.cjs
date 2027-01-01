@@ -271,6 +271,7 @@ const CATEGORIES = {
   },
   age: {
     slug: "age-gates",
+    updated: "1 January 2027",
     label: "Age gates",
     listName: "age gate popup",
     title: "Free Age Gate Popup Templates | PopupLoom",
@@ -295,7 +296,7 @@ const CATEGORIES = {
     ],
     faq: [
       ["Is this legal age verification?", "No. It is a self-declaration. It does not verify identity or age. Regulated products may require a dedicated verification service and legal review."],
-      ["Can a visitor bypass it by reloading?", "Yes. The declaration is stored in the browser and is not a security control. Treat it as a UX and policy prompt, not an enforcement mechanism."],
+      ["Can a visitor bypass it by reloading?", "No. A centred or full-screen question comes back until the visitor says yes. It is still not a security control: anyone can click yes, and a technical visitor can block the script. Treat it as a UX and policy prompt, not an enforcement mechanism."],
       ["Can I customize the minimum age?", "The studio includes an age setting and copy. The copy and the policy must match; the template does not enforce a legal threshold."],
       ["Are the templates free?", "Yes, with no pageview cap."]
     ],
